@@ -4,4 +4,4 @@ pnpm docs:generate
 git add src/actions/generated.md
 git add src/api/generated.md
 git add src/pages/generated.md
-pnpm lint-staged --allow-empty
+pnpm staged:lint
