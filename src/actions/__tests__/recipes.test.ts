@@ -55,7 +55,7 @@ describe('_saveRecipe', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(saveRecipe).mockResolvedValue({
 			id: 'mock-recipe-id',
@@ -405,7 +405,7 @@ describe('_saveRecipe', () => {
 					'Error saving recipe: Connection failed: postgres://user:password@db.internal',
 				),
 			);
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const data = { authorId: randomUUID(), title: 'Test', sections: [] };
 

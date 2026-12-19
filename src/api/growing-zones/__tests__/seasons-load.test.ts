@@ -71,7 +71,7 @@ describe('_postHandler', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		ctx = { user: { id: userId }, logger: createNoopLogger() };
-		mockEnv.REZEPT_ADMIN_OPERATIONS.put.mockResolvedValue(undefined);
+		mockenv.R2_HARVEST_ADMIN_OPERATIONS.put.mockResolvedValue(undefined);
 		vi.mocked(getGrowingZoneById).mockResolvedValue(undefined as any);
 		vi.mocked(readCsvFromR2Object).mockResolvedValue([mockRecord]);
 		vi.mocked(saveGrowingZonesSeasonsLoad).mockResolvedValue([mockSavedSeason]);
@@ -127,7 +127,7 @@ describe('_postHandler', () => {
 
 			await _postHandler({ request, ctx, params: { growingZoneId } } as any);
 
-			expect(mockEnv.REZEPT_ADMIN_OPERATIONS.put).toHaveBeenCalledOnce();
+			expect(mockenv.R2_HARVEST_ADMIN_OPERATIONS.put).toHaveBeenCalledOnce();
 		});
 
 		it('calls readCsvFromR2Object with the R2 key, bucket, and schema', async () => {
@@ -136,7 +136,7 @@ describe('_postHandler', () => {
 			await _postHandler({ request, ctx, params: { growingZoneId } } as any);
 
 			expect(readCsvFromR2Object).toHaveBeenCalledWith(
-				mockEnv.REZEPT_ADMIN_OPERATIONS,
+				mockenv.R2_HARVEST_ADMIN_OPERATIONS,
 				expect.stringMatching(/^growing-zones\/seasons-load\//),
 				ctx.logger,
 				expect.anything(),

@@ -64,7 +64,7 @@ describe('saveGrowingZone', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(createGrowingZone).mockResolvedValue(MOCK_ZONE as never);
 		vi.mocked(updateGrowingZone).mockResolvedValue({
@@ -231,7 +231,7 @@ describe('saveGrowingZone', () => {
 
 		it('surfaces the raw error message in dev mode', async () => {
 			vi.mocked(createGrowingZone).mockRejectedValueOnce(new Error('DB error'));
-			mockEnv.REZEPT_ENV = 'development';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 
@@ -240,7 +240,7 @@ describe('saveGrowingZone', () => {
 
 		it('returns only the static message in production (no internal detail)', async () => {
 			vi.mocked(createGrowingZone).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 

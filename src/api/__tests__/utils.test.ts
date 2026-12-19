@@ -8,7 +8,7 @@ import { apiErrorResponse } from '../utils';
 
 describe('apiErrorResponse', () => {
 	beforeEach(() => {
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 	});
 
 	describe('RzAccessError', () => {
@@ -43,7 +43,7 @@ describe('apiErrorResponse', () => {
 		});
 
 		it('returns publicMessage in production', async () => {
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const err = new RzStepError(400, 'Something went wrong', 'Detailed dev error');
 			const response = apiErrorResponse(err);
 			const body = await response.json();
@@ -75,7 +75,7 @@ describe('apiErrorResponse', () => {
 		});
 
 		it('does not include cause in production even when the error has one', async () => {
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const err = new RzStepError(500, 'Something went wrong', 'DB error', false, new Error('original'));
 			const response = apiErrorResponse(err);
 			const body = (await response.json()) as Record<string, unknown>;
@@ -106,7 +106,7 @@ describe('apiErrorResponse', () => {
 		});
 
 		it('does not include cause for unexpected errors in production', async () => {
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const root = new Error('SQLITE_ERROR');
 			const wrapper = new Error('Failed query', { cause: root });
 			const response = apiErrorResponse(wrapper, 'Something failed');
@@ -116,7 +116,7 @@ describe('apiErrorResponse', () => {
 		});
 
 		it('returns 500 with fallback message in production', async () => {
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const response = apiErrorResponse(new Error('Internal details'), 'Something failed');
 			const body = await response.json();
 

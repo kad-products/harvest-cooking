@@ -45,7 +45,7 @@ describe('_saveUser', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(updateUser).mockResolvedValue(mockUser);
 	});
 
@@ -106,7 +106,7 @@ describe('_saveUser', () => {
 	});
 
 	it('returns generic message in production when repository throws unexpectedly', async () => {
-		mockEnv.REZEPT_ENV = 'production';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(updateUser).mockRejectedValue(new Error('DB error'));
 
 		const result = await _saveUser(validInput);

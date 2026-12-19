@@ -7,7 +7,7 @@ import { errorResponse, successResponse } from '../utils';
 
 describe('errorResponse', () => {
 	beforeEach(() => {
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 	});
 
 	it('passes field-level Zod errors through directly in development', () => {
@@ -29,13 +29,13 @@ describe('errorResponse', () => {
 	});
 
 	it('uses prodErrorMessage in production when provided', () => {
-		mockEnv.REZEPT_ENV = 'production';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		const result = errorResponse(new Error('Sensitive details'), 500, 'Failed to save');
 		expect(result.errors?._form?.[0]).toBe('Failed to save');
 	});
 
 	it('falls back to "An error occurred" in production when prodErrorMessage is omitted', () => {
-		mockEnv.REZEPT_ENV = 'production';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		const result = errorResponse(new Error('Sensitive details'), 500);
 		expect(result.errors?._form?.[0]).toBe('An error occurred');
 	});

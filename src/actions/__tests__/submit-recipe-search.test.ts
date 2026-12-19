@@ -55,7 +55,7 @@ const mockRecipes = [
 describe('_submitRecipeSearch', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(searchRecipes).mockResolvedValue(mockRecipes);
 	});
 
@@ -115,7 +115,7 @@ describe('_submitRecipeSearch', () => {
 
 		it('hides error details in production', async () => {
 			vi.mocked(searchRecipes).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 

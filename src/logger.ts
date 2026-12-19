@@ -59,7 +59,7 @@ function write(
 		? Object.fromEntries(Object.entries(meta).map(([k, v]) => [k, v instanceof Error ? serializeError(v) : v]))
 		: undefined;
 	const entry = { level, message, timestamp: new Date().toISOString(), ...bindings, ...serializedMeta };
-	if (env.REZEPT_ENV === 'development') {
+	if (env.KAD_PRODUCTS_ENVIRONMENT === 'development') {
 		const { level, message, timestamp, ...rest } = entry;
 		if (level.toUpperCase() === 'WARN') {
 			// biome-ignore lint/suspicious/noConsole: intentional single console.log point for the logger

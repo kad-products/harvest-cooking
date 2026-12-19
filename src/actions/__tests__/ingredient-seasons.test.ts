@@ -56,7 +56,7 @@ describe('saveIngredientSeason', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(createIngredientSeason).mockResolvedValue({ id: 'mock-season-id' } as never);
 		vi.mocked(updateIngredientSeason).mockResolvedValue({ id: 'mock-season-id' } as never);
@@ -248,7 +248,7 @@ describe('saveIngredientSeason', () => {
 
 		it('surfaces the raw error message in dev mode', async () => {
 			vi.mocked(createIngredientSeason).mockRejectedValueOnce(new Error('DB error'));
-			mockEnv.REZEPT_ENV = 'development';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 			const result = await _saveIngredientSeason(VALID_FORM_DATA);
 
@@ -259,7 +259,7 @@ describe('saveIngredientSeason', () => {
 			vi.mocked(createIngredientSeason).mockRejectedValueOnce(
 				new Error('Connection failed: postgres://user:password@db.internal'),
 			);
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const result = await _saveIngredientSeason(VALID_FORM_DATA);
 

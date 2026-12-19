@@ -2,4 +2,4 @@ git lfs push origin HEAD
 pnpm test:run
 pnpm test:workers
 pnpm biome:check
-pnpm type-check
+pnpm types:check

@@ -33,7 +33,7 @@ export async function _postHandler({ request, ctx }: RequestInfo<DefaultAppConte
 	const uploadId = crypto.randomUUID();
 
 	// Stream the file directly to R2
-	await env.REZEPT_RECIPE_UPLOADS.put(uploadId, file.stream(), {
+	await env.R2_HARVEST_RECIPE_UPLOADS.put(uploadId, file.stream(), {
 		httpMetadata: {
 			contentType: file.type,
 		},

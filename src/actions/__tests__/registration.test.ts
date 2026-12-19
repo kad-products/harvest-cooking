@@ -121,7 +121,7 @@ const mockUser = { id: 'user-id', username: 'testuser' };
 describe('startPasskeyRegistration', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(generateRegistrationOptions).mockResolvedValue(mockOptions as any);
 		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
 	});
@@ -160,7 +160,7 @@ describe('startPasskeyRegistration', () => {
 	});
 
 	it('hides error details in production', async () => {
-		mockEnv.REZEPT_ENV = 'production';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(generateRegistrationOptions).mockRejectedValue(new Error('Internal config error'));
 		const result = await startPasskeyRegistration('testuser');
 		expect(result.success).toBe(false);
@@ -172,7 +172,7 @@ describe('startPasskeyRegistration', () => {
 describe('finishPasskeyRegistration', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		mockRequestInfo.request = new Request('https://example.com/', {
 			headers: {
 				'User-Agent':

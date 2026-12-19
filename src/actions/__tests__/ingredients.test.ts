@@ -60,7 +60,7 @@ describe('_saveIngredient', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(createIngredient).mockResolvedValue(mockIngredient as any);
 		vi.mocked(updateIngredient).mockResolvedValue(mockIngredient as any);
@@ -127,7 +127,7 @@ describe('_saveIngredient', () => {
 
 		it('hides error details in production', async () => {
 			vi.mocked(createIngredient).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const result = await _saveIngredient({ name: 'Tomato' });
 

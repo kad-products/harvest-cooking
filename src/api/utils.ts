@@ -9,15 +9,15 @@ export function apiErrorResponse(err: unknown, fallbackMessage: string = 'An err
 		return Response.json(
 			{
 				success: false,
-				error: env.REZEPT_ENV !== 'production' ? err.devMessage : err.publicMessage,
-				...(env.REZEPT_ENV !== 'production' && err.cause !== undefined ? { cause: serializeCause(err.cause) } : {}),
+				error: env.KAD_PRODUCTS_ENVIRONMENT !== 'production' ? err.devMessage : err.publicMessage,
+				...(env.KAD_PRODUCTS_ENVIRONMENT !== 'production' && err.cause !== undefined ? { cause: serializeCause(err.cause) } : {}),
 			},
 			{ status: err.code },
 		);
 	}
 
 	const status = 500;
-	if (env.REZEPT_ENV === 'production') {
+	if (env.KAD_PRODUCTS_ENVIRONMENT === 'production') {
 		return Response.json({ success: false, error: fallbackMessage }, { status });
 	}
 	if (err instanceof Error) {

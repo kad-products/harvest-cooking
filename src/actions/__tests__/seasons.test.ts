@@ -53,7 +53,7 @@ describe('saveSeason', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		// Set default mock returns
 		vi.mocked(createSeason).mockResolvedValue({ id: 'mock-season-id' } as any);
@@ -159,7 +159,7 @@ describe('saveSeason', () => {
 
 		it('handles repository errors gracefully', async () => {
 			vi.mocked(createSeason).mockRejectedValueOnce(new Error('Database error'));
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const data = {
 				name: 'Test',
 				country: 'USA',
@@ -214,7 +214,7 @@ describe('saveSeason', () => {
 
 		it('hides error details in production', async () => {
 			vi.mocked(createSeason).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockEnv.REZEPT_ENV = 'production';
+			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const data = {
 				name: 'Test',
 				country: 'USA',

@@ -10,8 +10,8 @@ type Config = {
 let config: Config = {
 	urlDebugList: [],
 	urlSkipList: [],
-	initialUrl: process.env.REZEPT_CRAWL_URL,
-	apiBase: process.env.REZEPT_API_BASE,
+	initialUrl: process.env.HARVEST_CRAWL_URL,
+	apiBase: process.env.HARVEST_API_BASE,
 };
 
 const rawArgs = process.argv.slice(2);
@@ -87,7 +87,7 @@ for (const url of inSiteUrls) {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-				Authorization: `Bearer ${process.env.REZEPT_API_KEY}`,
+				Authorization: `Bearer ${process.env.HARVEST_API_KEY}`,
 			},
 			body: JSON.stringify({ url, jsonld: jsonLD }),
 		});
@@ -127,7 +127,7 @@ async function checkForExisting(url: string): Promise<boolean> {
 		method: 'POST',
 		headers: {
 			'Content-Type': 'application/json',
-			Authorization: `Bearer ${process.env.REZEPT_API_KEY}`,
+			Authorization: `Bearer ${process.env.HARVEST_API_KEY}`,
 		},
 		body: JSON.stringify({ source: `${parsedURL.hostname}${parsedURL.pathname.replace(/\/$/, '')}` }),
 	});
