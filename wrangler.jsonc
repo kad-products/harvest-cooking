@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "rezept",
+	"name": "harvest-cooking",
 	"main": "src/worker.tsx",
 	"compatibility_date": "2025-08-21",
 	"compatibility_flags": ["nodejs_compat"],
@@ -11,8 +11,8 @@
 		"enabled": true
 	},
 	"vars": {
-		"WEBAUTHN_APP_NAME": "rezept",
-		"REZEPT_ENV": "development",
+		"WEBAUTHN_APP_NAME": "harvest-cooking",
+		"KAD_PRODUCTS_ENVIRONMENT": "development",
 		"LOG_LEVEL": "debug",
 		"LOG_LEVEL_TASK_OVERRIDE": ""
 	},
@@ -47,28 +47,28 @@
 	},
 	"d1_databases": [
 		{
-			"binding": "REZEPT_CORE",
-			"database_name": "rezept-core-local",
+			"binding": "D1_HARVEST_COOKING",
+			"database_name": "harvest-cooking-local",
 			"database_id": "local",
 			"migrations_dir": "drizzle"
 		}
 	],
 	"r2_buckets": [
 		{
-			"binding": "REZEPT_RECIPE_UPLOADS",
-			"bucket_name": "rezept-recipe-uploads-local"
+			"binding": "R2_HARVEST_RECIPE_UPLOADS",
+			"bucket_name": "harvest-recipe-uploads-local"
 		},
 		{
-			"binding": "REZEPT_RECIPE_SCRAPES",
-			"bucket_name": "rezept-recipe-scrapes-local"
+			"binding": "R2_HARVEST_RECIPE_SCRAPES",
+			"bucket_name": "harvest-recipe-scrapes-local"
 		},
 		{
-			"binding": "REZEPT_IMAGES",
-			"bucket_name": "rezept-images-local"
+			"binding": "R2_HARVEST_IMAGES",
+			"bucket_name": "harvest-images-local"
 		},
 		{
-			"binding": "REZEPT_ADMIN_OPERATIONS",
-			"bucket_name": "rezept-admin-operations-local"
+			"binding": "R2_HARVEST_ADMIN_OPERATIONS",
+			"bucket_name": "harvest-admin-operations-local"
 		}
 	],
 	"workflows": [
@@ -92,9 +92,9 @@
 		"integration": {
 			"d1_databases": [
 				{
-					"binding": "REZEPT_CORE",
+					"binding": "D1_HARVEST_COOKING",
 					"database_id": "1ea3d2e0-e4fe-4cd6-8469-2ab23bd51558",
-					"database_name": "rezept-core-integration",
+					"database_name": "harvest-cooking-integration",
 					"migrations_dir": "drizzle"
 				}
 			],
@@ -108,20 +108,20 @@
 			},
 			"r2_buckets": [
 				{
-					"binding": "REZEPT_RECIPE_UPLOADS",
-					"bucket_name": "rezept-recipe-uploads-integration"
+					"binding": "R2_HARVEST_RECIPE_UPLOADS",
+					"bucket_name": "harvest-recipe-uploads-integration"
 				},
 				{
-					"binding": "REZEPT_RECIPE_SCRAPES",
-					"bucket_name": "rezept-recipe-scrapes-integration"
+					"binding": "R2_HARVEST_RECIPE_SCRAPES",
+					"bucket_name": "harvest-recipe-scrapes-integration"
 				},
 				{
-					"binding": "REZEPT_IMAGES",
-					"bucket_name": "rezept-images-integration"
+					"binding": "R2_HARVEST_IMAGES",
+					"bucket_name": "harvest-images-integration"
 				},
 				{
-					"binding": "REZEPT_ADMIN_OPERATIONS",
-					"bucket_name": "rezept-admin-operations-integration"
+					"binding": "R2_HARVEST_ADMIN_OPERATIONS",
+					"bucket_name": "harvest-admin-operations-integration"
 				}
 			],
 			"analytics_engine_datasets": [
@@ -156,8 +156,8 @@
 				}
 			],
 			"vars": {
-				"WEBAUTHN_APP_NAME": "rezept",
-				"REZEPT_ENV": "integration",
+				"WEBAUTHN_APP_NAME": "harvest-cooking",
+				"KAD_PRODUCTS_ENVIRONMENT": "integration",
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
@@ -166,9 +166,9 @@
 		"staging": {
 			"d1_databases": [
 				{
-					"binding": "REZEPT_CORE",
+					"binding": "D1_HARVEST_COOKING",
 					"database_id": "8ef40bea-0c58-43b3-a1f0-7ebecd3ee11d",
-					"database_name": "rezept-core-staging",
+					"database_name": "harvest-cooking-staging",
 					"migrations_dir": "drizzle"
 				}
 			],
@@ -182,16 +182,16 @@
 			},
 			"r2_buckets": [
 				{
-					"binding": "REZEPT_RECIPE_UPLOADS",
-					"bucket_name": "rezept-recipe-uploads-staging"
+					"binding": "R2_HARVEST_RECIPE_UPLOADS",
+					"bucket_name": "harvest-recipe-uploads-staging"
 				},
 				{
-					"binding": "REZEPT_RECIPE_SCRAPES",
-					"bucket_name": "rezept-recipe-scrapes-staging"
+					"binding": "R2_HARVEST_RECIPE_SCRAPES",
+					"bucket_name": "harvest-recipe-scrapes-staging"
 				},
 				{
-					"binding": "REZEPT_IMAGES",
-					"bucket_name": "rezept-images-staging"
+					"binding": "R2_HARVEST_IMAGES",
+					"bucket_name": "harvest-images-staging"
 				}
 			],
 			"analytics_engine_datasets": [
@@ -216,8 +216,8 @@
 				}
 			],
 			"vars": {
-				"WEBAUTHN_APP_NAME": "rezept",
-				"REZEPT_ENV": "staging",
+				"WEBAUTHN_APP_NAME": "harvest-cooking",
+				"KAD_PRODUCTS_ENVIRONMENT": "staging",
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
@@ -226,19 +226,15 @@
 		"production": {
 			"routes": [
 				{
-					"pattern": "kad-rezept.com",
-					"custom_domain": true
-				},
-				{
-					"pattern": "www.kad-rezept.com",
+					"pattern": "harvest.cooking",
 					"custom_domain": true
 				}
 			],
 			"d1_databases": [
 				{
-					"binding": "REZEPT_CORE",
+					"binding": "D1_HARVEST_COOKING",
 					"database_id": "ff54cd4d-0099-4cb5-90e9-b9a2d8d6121e",
-					"database_name": "rezept-core-production",
+					"database_name": "harvest-cooking-production",
 					"migrations_dir": "drizzle"
 				}
 			],
@@ -252,16 +248,16 @@
 			},
 			"r2_buckets": [
 				{
-					"binding": "REZEPT_RECIPE_UPLOADS",
-					"bucket_name": "rezept-recipe-uploads-production"
+					"binding": "R2_HARVEST_RECIPE_UPLOADS",
+					"bucket_name": "harvest-recipe-uploads-production"
 				},
 				{
-					"binding": "REZEPT_RECIPE_SCRAPES",
-					"bucket_name": "rezept-recipe-scrapes-production"
+					"binding": "R2_HARVEST_RECIPE_SCRAPES",
+					"bucket_name": "harvest-recipe-scrapes-production"
 				},
 				{
-					"binding": "REZEPT_IMAGES",
-					"bucket_name": "rezept-images-production"
+					"binding": "R2_HARVEST_IMAGES",
+					"bucket_name": "harvest-images-production"
 				}
 			],
 			"analytics_engine_datasets": [
@@ -286,8 +282,8 @@
 				}
 			],
 			"vars": {
-				"WEBAUTHN_APP_NAME": "rezept",
-				"REZEPT_ENV": "production",
+				"WEBAUTHN_APP_NAME": "harvest-cooking",
+				"KAD_PRODUCTS_ENVIRONMENT": "production",
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
