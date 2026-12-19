@@ -3,7 +3,7 @@
 - **Date:** 2026-05-05
 - **Status:** Accepted
 - **Deciders:** Adam Dehnel
-- **Issue:** [#46 — Renovate/dependabot setup](https://github.com/kad-products/rezept-core/issues/46)
+- **Issue:** [#46 — Renovate/dependabot setup](https://github.com/kad-products/harvest-cooking/issues/46)
 
 ---
 

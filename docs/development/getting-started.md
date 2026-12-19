@@ -15,13 +15,13 @@ Check out the [**video walkthrough**](../videos/getting-started.mp4) of this set
 
 1. Open VS Code and open the Command Palette (`Cmd+Shift+P`)
 2. Type **Git: Clone** and select it
-3. Paste `https://github.com/kad-products/rezept-core.git` and press Enter
+3. Paste `https://github.com/kad-products/harvest-cooking.git` and press Enter
 4. Choose a folder to clone into — VS Code will open the project automatically when it's done
 
 **Option B — Terminal**
 
 ```bash
-git clone https://github.com/kad-products/rezept-core.git
+git clone https://github.com/kad-products/harvest-cooking.git
 cd rezept-core
 ```
 

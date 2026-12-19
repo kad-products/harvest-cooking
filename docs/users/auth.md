@@ -38,7 +38,7 @@ If your device supports a password manager or cloud keychain (iCloud Keychain, G
 
 New accounts start with a **Basic** role, which lets you create and manage recipes. Some features — like managing seasons — require an **Admin** role.
 
-To request an upgrade, create an [issue in Rezept](https://github.com/kad-products/rezept-core/issues) (use the blank issue option) and include your username so he can find your account.
+To request an upgrade, create an [issue in Rezept](https://github.com/kad-products/harvest-cooking/issues) (use the blank issue option) and include your username so he can find your account.
 
 ---
 

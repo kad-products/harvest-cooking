@@ -3,7 +3,7 @@
 - **Date:** 2026-05-31
 - **Status:** Accepted
 - **Deciders:** Adam Dehnel
-- **Issue:** [#47 — React testing](https://github.com/kad-products/rezept-core/issues/47)
+- **Issue:** [#47 — React testing](https://github.com/kad-products/harvest-cooking/issues/47)
 
 ---
 

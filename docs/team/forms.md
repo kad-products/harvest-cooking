@@ -34,7 +34,7 @@ Validation also runs **server-side** when the form is submitted, using the same 
 
 On-blur validation has a known UX rough edge: a user filling out a form top-to-bottom may see errors appear on earlier fields as they move forward, before they've had a chance to complete and review the whole form. This can feel jarring, especially on longer forms like the recipe form.
 
-This behavior is under active review ([#126](https://github.com/kad-products/rezept-core/issues/126)) — the team hasn't settled on the right trigger (on blur, on submit, or hybrid). The current behavior should be considered provisional.
+This behavior is under active review ([#126](https://github.com/kad-products/harvest-cooking/issues/126)) — the team hasn't settled on the right trigger (on blur, on submit, or hybrid). The current behavior should be considered provisional.
 
 ## Submission and feedback
 
@@ -55,9 +55,9 @@ If more file upload features are added, centralising this into a reusable compon
 
 ## Known gaps and open questions
 
-| Area                              | Status                                                                                             |
-| --------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Validation timing                 | On-blur behavior under review — see [#126](https://github.com/kad-products/rezept-core/issues/126) |
-| Success UX                        | Currently plain text; no redirects or toast notifications                                          |
-| File upload                       | No shared component; handled ad-hoc per upload surface                                             |
-| Select and Textarea accessibility | Not yet fully aligned with the Radix Form pattern used by other inputs                             |
+| Area                              | Status                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Validation timing                 | On-blur behavior under review — see [#126](https://github.com/kad-products/harvest-cooking/issues/126) |
+| Success UX                        | Currently plain text; no redirects or toast notifications                                              |
+| File upload                       | No shared component; handled ad-hoc per upload surface                                                 |
+| Select and Textarea accessibility | Not yet fully aligned with the Radix Form pattern used by other inputs                                 |

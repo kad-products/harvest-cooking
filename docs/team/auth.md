@@ -71,7 +71,7 @@ Two interrupters gate access:
 
 **`requirePermissions(...permissions)`** — throws a 403 error if the user lacks one or more of the required permissions. Always used after `requireAuthentication` since it assumes a user is present.
 
-**What the user sees** when hitting a protected page without being logged in: currently the app renders an in-page error component (HTTP 200 response with an error UI) rather than redirecting to login. This is a known UX gap being tracked in [issue #127](https://github.com/kad-products/rezept-core/issues/127) — the redirect-vs-interstitial behavior isn't finalized yet.
+**What the user sees** when hitting a protected page without being logged in: currently the app renders an in-page error component (HTTP 200 response with an error UI) rather than redirecting to login. This is a known UX gap being tracked in [issue #127](https://github.com/kad-products/harvest-cooking/issues/127) — the redirect-vs-interstitial behavior isn't finalized yet.
 
 **API routes** return a JSON error response (401 or 403) to unauthenticated/unauthorized callers — appropriate for programmatic access.
 
@@ -91,8 +91,8 @@ See [`docs/permissions.md`](../permissions.md) and [`docs/roles.md`](../roles.md
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Account recovery               | Not implemented — if a user loses all devices with their passkey and has no synced keychain, they cannot log in. Tracking: no open issue yet.        |
 | Multiple credentials per user  | The data model supports it (`credentials` table allows many per user) but there is no UI to register a second device without creating a new account. |
-| Auth failure UX on page routes | Currently shows an in-page error component rather than redirecting to login. See [#127](https://github.com/kad-products/rezept-core/issues/127).     |
-| Auth middleware refactor       | The session/user middleware and interrupter patterns are being reviewed. See [#123](https://github.com/kad-products/rezept-core/issues/123).         |
+| Auth failure UX on page routes | Currently shows an in-page error component rather than redirecting to login. See [#127](https://github.com/kad-products/harvest-cooking/issues/127). |
+| Auth middleware refactor       | The session/user middleware and interrupter patterns are being reviewed. See [#123](https://github.com/kad-products/harvest-cooking/issues/123).     |
 | Login page polish              | The login page currently renders raw JSON debug output (`ctx`, session) below the login form. This is development scaffolding, not a finished UI.    |
 | Username management            | Users cannot change their username after registration.                                                                                               |
 

@@ -51,10 +51,10 @@ See [storybook.md](../development/storybook.md) for how to run Storybook locally
 
 Quick links to the repository:
 
-- [Issues](https://github.com/kad-products/rezept-core/issues)
-- [Pull requests](https://github.com/kad-products/rezept-core/pulls)
-- [Releases](https://github.com/kad-products/rezept-core/releases)
-- [Changelog](https://github.com/kad-products/rezept-core/blob/main/CHANGELOG.md)
+- [Issues](https://github.com/kad-products/harvest-cooking/issues)
+- [Pull requests](https://github.com/kad-products/harvest-cooking/pulls)
+- [Releases](https://github.com/kad-products/harvest-cooking/releases)
+- [Changelog](https://github.com/kad-products/harvest-cooking/blob/main/CHANGELOG.md)
 
 ## How the dashboard is updated
 

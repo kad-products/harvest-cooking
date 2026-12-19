@@ -84,4 +84,4 @@ Newcomer to the space that feels just like that: a newcomer. Run by a well estab
 
 ## Links and References
 
-- [Evaluation issue](https://github.com/kad-products/rezept-core/issues/3)
+- [Evaluation issue](https://github.com/kad-products/harvest-cooking/issues/3)

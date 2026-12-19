@@ -16,7 +16,7 @@ See [`docs/permissions.md`](../permissions.md) and [`docs/roles.md`](../roles.md
 
 ## Upgrading a user's role
 
-There is no in-app request mechanism as it won't happen often so just create an [issue in Rezept](https://github.com/kad-products/rezept-core/issues) (use the blank issue option) and include your username so he can find your account.
+There is no in-app request mechanism as it won't happen often so just create an [issue in Rezept](https://github.com/kad-products/harvest-cooking/issues) (use the blank issue option) and include your username so he can find your account.
 
 **To process the request:**
 

@@ -54,4 +54,4 @@ Honestly didn't actually try it. After Pino I researched a little bit about Clou
 
 ## Links and References
 
-- [Original work issue](https://github.com/kad-products/rezept-core/issues/7)
+- [Original work issue](https://github.com/kad-products/harvest-cooking/issues/7)

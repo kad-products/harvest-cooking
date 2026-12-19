@@ -1,6 +1,6 @@
 # Renovate Setup
 
-Renovate runs self-hosted via GitHub Actions. See [ADR-0006](../decisions/0006-dependency-update-automation.md) and [issue #46](https://github.com/kad-products/rezept-core/issues/46) for the decision context.
+Renovate runs self-hosted via GitHub Actions. See [ADR-0006](../decisions/0006-dependency-update-automation.md) and [issue #46](https://github.com/kad-products/harvest-cooking/issues/46) for the decision context.
 
 ## How it runs
 
