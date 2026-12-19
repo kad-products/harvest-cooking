@@ -16,4 +16,4 @@ jobs:
             -f limit=collaborators_only \
             -f expiry=six_months
         env:
-          GH_TOKEN: ${{ secrets.REZEPT_CORE_WORKFLOW_AUTOMATION }}
+          GH_TOKEN: ${{ secrets.KAD_GITHUB_TOKEN }}
