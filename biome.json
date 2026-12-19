@@ -27,12 +27,6 @@
 			"arrowParentheses": "asNeeded"
 		}
 	},
-	"css": {
-		"formatter": {
-			"enabled": true,
-			"indentStyle": "tab"
-		}
-	},
 	"files": {
 		"includes": [
 			"**",
@@ -44,11 +38,10 @@
 			"!**/dist",
 			"!**/.wrangler",
 			"!**/bundle-stats*.html",
-			"!playwright-report",
-			"!test-results",
-			"!playwright/.cache",
-			"!storybook-static",
-			"!tests"
+			"!**/playwright",
+			"!**/playwright-report",
+			"!**/test-results",
+			"!**/.pnpm-store"
 		]
 	},
 	"overrides": [
