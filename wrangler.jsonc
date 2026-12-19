@@ -50,7 +50,8 @@
 			"binding": "D1_HARVEST_COOKING",
 			"database_name": "harvest-cooking-local",
 			"database_id": "local",
-			"migrations_dir": "drizzle"
+			"migrations_dir": "drizzle",
+			"migrations_pattern": "drizzle/*/migration.sql"
 		}
 	],
 	"r2_buckets": [
@@ -95,7 +96,8 @@
 					"binding": "D1_HARVEST_COOKING",
 					"database_id": "1ea3d2e0-e4fe-4cd6-8469-2ab23bd51558",
 					"database_name": "harvest-cooking-integration",
-					"migrations_dir": "drizzle"
+					"migrations_dir": "drizzle",
+					"migrations_pattern": "drizzle/*/migration.sql"
 				}
 			],
 			"durable_objects": {
@@ -169,7 +171,8 @@
 					"binding": "D1_HARVEST_COOKING",
 					"database_id": "8ef40bea-0c58-43b3-a1f0-7ebecd3ee11d",
 					"database_name": "harvest-cooking-staging",
-					"migrations_dir": "drizzle"
+					"migrations_dir": "drizzle",
+					"migrations_pattern": "drizzle/*/migration.sql"
 				}
 			],
 			"durable_objects": {
@@ -235,7 +238,8 @@
 					"binding": "D1_HARVEST_COOKING",
 					"database_id": "ff54cd4d-0099-4cb5-90e9-b9a2d8d6121e",
 					"database_name": "harvest-cooking-production",
-					"migrations_dir": "drizzle"
+					"migrations_dir": "drizzle",
+					"migrations_pattern": "drizzle/*/migration.sql"
 				}
 			],
 			"durable_objects": {
