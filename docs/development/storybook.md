@@ -45,17 +45,17 @@ import type { Meta, StoryObj } from '@storybook/react';
 import RzCard from './RzCard';
 
 const meta: Meta<typeof RzCard> = {
-  component: RzCard,
+	component: RzCard,
 };
 export default meta;
 
 type Story = StoryObj<typeof RzCard>;
 
 export const Default: Story = {
-  args: {
-    title: 'Summer Pasta',
-    actions: [{ href: '#', text: 'View' }],
-  },
+	args: {
+		title: 'Summer Pasta',
+		actions: [{ href: '#', text: 'View' }],
+	},
 };
 ```
 

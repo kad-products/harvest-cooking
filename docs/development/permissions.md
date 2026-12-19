@@ -30,18 +30,18 @@ All permissions are defined in the `permissions` object in `src/middleware/permi
 
 ```typescript
 const permissions = {
-  seasons: {
-    create: ['ADMIN'],
-    read: ['*'],
-    update: ['ADMIN'],
-    delete: ['ADMIN'],
-  },
-  recipes: {
-    create: ['ADMIN', 'BASIC'],
-    read: ['*'],
-    update: ['ADMIN', 'BASIC'],
-    delete: ['ADMIN', 'BASIC'],
-  },
+	seasons: {
+		create: ['ADMIN'],
+		read: ['*'],
+		update: ['ADMIN'],
+		delete: ['ADMIN'],
+	},
+	recipes: {
+		create: ['ADMIN', 'BASIC'],
+		read: ['*'],
+		update: ['ADMIN', 'BASIC'],
+		delete: ['ADMIN', 'BASIC'],
+	},
 };
 ```
 
@@ -69,15 +69,9 @@ notes: {
 Use `requirePermissions` as the first entry in your `serverAction` middleware array. It accepts one or more permission strings and requires the user to have **all** of them.
 
 ```typescript
-export const deleteRecipe = serverAction([
-  requirePermissions('recipes:delete'),
-  _deleteRecipe,
-]);
+export const deleteRecipe = serverAction([requirePermissions('recipes:delete'), _deleteRecipe]);
 
-export const adminAction = serverAction([
-  requirePermissions('recipes:delete', 'seasons:delete'),
-  _adminAction,
-]);
+export const adminAction = serverAction([requirePermissions('recipes:delete', 'seasons:delete'), _adminAction]);
 ```
 
 The underlying handler (prefixed with `_`) is exported separately for testing and should not be called directly in application code:
@@ -87,7 +81,7 @@ The underlying handler (prefixed with `_`) is exported separately for testing an
  * @private - exported for testing only, do not use directly
  */
 export async function _deleteRecipe(id: string): Promise<ActionState<void>> {
-  // ...
+	// ...
 }
 ```
 
@@ -126,9 +120,8 @@ When testing server actions that use `requirePermissions`, mock `rwsdk/worker` t
 
 ```typescript
 vi.mock('rwsdk/worker', () => ({
-  getRequestInfo: () => mockRequestInfo,
-  serverAction: (action: any) =>
-    Array.isArray(action) ? action[action.length - 1] : action,
+	getRequestInfo: () => mockRequestInfo,
+	serverAction: (action: any) => (Array.isArray(action) ? action[action.length - 1] : action),
 }));
 ```
 

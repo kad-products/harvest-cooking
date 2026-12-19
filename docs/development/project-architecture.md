@@ -123,25 +123,25 @@ flowchart TD
 
 ## Type map
 
-| Directory | Type | Role |
-|---|---|---|
-| `src/middleware/` | Middleware | Global request enrichment and guards; runs before route matching |
-| `src/interrupters/` | Interruptors | Per-route guards; `return` a Response to halt with a known response, `throw` to surface to the nearest `except` handler |
-| `src/pages/` | Pages | Route handlers for browser navigation; async RSCs that fetch from repositories |
-| `src/api/` | API handlers | Route handlers for HTTP endpoints; return `Response.json()` |
-| `src/actions/` | Actions | Server functions for form mutations; return `ActionState<T>` |
-| `src/steps/` | Steps | Shared pipeline logic called by actions and API handlers; throw `RzStepError` |
-| `src/repositories/` | Repositories | Data access layer; the only place that imports `db` and `@/models` |
-| `src/schemas/` | Schemas | Zod input validation; called by actions and API handlers before repository access |
-| `src/forms/` | Forms | Client-side form components; call server actions on submit |
-| `src/components/` | Components | Reusable React components; receive data as props |
-| `src/layouts/` | Layouts | Page-level wrapper components providing consistent navigation chrome |
-| `src/types/` | Types | TypeScript types used by more than one file; barrel-exported from `index.ts`. Single-use types may be defined inline in their consumer. |
-| `src/models/` | Models | Drizzle table schemas and relations; source of truth for migrations |
-| `src/durable-objects/` | Durable Objects | Cloudflare Durable Object classes (currently: session management) |
-| `src/workflows/` | Workflows | Cloudflare Workflow classes for durable background processing; triggered via API, each step independently retried |
-| `src/analytics/` | Analytics | Fire-and-forget CF Analytics Engine helpers; called by middleware and actions to record discrete events |
-| `src/data/` | Static data | Reference data used by forms and pages (countries, months, permissions) |
+| Directory              | Type            | Role                                                                                                                                    |
+| ---------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/middleware/`      | Middleware      | Global request enrichment and guards; runs before route matching                                                                        |
+| `src/interrupters/`    | Interruptors    | Per-route guards; `return` a Response to halt with a known response, `throw` to surface to the nearest `except` handler                 |
+| `src/pages/`           | Pages           | Route handlers for browser navigation; async RSCs that fetch from repositories                                                          |
+| `src/api/`             | API handlers    | Route handlers for HTTP endpoints; return `Response.json()`                                                                             |
+| `src/actions/`         | Actions         | Server functions for form mutations; return `ActionState<T>`                                                                            |
+| `src/steps/`           | Steps           | Shared pipeline logic called by actions and API handlers; throw `RzStepError`                                                           |
+| `src/repositories/`    | Repositories    | Data access layer; the only place that imports `db` and `@/models`                                                                      |
+| `src/schemas/`         | Schemas         | Zod input validation; called by actions and API handlers before repository access                                                       |
+| `src/forms/`           | Forms           | Client-side form components; call server actions on submit                                                                              |
+| `src/components/`      | Components      | Reusable React components; receive data as props                                                                                        |
+| `src/layouts/`         | Layouts         | Page-level wrapper components providing consistent navigation chrome                                                                    |
+| `src/types/`           | Types           | TypeScript types used by more than one file; barrel-exported from `index.ts`. Single-use types may be defined inline in their consumer. |
+| `src/models/`          | Models          | Drizzle table schemas and relations; source of truth for migrations                                                                     |
+| `src/durable-objects/` | Durable Objects | Cloudflare Durable Object classes (currently: session management)                                                                       |
+| `src/workflows/`       | Workflows       | Cloudflare Workflow classes for durable background processing; triggered via API, each step independently retried                       |
+| `src/analytics/`       | Analytics       | Fire-and-forget CF Analytics Engine helpers; called by middleware and actions to record discrete events                                 |
+| `src/data/`            | Static data     | Reference data used by forms and pages (countries, months, permissions)                                                                 |
 
 ## Internal utilities
 

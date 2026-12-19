@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"formatter": {
 		"enabled": true,
 		"formatWithErrors": false,
@@ -31,6 +31,8 @@
 		"includes": [
 			"**",
 			"!.claude",
+			"!CHANGELOG.md",
+			"!pnpm-workspace.yaml",
 			"!coverage",
 			"!worker-configuration.d.ts",
 			"!**/.terraform",
@@ -40,6 +42,7 @@
 			"!**/bundle-stats*.html",
 			"!**/playwright",
 			"!**/playwright-report",
+			"!**/storybook-static",
 			"!**/test-results",
 			"!**/.pnpm-store"
 		]

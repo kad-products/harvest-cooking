@@ -78,14 +78,9 @@ import { expect, test } from '@playwright/experimental-ct-react';
 import RzCard from './RzCard';
 
 test('renders title and actions', async ({ mount }) => {
-  const component = await mount(
-    <RzCard
-      title="Pasta Carbonara"
-      actions={[{ href: '/recipes/1', text: 'View' }]}
-    />,
-  );
-  await expect(component).toContainText('Pasta Carbonara');
-  await expect(component).toContainText('View');
+	const component = await mount(<RzCard title="Pasta Carbonara" actions={[{ href: '/recipes/1', text: 'View' }]} />);
+	await expect(component).toContainText('Pasta Carbonara');
+	await expect(component).toContainText('View');
 });
 ```
 
@@ -95,10 +90,8 @@ test('renders title and actions', async ({ mount }) => {
 
 ```tsx
 test('renders title and actions', async ({ mount }) => {
-  const component = await mount(
-    <RzCard title="Pasta Carbonara" actions={[{ href: '/recipes/1', text: 'View' }]} />,
-  );
-  await expect(component).toHaveScreenshot();
+	const component = await mount(<RzCard title="Pasta Carbonara" actions={[{ href: '/recipes/1', text: 'View' }]} />);
+	await expect(component).toHaveScreenshot();
 });
 ```
 
@@ -110,11 +103,11 @@ Use the `page` fixture for interaction (`click`, keyboard, etc.) and content ass
 
 ```tsx
 test('shows validation error when field is empty', async ({ mount, page }) => {
-  await mount(<MyForm />);
+	await mount(<MyForm />);
 
-  await page.getByRole('button', { name: 'Submit' }).click();
+	await page.getByRole('button', { name: 'Submit' }).click();
 
-  await expect(page.getByText('This field is required')).toBeVisible();
+	await expect(page.getByText('This field is required')).toBeVisible();
 });
 ```
 
@@ -124,20 +117,20 @@ Some Radix UI components (`RzDialog` and others that use `*.Portal`) render thei
 
 ```tsx
 test('opens when trigger is clicked', async ({ mount, page }) => {
-  await mount(
-    <RzDialog trigger={<button type="button">Open</button>} title="Confirm Action">
-      <p>Dialog body content</p>
-    </RzDialog>,
-  );
+	await mount(
+		<RzDialog trigger={<button type="button">Open</button>} title="Confirm Action">
+			<p>Dialog body content</p>
+		</RzDialog>,
+	);
 
-  // Dialog is not yet visible
-  await expect(page.getByRole('dialog')).not.toBeVisible();
+	// Dialog is not yet visible
+	await expect(page.getByRole('dialog')).not.toBeVisible();
 
-  await page.getByRole('button', { name: 'Open' }).click();
+	await page.getByRole('button', { name: 'Open' }).click();
 
-  // Content lives in the portal, so query via `page`
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog')).toContainText('Confirm Action');
+	// Content lives in the portal, so query via `page`
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expect(page.getByRole('dialog')).toContainText('Confirm Action');
 });
 ```
 
@@ -148,6 +141,7 @@ test('opens when trigger is clicked', async ({ mount, page }) => {
 CT coverage is scoped to design-system components (`src/components/design-system/`). Single-use page-level components are left untested at this layer — they're better verified by running the app.
 
 For design-system components:
+
 - **Behavioral tests** for any component with interaction: clicks, toggles, keyboard navigation, conditional rendering based on props
 - **Screenshot tests** where you want visual regression coverage against unintentional appearance changes
 - Both can coexist in the same file

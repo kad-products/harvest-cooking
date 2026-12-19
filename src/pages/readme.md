@@ -28,12 +28,8 @@ Each page file exports a single default async component:
 
 ```tsx
 export default async function Pages__recipes__listing({ ctx, params }: RequestInfo) {
-    const recipes = await getRecipes(ctx.user.id);
-    return (
-        <AppLayout>
-            {/* ... */}
-        </AppLayout>
-    );
+	const recipes = await getRecipes(ctx.user.id);
+	return <AppLayout>{/* ... */}</AppLayout>;
 }
 ```
 
@@ -45,8 +41,8 @@ import { route } from 'rwsdk/router';
 import { requireAuthentication } from '@/interrupters/require-authentication';
 
 export default [
-    route('/', [requireAuthentication, Pages__recipes__listing]),
-    route('/:recipeId', [requireAuthentication, Pages__recipes__view]),
+	route('/', [requireAuthentication, Pages__recipes__listing]),
+	route('/:recipeId', [requireAuthentication, Pages__recipes__view]),
 ];
 ```
 
@@ -61,7 +57,7 @@ prefix('/recipes', recipeRoutes),
 
 ## Naming
 
-Components are named `Pages__<section>__<pagename>` such that the name essentially maps to the directory path and filename of the page file with directories being represented by double underscores (`__`) and hyphens being changed to single underscores.  So `src/pages/not-found.tsx` should be `Pages__not_found` and `src/pages/admin/users/edit.tsx` should be `Pages__admin__users__edit`.
+Components are named `Pages__<section>__<pagename>` such that the name essentially maps to the directory path and filename of the page file with directories being represented by double underscores (`__`) and hyphens being changed to single underscores. So `src/pages/not-found.tsx` should be `Pages__not_found` and `src/pages/admin/users/edit.tsx` should be `Pages__admin__users__edit`.
 
 ## Accessing context and params
 

@@ -22,6 +22,7 @@ See [Testing Guide](./testing-guide.md) for comprehensive testing patterns. Key 
 Forms use **TanStack Form** for state and validation and **Radix UI Form** for accessible structure. See `src/forms/readme.md` for the full pattern including field components, validation setup, and the Radix/TanStack bridge.
 
 Key rules:
+
 - Always import `useAppForm` from `./context`, never directly from `@tanstack/react-form`
 - Validation runs `onBlur` against the Zod schema — under review for UX reasons (see #126)
 - File uploads are not handled through TanStack Form; use `request.formData()` in the API handler directly
@@ -74,9 +75,9 @@ Zod schema utility constants in `src/schemas/utils.ts` use `satisfies z.ZodType<
 
 ```ts
 export const optionalString = z
-    .union([z.string(), z.null()])
-    .transform(val => val?.trim() || undefined)
-    .optional() satisfies z.ZodType<string | undefined>;
+	.union([z.string(), z.null()])
+	.transform(val => val?.trim() || undefined)
+	.optional() satisfies z.ZodType<string | undefined>;
 ```
 
 A normal type annotation isn't practical here — the full Zod chain type is too complex to write by hand (which is why `src/schemas/` is excluded from the Biome `useExplicitType` rule). `satisfies` checks the output contract at compile time without widening the variable's inferred type, so chaining (`.pipe()` etc.) still works at call sites.
@@ -101,6 +102,7 @@ Apply this only to schema utils in `src/schemas/utils.ts`. Don't add `satisfies`
 - Things that TypeScript types already express
 
 **Good comment:**
+
 ```typescript
 // Use proxy pattern to avoid passing database through production code.
 // See testing-guide.md for full explanation.
@@ -108,6 +110,7 @@ export default new Proxy(...)
 ```
 
 **Bad comment:**
+
 ```typescript
 // This function gets a season by ID
 export async function getSeasonById(id: string) { ... }

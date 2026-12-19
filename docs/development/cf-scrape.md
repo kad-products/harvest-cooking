@@ -1,6 +1,6 @@
 # CF Scrape 
 
-While I don't love scraping other peoples' sites we're trying to build a web of connecting cooks to recipes and we can't realistically wait til we have manually entered enough recipes for our site to be useful.  We're going to try to start building out a decent library of recipes and plan to give full attribution, encourage linking to the source, and even work on ways to pay the authors via our app.  
+While I don't love scraping other peoples' sites we're trying to build a web of connecting cooks to recipes and we can't realistically wait til we have manually entered enough recipes for our site to be useful. We're going to try to start building out a decent library of recipes and plan to give full attribution, encourage linking to the source, and even work on ways to pay the authors via our app.
 
 To start a scrape:
 

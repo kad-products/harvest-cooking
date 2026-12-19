@@ -16,6 +16,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 ## Branch Protection
 
 Main branch requires:
+
 - Passing tests
 - Passing commitlint (conventional commits)
 - Pull request (even if you're the only dev - good practice)

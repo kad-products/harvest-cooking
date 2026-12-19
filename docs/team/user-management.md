@@ -5,6 +5,7 @@
 All new accounts are created with the **Basic** role. Basic users can create and manage recipes but cannot manage seasons or access admin pages.
 
 The **Admin** role adds:
+
 - Season management (create, edit, delete)
 - Access to the admin dashboard (`/admin`)
 - Ability to view and edit any user's role

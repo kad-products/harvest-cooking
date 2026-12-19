@@ -41,6 +41,7 @@ throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [actua
 When every caller of a lookup function needs the same related data, the repository function should return the composite shape — not a flat record that callers immediately augment with follow-up queries. Leaving assembly to callers produces N+1 patterns and forces every call site to understand the entity's structure.
 
 **Prefer:**
+
 ```ts
 // getRecipeById returns the full tree because every caller needs it
 const recipe = await getRecipeById(id, logger);
@@ -48,6 +49,7 @@ const recipe = await getRecipeById(id, logger);
 ```
 
 **Over:**
+
 ```ts
 const recipe = await getRecipeById(id, logger);
 const sections = await getSectionsByRecipeId(id, logger);

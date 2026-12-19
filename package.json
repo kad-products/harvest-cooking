@@ -12,6 +12,8 @@
 		"biome:check": "biome check",
 		"biome:fix": "biome check --write .",
 		"build": "vite build",
+		"ci:lint": "pnpm types:check && pnpm biome:check && pnpm prettier:check && pnpm knip:check",
+		"ci:tests": "pnpm test:run && pnpm test:workers:run && pnpm build",
 		"clean": "npm run clean:vite",
 		"clean:vite": "rm -rf ./node_modules/.vite",
 		"db:load": "tsx scripts/db-load.ts",
@@ -41,7 +43,7 @@
 		"test:ui": "vitest --ui",
 		"test:workers": "vitest --config vitest.workers.config.ts",
 		"test:workers:run": "vitest run --config vitest.workers.config.ts",
-		"type-check": "tsc",
+		"types:check": "tsc",
 		"worker:run": "rw-scripts worker-run"
 	},
 	"lint-staged": {
@@ -79,7 +81,7 @@
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.3.13",
+		"@biomejs/biome": "^2.6.11",
 		"@cloudflare/vite-plugin": "1.45.0",
 		"@cloudflare/vitest-pool-workers": "^0.22.0",
 		"@cloudflare/workers-types": "^5.0.0",

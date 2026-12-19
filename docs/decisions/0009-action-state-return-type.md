@@ -29,7 +29,7 @@ On a successful mutation, `data` holds the record returned by the repository —
 
 ```ts
 export async function _saveWidget(formData: WidgetFormInput): Promise<ActionState<WidgetDBRead>> {
-    // ...
+	// ...
 }
 ```
 

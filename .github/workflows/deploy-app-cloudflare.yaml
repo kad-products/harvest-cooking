@@ -2,7 +2,7 @@ name: Deploy App to Cloudflare
 
 on:
   release:
-    types: 
+    types:
       - published
 
 concurrency:

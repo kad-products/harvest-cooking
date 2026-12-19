@@ -3,6 +3,7 @@
 ## Overview
 
 This project uses **Vitest** for all testing. Our testing strategy prioritizes:
+
 1. **Schema validation** - Ensure data shapes are correct
 2. **Repository functions** - Verify database operations work
 3. **Server actions** - Test business logic and auth
@@ -20,14 +21,15 @@ We write tests in this order because they build on each other - schemas validate
 
 This project uses two separate Vitest configurations:
 
-| Config | Command | Runs |
-|---|---|---|
-| `vitest.config.ts` | `pnpm test` | All `*.test.ts` files (unit, schema, middleware, repo) |
-| `vitest.workers.config.ts` | `pnpm test:workers` | All `*.integration.test.ts` files |
+| Config                     | Command             | Runs                                                   |
+| -------------------------- | ------------------- | ------------------------------------------------------ |
+| `vitest.config.ts`         | `pnpm test`         | All `*.test.ts` files (unit, schema, middleware, repo) |
+| `vitest.workers.config.ts` | `pnpm test:workers` | All `*.integration.test.ts` files                      |
 
 Integration tests run inside the actual Cloudflare Workers runtime via `@cloudflare/vitest-pool-workers`. This gives them a real Miniflare D1 binding backed by the Drizzle D1 adapter — the same code path as production. Incompatibilities that only surface in the Workers runtime (D1-specific query behaviour, batch semantics, etc.) will fail here rather than silently pass in a Node.js libsql environment.
 
 ## Project Structure
+
 ```
 src/
   schemas/
@@ -60,6 +62,7 @@ tests/
 See `tests/readme.md` for details on each support file.
 
 ## Running Tests
+
 ```bash
 # Run all unit/schema/repo/middleware tests
 pnpm test
@@ -86,14 +89,15 @@ These use an in-memory libsql database created fresh for each test:
 ```typescript
 // tests/setup.ts
 export async function createTestDb() {
-  const client = createClient({ url: ':memory:' });
-  const db = drizzle(client, { schema });
-  await migrate(db, { migrationsFolder: './drizzle' });
-  return db;
+	const client = createClient({ url: ':memory:' });
+	const db = drizzle(client, { schema });
+	await migrate(db, { migrationsFolder: './drizzle' });
+	return db;
 }
 ```
 
 **Key points:**
+
 - `:memory:` — no files, everything in RAM, fastest possible reset
 - Fresh database per test via `resetDb()` in `beforeEach`
 - D1 fidelity is not the goal here; that's what the integration tests are for
@@ -105,12 +109,13 @@ These run inside Miniflare (the local Workers runtime) with a real D1 binding:
 ```typescript
 // tests/setup.workers.ts
 beforeEach(async () => {
-  await reset();                                          // wipe all D1 data
-  await applyD1Migrations(env.REZEPT_CORE, env.TEST_MIGRATIONS);  // re-apply schema
+	await reset(); // wipe all D1 data
+	await applyD1Migrations(env.REZEPT_CORE, env.TEST_MIGRATIONS); // re-apply schema
 });
 ```
 
 **Key points:**
+
 - `reset()` + `applyD1Migrations()` in `beforeEach` gives per-test isolation — the workers pool does not isolate D1 storage between tests automatically
 - `env.REZEPT_CORE` is a real D1 binding; `src/db.ts` resolves normally against it
 - Uses `tests/wrangler.test.jsonc` — a minimal config with only the D1 binding (no Durable Objects, R2, or assets) to avoid Miniflare holding open background connections
@@ -133,7 +138,7 @@ export async function resetDb() {
 export default new Proxy({} as TestableDB, {
 	get<K extends keyof TestableDB>(_target: TestableDB, prop: K): TestableDB[K] {
 		return db[prop];
-	}
+	},
 }) as TestableDB;
 ```
 
@@ -149,6 +154,7 @@ resolve: {
 ```
 
 **How it works:**
+
 1. Production code imports from `@/db` normally
 2. In tests, that import is redirected to our mock
 3. The Proxy forwards all operations to the current `db` instance
@@ -156,6 +162,7 @@ resolve: {
 5. No need to pass `database` parameters through your code
 
 **Benefits:**
+
 - Production code stays clean (no test-specific parameters)
 - Complete database isolation between tests
 - Works seamlessly at any layer (repositories, actions, middleware)
@@ -165,6 +172,7 @@ resolve: {
 ### Global Mocks (vitest.config.ts)
 
 These are "infrastructure" that doesn't exist in Node/test environment:
+
 ```typescript
 resolve: {
   alias: {
@@ -183,13 +191,15 @@ For things you want to control per-test (auth state, external dependencies):
 ```typescript
 // Mock auth to control who's logged in
 const mockRequestInfo = {
-  ctx: { user: { id: 'test-user-id' } },
-  request: new Request('https://example.com'),
-  response: { headers: new Headers() }
+	ctx: { user: { id: 'test-user-id' } },
+	request: new Request('https://example.com'),
+	response: { headers: new Headers() },
 };
 
 vi.mock('rwsdk/worker', () => ({
-  get requestInfo() { return mockRequestInfo; }
+	get requestInfo() {
+		return mockRequestInfo;
+	},
 }));
 
 // Change per test
@@ -202,7 +212,7 @@ mockRequestInfo.ctx.user = null; // Now unauthenticated
 import { resetDb } from '../../../tests/mocks/db';
 
 beforeEach(async () => {
-  await resetDb(); // Fresh database for each test
+	await resetDb(); // Fresh database for each test
 });
 
 // Then just use your repositories/actions normally
@@ -214,20 +224,21 @@ const season = await createSeason(data, userId);
 ### Schema Tests
 
 Test Zod validation exhaustively:
+
 ```typescript
 describe('CreateSeason schema', () => {
-  it('accepts valid data', () => {
-    const result = schema.safeParse(validData);
-    expect(result.success).toBe(true);
-  });
+	it('accepts valid data', () => {
+		const result = schema.safeParse(validData);
+		expect(result.success).toBe(true);
+	});
 
-  it('rejects invalid country code', () => {
-    const result = schema.safeParse({ ...validData, country: 'INVALID' });
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues.map(i => i.path[0])).toContain('country');
-    }
-  });
+	it('rejects invalid country code', () => {
+		const result = schema.safeParse({ ...validData, country: 'INVALID' });
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error.issues.map(i => i.path[0])).toContain('country');
+		}
+	});
 });
 ```
 
@@ -242,19 +253,19 @@ import { resetDb } from '../../../tests/mocks/db';
 import { createUser } from '../users';
 
 beforeEach(async () => {
-  await resetDb();
+	await resetDb();
 });
 
 it('creates user with username', async () => {
-  const user = await createUser('johndoe');
-  expect(user.username).toBe('johndoe');
-  expect(user.id).toBeDefined();
+	const user = await createUser('johndoe');
+	expect(user.username).toBe('johndoe');
+	expect(user.id).toBeDefined();
 });
 
 it('retrieves user by id', async () => {
-  const created = await createUser('johndoe');
-  const retrieved = await getUserById(created.id);
-  expect(retrieved.username).toBe('johndoe');
+	const created = await createUser('johndoe');
+	const retrieved = await getUserById(created.id);
+	expect(retrieved.username).toBe('johndoe');
 });
 ```
 
@@ -268,27 +279,27 @@ We write both unit and integration tests for actions:
 
 ```typescript
 vi.mock('@/repositories/seasons', () => ({
-  createSeason: vi.fn(),
-  updateSeason: vi.fn(),
+	createSeason: vi.fn(),
+	updateSeason: vi.fn(),
 }));
 
 import { createSeason, updateSeason } from '@/repositories/seasons';
 
 it('rejects unauthenticated requests', async () => {
-  mockRequestInfo.ctx.user = null;
-  
-  const result = await saveSeason(null, formData);
-  expect(result.success).toBe(false);
-  expect(createSeason).not.toHaveBeenCalled();
+	mockRequestInfo.ctx.user = null;
+
+	const result = await saveSeason(null, formData);
+	expect(result.success).toBe(false);
+	expect(createSeason).not.toHaveBeenCalled();
 });
 
 it('validates input before calling repository', async () => {
-  const invalidFormData = new FormData();
-  invalidFormData.set('country', 'INVALID');
-  
-  const result = await saveSeason(null, invalidFormData);
-  expect(result.success).toBe(false);
-  expect(createSeason).not.toHaveBeenCalled();
+	const invalidFormData = new FormData();
+	invalidFormData.set('country', 'INVALID');
+
+	const result = await saveSeason(null, invalidFormData);
+	expect(result.success).toBe(false);
+	expect(createSeason).not.toHaveBeenCalled();
 });
 ```
 
@@ -298,46 +309,48 @@ it('validates input before calling repository', async () => {
 import { resetDb } from '../../../tests/mocks/db';
 
 const mockRequestInfo = {
-  ctx: { user: { id: 'test-user-id' } },
-  request: new Request('https://example.com'),
+	ctx: { user: { id: 'test-user-id' } },
+	request: new Request('https://example.com'),
 };
 
 vi.mock('rwsdk/worker', () => ({
-  get requestInfo() { return mockRequestInfo; }
+	get requestInfo() {
+		return mockRequestInfo;
+	},
 }));
 
 beforeEach(async () => {
-  await resetDb();
-  mockRequestInfo.ctx.user = { id: 'test-user-id' };
+	await resetDb();
+	mockRequestInfo.ctx.user = { id: 'test-user-id' };
 });
 
 it('creates season and persists to database', async () => {
-  const formData = new FormData();
-  formData.set('name', 'Spring Season');
-  formData.set('country', 'US');
-  // ... other fields
-  
-  const result = await saveSeason(null, formData);
-  
-  expect(result.success).toBe(true);
-  expect(result.data?.id).toBeDefined();
-  
-  // Verify it's in the database
-  if (result.data?.id) {
-    const season = await getSeasonById(result.data.id);
-    expect(season.name).toBe('Spring Season');
-  }
+	const formData = new FormData();
+	formData.set('name', 'Spring Season');
+	formData.set('country', 'US');
+	// ... other fields
+
+	const result = await saveSeason(null, formData);
+
+	expect(result.success).toBe(true);
+	expect(result.data?.id).toBeDefined();
+
+	// Verify it's in the database
+	if (result.data?.id) {
+		const season = await getSeasonById(result.data.id);
+		expect(season.name).toBe('Spring Season');
+	}
 });
 
 it('rejects unauthenticated requests', async () => {
-  mockRequestInfo.ctx.user = null;
-  
-  const result = await saveSeason(null, formData);
-  expect(result.success).toBe(false);
-  
-  // Verify nothing was saved
-  const allSeasons = await getSeasons();
-  expect(allSeasons).toHaveLength(0);
+	mockRequestInfo.ctx.user = null;
+
+	const result = await saveSeason(null, formData);
+	expect(result.success).toBe(false);
+
+	// Verify nothing was saved
+	const allSeasons = await getSeasons();
+	expect(allSeasons).toHaveLength(0);
 });
 ```
 
@@ -349,34 +362,34 @@ Mock the requestInfo parameter:
 
 ```typescript
 const mockRequestInfo = {
-  ctx: {} as any,
-  request: new Request('https://example.com/test'),
-  response: { headers: new Headers() },
+	ctx: {} as any,
+	request: new Request('https://example.com/test'),
+	response: { headers: new Headers() },
 };
 
 vi.mock('@/session/store', () => ({
-  sessions: {
-    load: vi.fn(),
-    remove: vi.fn(),
-  },
+	sessions: {
+		load: vi.fn(),
+		remove: vi.fn(),
+	},
 }));
 
 import { sessions } from '@/session/store';
 
 beforeEach(() => {
-  vi.clearAllMocks();
-  mockRequestInfo.ctx = {};
-  mockRequestInfo.response.headers = new Headers();
+	vi.clearAllMocks();
+	mockRequestInfo.ctx = {};
+	mockRequestInfo.response.headers = new Headers();
 });
 
 it('loads session and sets it on context', async () => {
-  const mockSession = { userId: 'test-user-123', /* ... */ };
-  vi.mocked(sessions.load).mockResolvedValue(mockSession);
+	const mockSession = { userId: 'test-user-123' /* ... */ };
+	vi.mocked(sessions.load).mockResolvedValue(mockSession);
 
-  await authMiddleware(mockRequestInfo as any);
+	await authMiddleware(mockRequestInfo as any);
 
-  expect(sessions.load).toHaveBeenCalledWith(mockRequestInfo.request);
-  expect(mockRequestInfo.ctx.session).toBe(mockSession);
+	expect(sessions.load).toHaveBeenCalledWith(mockRequestInfo.request);
+	expect(mockRequestInfo.ctx.session).toBe(mockSession);
 });
 ```
 
@@ -385,12 +398,14 @@ it('loads session and sets it on context', async () => {
 ## Common Patterns
 
 ### Testing Auth
+
 ```typescript
 mockRequestInfo.ctx.user = null; // Unauthenticated
 mockRequestInfo.ctx.user = { id: 'user-123' }; // Authenticated
 ```
 
 ### Testing Validation Errors
+
 ```typescript
 const result = await action(invalidData);
 
@@ -399,6 +414,7 @@ expect(result.errors?.fieldName).toBeDefined();
 ```
 
 ### Testing Database Persistence
+
 ```typescript
 // After action
 const record = await getById(result.data?.id);
@@ -406,20 +422,22 @@ expect(record.field).toBe(expectedValue);
 ```
 
 ### Avoiding `!` Non-Null Assertions
+
 ```typescript
 // Instead of: result.data!.id
 if (result.data?.id) {
-  // Test assertions here
+	// Test assertions here
 }
 ```
 
 ### Setting Up Test Users
+
 ```typescript
 beforeEach(async () => {
-  await resetDb();
-  const user = await createUser('testuser');
-  testUserId = user.id;
-  mockRequestInfo.ctx.user = { id: testUserId };
+	await resetDb();
+	const user = await createUser('testuser');
+	testUserId = user.id;
+	mockRequestInfo.ctx.user = { id: testUserId };
 });
 ```
 
@@ -455,11 +473,15 @@ For components with interactive behavior, write behavioral assertions using the 
 
 ```tsx
 test('opens when trigger is clicked', async ({ mount, page }) => {
-  await mount(<RzDialog trigger={<button type="button">Open</button>} title="Confirm">...</RzDialog>);
+	await mount(
+		<RzDialog trigger={<button type="button">Open</button>} title="Confirm">
+			...
+		</RzDialog>,
+	);
 
-  await page.getByRole('button', { name: 'Open' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog')).toContainText('Confirm');
+	await page.getByRole('button', { name: 'Open' }).click();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expect(page.getByRole('dialog')).toContainText('Confirm');
 });
 ```
 
@@ -476,11 +498,13 @@ pnpm playwright-e2e:run
 ### Performance Testing
 
 Consider adding if needed:
+
 - Database query performance benchmarks
 - Action execution time monitoring
 - Memory leak detection
 
 ## Debugging Tests
+
 ```bash
 # Run single test with logs
 pnpm test -- --reporter=verbose seasons.test.ts
@@ -490,6 +514,7 @@ node --inspect-brk ./node_modules/.bin/vitest run seasons.test.ts
 ```
 
 **Console logs in tests:**
+
 ```typescript
 console.log('Result:', JSON.stringify(result, null, 2));
 ```
@@ -497,6 +522,7 @@ console.log('Result:', JSON.stringify(result, null, 2));
 ## CI/CD Integration
 
 Tests run in GitHub Actions on every PR:
+
 ```yaml
 - name: Run tests
   run: pnpm test
@@ -517,13 +543,16 @@ All tests must pass before merging.
 ## Key Architectural Decisions
 
 ### Why Proxy Pattern?
+
 The Proxy-based database mock lets us:
+
 - Keep production code clean (no `database` parameters everywhere)
 - Get true test isolation (fresh DB per test)
 - Work seamlessly across all layers
 - Avoid the complexity of per-test `vi.mock()` setup
 
 ### Why Integration Tests by Default?
+
 - Modern in-memory SQLite is very fast
 - Catches real bugs that mocks miss
 - Less brittle than heavily mocked tests
@@ -531,12 +560,14 @@ The Proxy-based database mock lets us:
 - Repositories always use real DB operations
 
 ### Why Unit Tests for Actions?
+
 - Fast feedback on auth and validation logic
 - Don't need DB overhead to test permission checks
 - Can test edge cases without complex DB setup
 - Combined with integration tests for full coverage
 
 ### When to Use Unit Tests?
+
 - Pure logic functions with no I/O
 - Middleware that needs controlled mock behavior
 - Complex validation logic

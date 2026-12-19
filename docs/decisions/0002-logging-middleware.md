@@ -8,7 +8,7 @@
 
 ## Context and Problem Statement
 
-Logging is alright now while this is local but before getting into a deployed runtime we need some JSON formatting and middleware context.  Need something simple and lightweight.
+Logging is alright now while this is local but before getting into a deployed runtime we need some JSON formatting and middleware context. Need something simple and lightweight.
 
 ## Decision Drivers
 
@@ -22,7 +22,7 @@ Logging is alright now while this is local but before getting into a deployed ru
 
 ## Decision Outcome
 
-Tried the standard libraries and they both have dependencies on writing to a filesystem.  Perhaps I could work around that but felt like they were more than I needed anyway.  Figured I could do a middleware myself quick and if it needs more work I can check another logger or more advanced setup in the future.
+Tried the standard libraries and they both have dependencies on writing to a filesystem. Perhaps I could work around that but felt like they were more than I needed anyway. Figured I could do a middleware myself quick and if it needs more work I can check another logger or more advanced setup in the future.
 
 ### Positive Consequences
 
@@ -44,11 +44,11 @@ Seems lightweight and useable but haven't used it before and it had a dependency
 
 ### Option B: Home-rolled
 
-Extra work and code to maintain but gets me unstuck.  Likely will have extra problems to handle and will deal with that in due time.
+Extra work and code to maintain but gets me unstuck. Likely will have extra problems to handle and will deal with that in due time.
 
 ### Option C: Winston
 
-Honestly didn't actually try it.  After Pino I researched a little bit about CloudFlare Worker Logging and didn't find much so I just disregarded this to get myself unstuck.
+Honestly didn't actually try it. After Pino I researched a little bit about CloudFlare Worker Logging and didn't find much so I just disregarded this to get myself unstuck.
 
 ---
 

@@ -11,7 +11,7 @@ const data: any = await fetch();
 // ✅ Unknown for truly unknown data
 const data: unknown = await fetch();
 if (isValidData(data)) {
-  // Now safely typed
+	// Now safely typed
 }
 
 // ✅ Proper typing
@@ -24,16 +24,16 @@ When extending types from external modules (like `rwsdk`):
 
 ```typescript
 // src/types/context.ts
-import { User } from "@db/index";
+import { User } from '@db/index';
 
 interface AppContext {
-  user?: User;
-  session?: { userId: string | null };
+	user?: User;
+	session?: { userId: string | null };
 }
 
 // Augment the external module
-declare module "rwsdk/worker" {
-  interface DefaultAppContext extends AppContext {}
+declare module 'rwsdk/worker' {
+	interface DefaultAppContext extends AppContext {}
 }
 ```
 

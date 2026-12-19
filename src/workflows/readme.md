@@ -6,7 +6,7 @@ Code within this directory defines background processing workflows that run outs
 
 Each workflow is a class extending `WorkflowEntrypoint` from `cloudflare:workers`. Many workflows (but not all) are triggered by a `POST /api/workflows/:workflow-name` request, which calls `env.<workflow-name>.create(params)`. The CF Workflows runtime executes the `run()` method, automatically persisting state across steps so that failures mid-workflow don't restart from the beginning.
 
-Workflows are passed a `step` object that can `.do()` something or `.sleep()` for an amount of time.  Those steps (not necessarily one-to-one with our `src/steps/*` data pipelines but might often be setup as such) are the unit of execution and retry. Each step runs in isolation — if a step fails, CF retries it independently without re-running steps that already succeeded.
+Workflows are passed a `step` object that can `.do()` something or `.sleep()` for an amount of time. Those steps (not necessarily one-to-one with our `src/steps/*` data pipelines but might often be setup as such) are the unit of execution and retry. Each step runs in isolation — if a step fails, CF retries it independently without re-running steps that already succeeded.
 
 For workflows that need to process many records in parallel, a parent workflow spawns child workflows — one per record. Each child gets its own CPU budget.
 
@@ -23,6 +23,7 @@ src/workflows/
 
 1. Create `src/workflows/<workflow-name>.ts` with the `WorkflowEntrypoint` subclass
 2. Add the wrangler binding in `wrangler.jsonc`:
+
    ```jsonc
    {
      "name": "workflow-name",
@@ -58,9 +59,9 @@ For workflows that process many records, spawn child workflows rather than loopi
 ```typescript
 // Parent fans out — each child gets its own 5-minute CPU budget
 for (const record of records) {
-  await step.do(`spawn-${record.id}`, async () => {
-    await env.CHILD_WORKFLOW.create({ params: { recordId: record.id } });
-  });
+	await step.do(`spawn-${record.id}`, async () => {
+		await env.CHILD_WORKFLOW.create({ params: { recordId: record.id } });
+	});
 }
 ```
 
@@ -74,10 +75,10 @@ Create the logger at the top of `run()` by passing the event to `createWorkflowL
 import { createWorkflowLogger } from '@/logger';
 
 export class ScrapeReprocessWorkflow extends WorkflowEntrypoint<Env, Params> {
-  async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
-    const logger = createWorkflowLogger(event);
-    // All log lines from this run will include instanceId, workflowName, triggeredAt
-  }
+	async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
+		const logger = createWorkflowLogger(event);
+		// All log lines from this run will include instanceId, workflowName, triggeredAt
+	}
 }
 ```
 
@@ -101,21 +102,21 @@ Step logic should be implemented as standalone exported async functions, keeping
 // src/workflows/scrape-reprocess.ts
 
 export async function fetchScrapesToReprocess(logger: RzLogger): Promise<Scrape[]> {
-  // testable in isolation
+	// testable in isolation
 }
 
 export async function reprocessScrape(scrapeId: string, logger: RzLogger): Promise<void> {
-  // testable in isolation
+	// testable in isolation
 }
 
 export class ScrapeReprocessWorkflow extends WorkflowEntrypoint<Env, Params> {
-  async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
-    const logger = createWorkflowLogger(event);
-    const scrapes = await step.do('fetch-scrapes', () => fetchScrapesToReprocess(logger));
-    for (const scrape of scrapes) {
-      await step.do(`reprocess-${scrape.id}`, () => reprocessScrape(scrape.id, logger));
-    }
-  }
+	async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
+		const logger = createWorkflowLogger(event);
+		const scrapes = await step.do('fetch-scrapes', () => fetchScrapesToReprocess(logger));
+		for (const scrape of scrapes) {
+			await step.do(`reprocess-${scrape.id}`, () => reprocessScrape(scrape.id, logger));
+		}
+	}
 }
 ```
 

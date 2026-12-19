@@ -1,4 +1,4 @@
- # API Keys
+# API Keys
 
 API keys let you access Rezept from scripts and other tools without logging in through the browser.
 

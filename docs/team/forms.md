@@ -13,14 +13,14 @@ Neither is visible to users as a named thing — they just experience the form b
 
 The following input types are currently implemented and available for use across the app:
 
-| Input | Used for |
-|---|---|
-| Text | Single-line text (names, titles, URLs) |
-| Textarea | Multi-line text (descriptions, instructions) |
-| Number | Numeric values (servings, cook time) |
-| Select | Single-choice dropdowns |
-| Checkbox group | Multi-select (permissions) |
-| Submit button | Form submission with loading state |
+| Input          | Used for                                     |
+| -------------- | -------------------------------------------- |
+| Text           | Single-line text (names, titles, URLs)       |
+| Textarea       | Multi-line text (descriptions, instructions) |
+| Number         | Numeric values (servings, cook time)         |
+| Select         | Single-choice dropdowns                      |
+| Checkbox group | Multi-select (permissions)                   |
+| Submit button  | Form submission with loading state           |
 
 File inputs are handled separately — see [File uploads](#file-uploads) below.
 
@@ -55,9 +55,9 @@ If more file upload features are added, centralising this into a reusable compon
 
 ## Known gaps and open questions
 
-| Area | Status |
-|---|---|
-| Validation timing | On-blur behavior under review — see [#126](https://github.com/kad-products/rezept-core/issues/126) |
-| Success UX | Currently plain text; no redirects or toast notifications |
-| File upload | No shared component; handled ad-hoc per upload surface |
-| Select and Textarea accessibility | Not yet fully aligned with the Radix Form pattern used by other inputs |
+| Area                              | Status                                                                                             |
+| --------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Validation timing                 | On-blur behavior under review — see [#126](https://github.com/kad-products/rezept-core/issues/126) |
+| Success UX                        | Currently plain text; no redirects or toast notifications                                          |
+| File upload                       | No shared component; handled ad-hoc per upload surface                                             |
+| Select and Textarea accessibility | Not yet fully aligned with the Radix Form pattern used by other inputs                             |

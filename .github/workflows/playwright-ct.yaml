@@ -46,8 +46,8 @@ jobs:
       - uses: actions/setup-node@v7
         if: steps.changes.outputs.design_system == 'true' || steps.changes.outputs.forms == 'true'
         with:
-          node-version-file: '.nvmrc'
-          cache: 'pnpm'
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
 
       - name: Install dependencies
         if: steps.changes.outputs.design_system == 'true' || steps.changes.outputs.forms == 'true'

@@ -1,6 +1,6 @@
 # Terraform
 
-Just a quick way to apply some rules to the repo.  Could pull out into a module at some point but this gets us started.
+Just a quick way to apply some rules to the repo. Could pull out into a module at some point but this gets us started.
 
 ## Usage
 
@@ -31,7 +31,7 @@ terraform apply -var="rezept_core_workflow_automation=$GITHUB_TOKEN_REZEPT_CORE_
    - **Token name**: `Terraform Branch Protection`
    - **Expiration**: Choose appropriate duration (90 days recommended)
    - **Resource owner**: `kad-products`
-   - **Repository access**: 
+   - **Repository access**:
      - Select "All repositories" (for managing multiple repos)
      - OR "Only select repositories" → choose specific repos
 
@@ -50,6 +50,7 @@ terraform apply -var="rezept_core_workflow_automation=$GITHUB_TOKEN_REZEPT_CORE_
    - Store securely (password manager)
 
 5. **Use in Terraform**
+
    ```bash
    export GITHUB_TOKEN=ghp_your_token_here
    ```

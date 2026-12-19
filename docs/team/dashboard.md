@@ -4,7 +4,6 @@ The [project dashboard](https://kad-products.github.io/rezept-core/) is the cent
 
 Check out the [**video walkthrough**](../videos/project-dashboard.mp4.mp4) for some more details on it.
 
-
 ## Sections
 
 ### Kanban

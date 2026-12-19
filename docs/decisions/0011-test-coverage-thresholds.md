@@ -18,8 +18,8 @@ The intent is **100% branch coverage on all server-side logic layers**. Director
 
 ### Target thresholds (all layers)
 
-| Directory              | Target | Current | Notes       |
-| ---------------------- | ------ | ------- | ----------- |
+| Directory              | Target | Current | Notes        |
+| ---------------------- | ------ | ------- | ------------ |
 | `src/schemas/`         | 100%   | 100%    | ✅           |
 | `src/repositories/`    | 100%   | 100%    | ✅           |
 | `src/api/`             | 100%   | 100%    | ✅           |

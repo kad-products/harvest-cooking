@@ -21,17 +21,17 @@ Cloudflare Durable Objects used by the application. Each file implements a singl
 
 ```typescript
 export const sessions = defineDurableSession({
-    secretKey: env.SESSION_SECRET_KEY,
-    sessionDurableObject: env.SESSION_DURABLE_OBJECT,
+	secretKey: env.SESSION_SECRET_KEY,
+	sessionDurableObject: env.SESSION_DURABLE_OBJECT,
 });
 ```
 
 `defineDurableSession` (from `rwsdk/auth`) returns a `sessions` object with `save`, `load`, and `remove` methods. These are what you call from middleware and actions:
 
 ```typescript
-await sessions.load(request);           // read session from the DO
+await sessions.load(request); // read session from the DO
 await sessions.save(response.headers, { userId: user.id }); // write session
-await sessions.remove(request, response.headers);           // revoke session
+await sessions.remove(request, response.headers); // revoke session
 ```
 
 `env.SESSION_DURABLE_OBJECT` is the Cloudflare binding — the bridge between this helper and the actual DO class defined below it.
@@ -44,11 +44,11 @@ export class SessionDurableObject extends DurableObject { ... }
 
 This class defines how session data is physically stored, read, and expired. It implements three methods that rwsdk calls internally:
 
-| Your method | Called by rwsdk when you call |
-|---|---|
-| `saveSession(data)` | `sessions.save(headers, data)` |
-| `getSession()` | `sessions.load(request)` |
-| `revokeSession()` | `sessions.remove(request, headers)` |
+| Your method         | Called by rwsdk when you call       |
+| ------------------- | ----------------------------------- |
+| `saveSession(data)` | `sessions.save(headers, data)`      |
+| `getSession()`      | `sessions.load(request)`            |
+| `revokeSession()`   | `sessions.remove(request, headers)` |
 
 You never call `saveSession` / `getSession` / `revokeSession` directly — those are the hooks rwsdk calls after handling cookies, encryption, and the DO stub lookup.
 

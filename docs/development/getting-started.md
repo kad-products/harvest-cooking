@@ -35,7 +35,7 @@ pnpm install
 
 ### 3. Environment variables
 
-Generate a secret key, copy the example file, and fill in values.  In the vscode terminal run these two commands:
+Generate a secret key, copy the example file, and fill in values. In the vscode terminal run these two commands:
 
 ```bash
 openssl rand -base64 32

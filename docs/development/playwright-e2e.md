@@ -71,8 +71,8 @@ Navigate to a URL and assert on the page content:
 import { expect, test } from '@playwright/test';
 
 test('renders recipes listing page', async ({ page }) => {
-  await page.goto('/recipes');
-  await expect(page.locator('h2.page-title')).toHaveText('Recipes');
+	await page.goto('/recipes');
+	await expect(page.locator('h2.page-title')).toHaveText('Recipes');
 });
 ```
 
@@ -84,13 +84,13 @@ Use Playwright's locators to click, fill forms, and assert on resulting state:
 
 ```ts
 test('creates a new season', async ({ page }) => {
-  await page.goto('/seasons/new');
+	await page.goto('/seasons/new');
 
-  await page.getByLabel('Name').fill('Summer 2026');
-  await page.getByLabel('Country').selectOption('US');
-  await page.getByRole('button', { name: 'Save' }).click();
+	await page.getByLabel('Name').fill('Summer 2026');
+	await page.getByLabel('Country').selectOption('US');
+	await page.getByRole('button', { name: 'Save' }).click();
 
-  await expect(page.getByText('Summer 2026')).toBeVisible();
+	await expect(page.getByText('Summer 2026')).toBeVisible();
 });
 ```
 
