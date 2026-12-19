@@ -5,13 +5,13 @@ While I don't love scraping other peoples' sites we're trying to build a web of 
 To start a scrape:
 
 ```sh
-export REZEPT_CRAWL_URL="<the url to scrape>"
+export HARVEST_CRAWL_URL="<the url to scrape>"
 
 curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/browser-rendering/crawl" \
   -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
   -H 'Content-Type: application/json' \
   -d "{
-    \"url\": \"${REZEPT_CRAWL_URL}\"
+    \"url\": \"${HARVEST_CRAWL_URL}\"
   }" | jq
 ```
 

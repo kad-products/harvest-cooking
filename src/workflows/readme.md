@@ -89,8 +89,8 @@ Use `logger.child({ task: 'step-name' })` to scope logs to a specific step, or p
 Once the workflow API is wired up for a new workflow calling that API via `curl` works reasonably well:
 
 ```sh
-curl -X POST http://rezept.localhost:5173/api/workflows/recipe-ingredients-linked-to-ingredients \
-  -H "Authorization: Bearer ${REZEPT_API_KEY}" \
+curl -X POST http://harvest.localhost:5173/api/workflows/recipe-ingredients-linked-to-ingredients \
+  -H "Authorization: Bearer ${HARVEST_API_KEY}" \
   -H "Content-Type: application/json"
 ```
 

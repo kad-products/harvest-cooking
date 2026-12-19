@@ -2,7 +2,7 @@
 
 ## Overview
 
-Rezept uses **passkey-only authentication** — no passwords. Passkeys are a W3C/FIDO2 standard (WebAuthn) implemented here via the [SimpleWebAuthn](https://simplewebauthn.dev) library. The app does not support email/password or OAuth login at this time.
+Harvest uses **passkey-only authentication** — no passwords. Passkeys are a W3C/FIDO2 standard (WebAuthn) implemented here via the [SimpleWebAuthn](https://simplewebauthn.dev) library. The app does not support email/password or OAuth login at this time.
 
 Passkey authentication is a two-party cryptographic exchange: the server issues a random challenge, the device signs it with a private key stored on the device, and the server verifies the signature against the stored public key. No secret is ever transmitted.
 

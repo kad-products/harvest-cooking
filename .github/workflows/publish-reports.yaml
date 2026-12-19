@@ -39,7 +39,7 @@ jobs:
         run: pnpm playwright-e2e:run
         env:
           VITE_BASE_URL: http://localhost:5173
-          SESSION_SECRET_KEY: rezept-e2e-session-key
+          SESSION_SECRET_KEY: harvest-e2e-session-key
 
       - name: Stage E2E report
         run: mkdir -p _reports/e2e && cp -r playwright-report/. _reports/e2e/

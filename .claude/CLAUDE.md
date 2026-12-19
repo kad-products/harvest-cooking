@@ -1,4 +1,4 @@
-# Claude Context — rezept-core
+# Claude Context — harvest-cooking
 
 ## What this project is
 
@@ -8,20 +8,20 @@ A recipe management application built on [RedwoodSDK](https://rwsdk.com) (rwsdk)
 
 ## Tech Stack
 
-| Layer | Choice |
-|---|---|
-| Runtime | Cloudflare Workers |
-| Framework | RedwoodSDK (rwsdk v1.0.0-beta) |
-| Language | TypeScript 5.8 + React 19 |
-| Database | Cloudflare D1 (SQLite) via Drizzle ORM |
-| Sessions | Cloudflare Durable Objects |
-| File storage | Cloudflare R2 |
-| Auth | SimpleWebAuthn (passkeys) |
-| UI | Radix UI, React Select, TanStack Form |
-| Build | Vite 7 + `@cloudflare/vite-plugin` |
-| Linter/Formatter | Biome 2 |
-| Tests | Vitest 4 |
-| Package manager | pnpm 10 |
+| Layer            | Choice                                 |
+| ---------------- | -------------------------------------- |
+| Runtime          | Cloudflare Workers                     |
+| Framework        | RedwoodSDK (rwsdk v1.0.0-beta)         |
+| Language         | TypeScript 5.8 + React 19              |
+| Database         | Cloudflare D1 (SQLite) via Drizzle ORM |
+| Sessions         | Cloudflare Durable Objects             |
+| File storage     | Cloudflare R2                          |
+| Auth             | SimpleWebAuthn (passkeys)              |
+| UI               | Radix UI, React Select, TanStack Form  |
+| Build            | Vite 7 + `@cloudflare/vite-plugin`     |
+| Linter/Formatter | Biome 2                                |
+| Tests            | Vitest 4                               |
+| Package manager  | pnpm 10                                |
 
 ---
 

@@ -4,7 +4,7 @@ Some features require testing from an external origin — most notably the bookm
 
 ## Setup (named tunnel — preferred)
 
-The `arsdehnel-dev` tunnel is a persistent named tunnel with a fixed hostname (`rezept-local.arsdehnel.dev`). Use this in preference to the ephemeral free-tier approach below.
+The `arsdehnel-dev` tunnel is a persistent named tunnel with a fixed hostname (`harvest-local.arsdehnel.dev`). Use this in preference to the ephemeral free-tier approach below.
 
 ### 1. Ensure cloudflared is installed and authenticated
 
@@ -27,7 +27,7 @@ In a second terminal:
 pnpm dev --mode tunnel.local
 ```
 
-This loads `.env.tunnel.local` (which sets `VITE_BASE_URL=https://rezept-local.arsdehnel.dev`) and applies the following changes to the Vite config:
+This loads `.env.tunnel.local` (which sets `VITE_BASE_URL=https://harvest-local.arsdehnel.dev`) and applies the following changes to the Vite config:
 
 - `server.cors: false` — disables Vite's built-in CORS middleware so OPTIONS preflight requests from the bookmarklet reach your Worker
 - `server.allowedHosts` — adds the tunnel hostname so Vite accepts incoming requests from it

@@ -121,7 +121,7 @@ export default function BookmarkletInstall({
 							onClick={(e: React.MouseEvent): void => e.preventDefault()}
 							draggable
 						>
-							Import to Rezept
+							Import to Harvest
 						</a>
 
 						<h3>Mobile Safari Installation</h3>

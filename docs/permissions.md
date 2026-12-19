@@ -2,13 +2,13 @@
 
 ## What Are Permissions?
 
-Permissions control what actions a user can take in Rezept. Every action in the app — creating a recipe, editing a season, deleting content — is tied to a permission. Users only see and can use features their role allows.
+Permissions control what actions a user can take in Harvest. Every action in the app — creating a recipe, editing a season, deleting content — is tied to a permission. Users only see and can use features their role allows.
 
 ---
 
 ## Roles
 
-Every user in Rezept has one of the following roles:
+Every user in Harvest has one of the following roles:
 
 | Role                 | Description                                       |
 | -------------------- | ------------------------------------------------- |

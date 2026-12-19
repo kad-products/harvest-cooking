@@ -117,7 +117,7 @@ Avoid testing things that are already covered at a lower layer (schema validatio
 
 ## CI
 
-E2E tests run automatically on every PR via `.github/workflows/playwright-e2e.yaml`. The Playwright HTML report is uploaded as a build artifact and kept for 30 days. The report is also published to the [project dashboard](https://kad-products.github.io/rezept-core/) under **Reports → E2E** after each release.
+E2E tests run automatically on every PR via `.github/workflows/playwright-e2e.yaml`. The Playwright HTML report is uploaded as a build artifact and kept for 30 days. The report is also published to the [project dashboard](https://kad-products.github.io/harvest-cooking/) under **Reports → E2E** after each release.
 
 ## Further reading
 

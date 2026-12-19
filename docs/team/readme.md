@@ -1,6 +1,6 @@
-# Rezept — Team Reference
+# Harvest — Team Reference
 
-Internal reference for product, QA, and design work on Rezept. Covers how features are implemented, what the current user experience looks like, known limitations, and areas flagged for future work.
+Internal reference for product, QA, and design work on Harvest. Covers how features are implemented, what the current user experience looks like, known limitations, and areas flagged for future work.
 
 ## Contents
 

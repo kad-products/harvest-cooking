@@ -8,7 +8,7 @@
 
 ## Context and Problem Statement
 
-A second project is anticipated that would reuse the Rezept design system components. The current styling approach — global LESS files compiled alongside app styles — couples component styles to the app and makes them difficult to lift out. Additionally, the admin section (`/admin`) and the client-facing section need distinct visual treatments, which requires a clear separation between what is the component's base functional style and what is an app-specific theme.
+A second project is anticipated that would reuse the Harvest design system components. The current styling approach — global LESS files compiled alongside app styles — couples component styles to the app and makes them difficult to lift out. Additionally, the admin section (`/admin`) and the client-facing section need distinct visual treatments, which requires a clear separation between what is the component's base functional style and what is an app-specific theme.
 
 ## Decision Drivers
 

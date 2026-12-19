@@ -1,6 +1,6 @@
 # API Keys
 
-API keys let you access Rezept from scripts and other tools without logging in through the browser.
+API keys let you access Harvest from scripts and other tools without logging in through the browser.
 
 ## Creating an API key
 
@@ -17,7 +17,7 @@ API keys let you access Rezept from scripts and other tools without logging in t
 Include the key as a Bearer token in the `Authorization` header of every request.
 
 ```bash
-curl -X POST https://your-rezept-instance.com/api/recipes/imports/scrapes \
+curl -X POST https://your-harvest-instance.com/api/recipes/imports/scrapes \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"url": "https://example.com/some-recipe"}'

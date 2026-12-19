@@ -6,7 +6,7 @@ const mockScrapesBucket = vi.hoisted(() => ({
 }));
 
 vi.mock('cloudflare:workers', () => ({
-	env: { REZEPT_RECIPE_SCRAPES: mockScrapesBucket },
+	env: { R2_HARVEST_RECIPE_SCRAPES: mockScrapesBucket },
 }));
 
 import { enrichScrapeWithFullObj } from '@/steps';

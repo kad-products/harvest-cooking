@@ -22,7 +22,7 @@ Check out the [**video walkthrough**](../videos/getting-started.mp4) of this set
 
 ```bash
 git clone https://github.com/kad-products/harvest-cooking.git
-cd rezept-core
+cd harvest-cooking
 ```
 
 ### 2. Install Dependencies
@@ -78,7 +78,7 @@ See [Seed data](#seed-data) below for what this generates.
 pnpm dev
 ```
 
-The app runs at `http://rezept.localhost:5173`.
+The app runs at `http://harvest.localhost:5173`.
 
 ---
 
@@ -94,18 +94,18 @@ These are Cloudflare Worker secrets for local development. The file is gitignore
 
 ### `.env` — Vite client-side variables
 
-| Variable        | Default                        | Description                             |
-| --------------- | ------------------------------ | --------------------------------------- |
-| `VITE_BASE_URL` | `http://rezept.localhost:5173` | Base URL used by the Vite client build. |
+| Variable        | Default                         | Description                             |
+| --------------- | ------------------------------- | --------------------------------------- |
+| `VITE_BASE_URL` | `http://harvest.localhost:5173` | Base URL used by the Vite client build. |
 
 ### `wrangler.jsonc` — non-secret worker vars
 
 These are set directly in `wrangler.jsonc` and do not need to be in `.dev.vars`:
 
-| Variable            | Local value   | Description                                              |
-| ------------------- | ------------- | -------------------------------------------------------- |
-| `WEBAUTHN_APP_NAME` | `rezept`      | Display name used in WebAuthn/passkey prompts.           |
-| `REZEPT_ENV`        | `development` | Runtime environment name, used for conditional behavior. |
+| Variable                   | Local value       | Description                                              |
+| -------------------------- | ----------------- | -------------------------------------------------------- |
+| `WEBAUTHN_APP_NAME`        | `harvest-cooking` | Display name used in WebAuthn/passkey prompts.           |
+| `KAD_PRODUCTS_ENVIRONMENT` | `development`     | Runtime environment name, used for conditional behavior. |
 
 ---
 

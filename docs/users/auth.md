@@ -1,6 +1,6 @@
 # Account & Login
 
-Rezept uses **passkeys** instead of passwords. Passkeys are built into your device — your phone, computer, or browser — and use the same biometric or PIN unlock you already use (Face ID, Touch ID, Windows Hello, etc.). You never create or remember a password.
+Harvest uses **passkeys** instead of passwords. Passkeys are built into your device — your phone, computer, or browser — and use the same biometric or PIN unlock you already use (Face ID, Touch ID, Windows Hello, etc.). You never create or remember a password.
 
 ## Creating an account
 
@@ -30,7 +30,7 @@ Use the **Logout** option in the app to end your session immediately on this dev
 
 ## Using multiple devices
 
-Passkeys are tied to the device or browser where you registered. If you want to use Rezept on another device you'll need to register again from that device — each device gets its own passkey.
+Passkeys are tied to the device or browser where you registered. If you want to use Harvest on another device you'll need to register again from that device — each device gets its own passkey.
 
 If your device supports a password manager or cloud keychain (iCloud Keychain, Google Password Manager, etc.) your passkey may sync automatically across devices. This depends on your device settings, not the app.
 
@@ -38,7 +38,7 @@ If your device supports a password manager or cloud keychain (iCloud Keychain, G
 
 New accounts start with a **Basic** role, which lets you create and manage recipes. Some features — like managing seasons — require an **Admin** role.
 
-To request an upgrade, create an [issue in Rezept](https://github.com/kad-products/harvest-cooking/issues) (use the blank issue option) and include your username so he can find your account.
+To request an upgrade, create an [issue in Harvest](https://github.com/kad-products/harvest-cooking/issues) (use the blank issue option) and include your username so he can find your account.
 
 ---
 

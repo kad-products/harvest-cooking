@@ -2,7 +2,7 @@
 
 ## Overview
 
-Rezept uses a role-based permission system. Permissions are defined in a central object, assigned to roles, and then enforced in server actions and optionally checked in UI components.
+Harvest uses a role-based permission system. Permissions are defined in a central object, assigned to roles, and then enforced in server actions and optionally checked in UI components.
 
 The system has three layers:
 

@@ -20,7 +20,7 @@ The following settings are managed in `terraform/` and applied via `terraform ap
 
 - `github_repository.allow_auto_merge = true` — enables GitHub's native auto-merge feature on PRs
 - `github_branch_protection` required status checks — `Unit Tests / unit-tests` is required, so automerge waits for CI to pass before merging
-- `github_actions_secret.REZEPT_CORE_WORKFLOW_AUTOMATION` — the secret slot exists in Terraform; value is passed as the `REZEPT_CORE_WORKFLOW_AUTOMATION` variable at apply time
+- `github_actions_secret.KAD_GITHUB_TOKEN` — the secret slot exists in Terraform; value is passed as the `KAD_GITHUB_TOKEN` variable at apply time
 
 ---
 
@@ -32,10 +32,10 @@ The only step that cannot be automated is creating the PAT itself — it must be
 
 Go to [GitHub → Settings → Personal access tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens).
 
-- **Token name:** `rezept-core-renovate`
+- **Token name:** `harvest-cooking-renovate`
 - **Expiration:** 90 days (calendar a reminder to rotate)
 - **Resource owner:** `kad-products`
-- **Repository access:** Only `kad-products/rezept-core`
+- **Repository access:** Only `kad-products/harvest-cooking`
 - **Repository permissions:**
 
   | Permission      | Access                        | Reason / Details                         |
@@ -51,14 +51,14 @@ Go to [GitHub → Settings → Personal access tokens → Fine-grained tokens](h
 
 ### 2. Apply Terraform with the token value
 
-Pass the token as the `REZEPT_CORE_WORKFLOW_AUTOMATION` variable when applying:
+Pass the token as the `KAD_GITHUB_TOKEN` variable when applying:
 
 ```bash
 cd terraform
-terraform apply -var="REZEPT_CORE_WORKFLOW_AUTOMATION=github_pat_..."
+terraform apply -var="KAD_GITHUB_TOKEN=github_pat_..."
 ```
 
-This stores the token as the `REZEPT_CORE_WORKFLOW_AUTOMATION` Actions secret, alongside the other repo and branch protection settings.
+This stores the token as the `KAD_GITHUB_TOKEN` Actions secret, alongside the other repo and branch protection settings.
 
 ---
 
@@ -67,7 +67,7 @@ This stores the token as the `REZEPT_CORE_WORKFLOW_AUTOMATION` Actions secret, a
 Every 90 days:
 
 1. Generate a new fine-grained token with the same settings as above
-2. Re-run `terraform apply -var="REZEPT_CORE_WORKFLOW_AUTOMATION=github_pat_..."` with the new value
+2. Re-run `terraform apply -var="KAD_GITHUB_TOKEN=github_pat_..."` with the new value
 3. Delete the old token from your GitHub profile
 
 ---

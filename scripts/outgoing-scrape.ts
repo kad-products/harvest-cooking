@@ -35,7 +35,7 @@ const scrapeData = { url, jsonld: data };
 
 console.log(`Scrape data for ${url}:\n${JSON.stringify(scrapeData, null, 2)}`);
 console.log(`Sending scrape data to API endpoint ${apiBase}/api/recipes/imports/scrapes...`);
-console.log(`Using API key from environment variable REZEPT_API_KEY: ${process.env.HARVEST_API_KEY}`);
+console.log(`Using API key from environment variable HARVEST_API_KEY: ${process.env.HARVEST_API_KEY}`);
 
 const apiResponse = await fetch(`${apiBase}/api/recipes/imports/scrapes`, {
 	method: 'POST',

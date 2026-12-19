@@ -28,7 +28,7 @@ Review recent changes to this project and sync any new learnings into Claude's p
 5. **Update CLAUDE.md** — if `.claude/CLAUDE.md` is out of date relative to what you've found, update it to reflect current reality. Focus on things derivable from docs and code, not ephemeral state.
 
 6. **Update persistent memory** — write or update files in the memory directory at:
-   `~/.claude/projects/-Users-adamdehnel-Projects-kad-products-rezept-core/memory/`
+   `~/.claude/projects/-Users-adamdehnel-Projects-kad-products-harvest-cooking/memory/`
 
    For each meaningful learning:
    - Check `MEMORY.md` in that directory to see what's already captured

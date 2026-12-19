@@ -2,7 +2,7 @@
 
 ## Overview
 
-All data entry in Rezept uses a consistent form system built on two libraries working together:
+All data entry in Harvest uses a consistent form system built on two libraries working together:
 
 - **TanStack Form** — manages field state, validation, and submission
 - **Radix UI Form** — provides the accessible structure (labels wired to inputs, ARIA attributes, error message markup)

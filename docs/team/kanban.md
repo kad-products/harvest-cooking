@@ -1,6 +1,6 @@
-# Rezept Kanban
+# Harvest Kanban
 
-While this is a casual project it's useful to have some level of organization I think. Since we don't work on this all the time we can easily forget what's next and all that. The setup described below is intended to keep things simple but intuitive. The [Rezept Kanban](https://github.com/orgs/kad-products/projects/1) project tracks active work, bugs, and future ideas across the rezept-core repo. It has four views.
+While this is a casual project it's useful to have some level of organization I think. Since we don't work on this all the time we can easily forget what's next and all that. The setup described below is intended to keep things simple but intuitive. The [Harvest Kanban](https://github.com/orgs/kad-products/projects/1) project tracks active work, bugs, and future ideas across the harvest-cooking repo. It has four views.
 
 ## Views
 

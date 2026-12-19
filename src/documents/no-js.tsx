@@ -7,7 +7,7 @@ const NoJSDocument: React.FC<DocumentProps<RequestInfo>> = ({ children }: Docume
 		<head>
 			<meta charSet="utf-8" />
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
-			<title>Rezept</title>
+			<title>Harvest</title>
 			<link rel="stylesheet" href={styles} />
 		</head>
 		<body>
