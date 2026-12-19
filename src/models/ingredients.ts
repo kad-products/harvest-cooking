@@ -1,12 +1,9 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { ingredientSeasons } from './ingredient-seasons';
-import { recipeIngredients } from './recipe-ingredients';
+import { sql } from 'drizzle-orm';
+import { integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { users } from './users';
-import { verifications } from './verifications';
 
-export const ingredients = sqliteTable('ingredients', {
+export const ingredients = snakeCase.table('ingredients', {
 	id: text()
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
@@ -14,9 +11,7 @@ export const ingredients = sqliteTable('ingredients', {
 	description: text(),
 	hasSeasons: integer({ mode: 'boolean' }).default(true).notNull(),
 	lastVerifiedAt: text(),
-	createdAt: text()
-		.notNull()
-		.$defaultFn(() => new Date().toISOString()),
+	createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 	createdBy: text()
 		.notNull()
 		.references(() => users.id),
@@ -25,14 +20,3 @@ export const ingredients = sqliteTable('ingredients', {
 	deletedAt: text(),
 	deletedBy: text().references(() => users.id),
 });
-
-export const ingredientsRelations = relations(ingredients, ({ many, one }) => ({
-	recipeIngredients: many(recipeIngredients),
-	seasons: many(ingredientSeasons),
-	creator: one(users, {
-		fields: [ingredients.createdBy],
-		references: [users.id],
-		relationName: 'ingredientCreator',
-	}),
-	verifications: many(verifications),
-}));

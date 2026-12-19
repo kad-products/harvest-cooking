@@ -1,10 +1,9 @@
 import crypto from 'node:crypto';
-import { relations, sql } from 'drizzle-orm';
-import { type AnySQLiteColumn, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { type AnySQLiteColumn, snakeCase, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { userRoles } from '@/data/roles';
-import { credentials } from './credentials';
 
-export const users = sqliteTable(
+export const users = snakeCase.table(
 	'users',
 	{
 		id: text()
@@ -12,7 +11,7 @@ export const users = sqliteTable(
 			.$defaultFn(() => crypto.randomUUID()),
 		username: text().notNull().unique(),
 		role: text({ enum: userRoles }).default('BASIC').notNull(),
-		createdAt: text().notNull().default(sql`(datetime('now', 'localtime'))`),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text().references((): AnySQLiteColumn => users.id),
 		updatedAt: text(),
 		updatedBy: text().references((): AnySQLiteColumn => users.id),
@@ -21,7 +20,3 @@ export const users = sqliteTable(
 	},
 	table => [uniqueIndex('users_username_idx').on(table.username)],
 );
-
-export const usersRelations = relations(users, ({ many }) => ({
-	credentials: many(credentials),
-}));

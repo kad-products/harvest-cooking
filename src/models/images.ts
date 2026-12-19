@@ -1,10 +1,10 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { imageTypes } from './image-types';
 import { users } from './users';
 
-export const images = sqliteTable(
+export const images = snakeCase.table(
 	'images',
 	{
 		id: text()
@@ -21,9 +21,7 @@ export const images = sqliteTable(
 		fileSize: integer().notNull(), // bytes
 		width: integer(), // pixels
 		height: integer(), // pixels
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -34,16 +32,3 @@ export const images = sqliteTable(
 	},
 	table => [index('images_image_type_id_idx').on(table.imageTypeId)],
 );
-
-export const imagesRelations = relations(images, ({ one }) => ({
-	imageType: one(imageTypes, {
-		fields: [images.imageTypeId],
-		references: [imageTypes.id],
-		relationName: 'imageTypeImages',
-	}),
-	creator: one(users, {
-		fields: [images.createdBy],
-		references: [users.id],
-		relationName: 'imageCreator',
-	}),
-}));

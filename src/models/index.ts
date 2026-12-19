@@ -1,3 +1,5 @@
+import _relations from './_relations';
+
 export * from './api-keys';
 export * from './credentials';
 export * from './growing-zones';
@@ -18,3 +20,5 @@ export * from './seasonal-ingredients';
 export * from './seasons';
 export * from './users';
 export * from './verifications';
+
+export { _relations };

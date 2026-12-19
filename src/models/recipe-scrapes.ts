@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { recipes } from './recipes';
 import { users } from './users';
 
@@ -17,7 +17,7 @@ export const recipeScrapeStatus = [
 	'FAILED',
 ] as const;
 
-export const recipeScrapes = sqliteTable(
+export const recipeScrapes = snakeCase.table(
 	'recipe_scrapes',
 	{
 		id: text()
@@ -26,14 +26,12 @@ export const recipeScrapes = sqliteTable(
 		userId: text()
 			.notNull()
 			.references(() => users.id, { onDelete: 'cascade' }),
-		// Raw JSON is stored in R2 using the scrape ID as the object key (REZEPT_RECIPE_SCRAPES bucket)
+		// Raw JSON is stored in R2 using the scrape ID as the object key
 		bodySize: integer().notNull(), // bytes
 		status: text({ enum: recipeScrapeStatus }).notNull().default('SCRAPED'),
 		recipeId: text().references(() => recipes.id, { onDelete: 'set null' }),
 		statusText: text(),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -44,21 +42,3 @@ export const recipeScrapes = sqliteTable(
 	},
 	table => [index('recipe_scrapes_user_id_idx').on(table.userId)],
 );
-
-export const recipeScrapesRelations = relations(recipeScrapes, ({ one }) => ({
-	user: one(users, {
-		fields: [recipeScrapes.userId],
-		references: [users.id],
-		relationName: 'recipeScrapeUser',
-	}),
-	creator: one(users, {
-		fields: [recipeScrapes.createdBy],
-		references: [users.id],
-		relationName: 'recipeScrapeCreator',
-	}),
-	recipe: one(recipes, {
-		fields: [recipeScrapes.recipeId],
-		references: [recipes.id],
-		relationName: 'recipeScrapeRecipe',
-	}),
-}));

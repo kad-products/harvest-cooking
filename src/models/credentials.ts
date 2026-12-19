@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
-import { relations, sql } from 'drizzle-orm';
-import { blob, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { type AnySQLiteColumn, blob, index, integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { users } from './users';
 
-export const credentials = sqliteTable(
+export const credentials = snakeCase.table(
 	'credentials',
 	{
 		id: text()
@@ -12,17 +12,19 @@ export const credentials = sqliteTable(
 		userId: text()
 			.notNull()
 			.references(() => users.id, { onDelete: 'cascade' }),
-		createdAt: text().notNull().default(sql`(datetime('now', 'localtime'))`),
-		createdBy: text().references(() => users.id),
-		updatedAt: text(),
-		updatedBy: text().references(() => users.id),
-		deletedAt: text(),
-		deletedBy: text().references(() => users.id),
-		credentialId: text().notNull().unique(),
+		credentialId: text().notNull(),
 		publicKey: blob().$type<Uint8Array>().notNull(),
 		counter: integer().notNull().default(0),
 		name: text(),
 		lastUsedAt: text(),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
+		createdBy: text()
+			.notNull()
+			.references((): AnySQLiteColumn => users.id),
+		updatedAt: text(),
+		updatedBy: text().references((): AnySQLiteColumn => users.id),
+		deletedAt: text(),
+		deletedBy: text().references((): AnySQLiteColumn => users.id),
 	},
 	table => [
 		index('credentials_user_id_idx').on(table.userId),
@@ -30,10 +32,3 @@ export const credentials = sqliteTable(
 		index('credentials_user_credential_idx').on(table.userId, table.credentialId),
 	],
 );
-
-export const credentialsRelations = relations(credentials, ({ one }) => ({
-	user: one(users, {
-		fields: [credentials.userId],
-		references: [users.id],
-	}),
-}));
