@@ -1,4 +1,4 @@
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { growingZones } from '@/models';
@@ -19,7 +19,7 @@ export async function getGrowingZoneById(growingZoneId: string, logger: RzLogger
 
 	logger.debug(`Fetching growing zone ${growingZoneId}`);
 	const growingZone = await db.query.growingZones.findFirst({
-		where: and(eq(growingZones.id, growingZoneId), isNull(growingZones.deletedAt)),
+		where: { id: growingZoneId, deletedAt: { isNull: true } },
 		with: {
 			seasons: {
 				with: {

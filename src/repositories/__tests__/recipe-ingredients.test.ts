@@ -156,7 +156,7 @@ describe('recipe-ingredients repository', () => {
 			await updateRecipeIngredients(testSectionId, [{ id: keepId, order: 1, raw: 'Keep' }], testUserId, logger);
 
 			const remaining = await db.query.recipeIngredients.findMany({
-				where: (i, { and, eq, isNull }) => and(eq(i.recipeSectionId, testSectionId), isNull(i.deletedAt)),
+				where: { recipeSectionId: testSectionId, deletedAt: { isNull: true } },
 			});
 			expect(remaining).toHaveLength(1);
 			expect(remaining[0].id).toBe(keepId);
@@ -186,7 +186,7 @@ describe('recipe-ingredients repository', () => {
 			);
 
 			const all = await db.query.recipeIngredients.findMany({
-				where: (i, { and, eq, isNull }) => and(eq(i.recipeSectionId, testSectionId), isNull(i.deletedAt)),
+				where: { recipeSectionId: testSectionId, deletedAt: { isNull: true } },
 			});
 			expect(all).toHaveLength(2);
 
@@ -203,7 +203,7 @@ describe('recipe-ingredients repository', () => {
 			await updateRecipeIngredients(testSectionId, [{ order: 1, raw: 'My ingredient' }], testUserId, logger);
 
 			const otherIngredients = await db.query.recipeIngredients.findMany({
-				where: (i, { and, eq, isNull }) => and(eq(i.recipeSectionId, otherSection.id), isNull(i.deletedAt)),
+				where: { recipeSectionId: otherSection.id, deletedAt: { isNull: true } },
 			});
 			expect(otherIngredients).toHaveLength(1);
 			expect(otherIngredients[0].raw).toBe('Other ingredient');

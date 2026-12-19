@@ -1,7 +1,7 @@
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
-import { seasonalIngredients, seasons } from '@/models';
+import { seasons } from '@/models';
 import type { RzLogger, SeasonDBRead, SeasonWithIngredients, SeasonWriteInput } from '@/types';
 import { validateUuid } from './utils';
 
@@ -19,10 +19,10 @@ export async function getSeasonById(seasonId: string, logger: RzLogger): Promise
 
 	logger.debug(`Fetching season ${seasonId}`);
 	const season = await db.query.seasons.findFirst({
-		where: and(eq(seasons.id, seasonId), isNull(seasons.deletedAt)),
+		where: { id: seasonId, deletedAt: { isNull: true } },
 		with: {
 			seasonalIngredients: {
-				where: isNull(seasonalIngredients.deletedAt),
+				where: { deletedAt: { isNull: true } },
 				with: {
 					ingredient: true,
 				},

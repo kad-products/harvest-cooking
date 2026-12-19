@@ -130,7 +130,7 @@ describe('recipe-instructions repository', () => {
 			);
 
 			const remaining = await db.query.recipeInstructions.findMany({
-				where: (i, { and, eq, isNull }) => and(eq(i.recipeCookingMethodId, testCookingMethodId), isNull(i.deletedAt)),
+				where: { recipeCookingMethodId: testCookingMethodId, deletedAt: { isNull: true } },
 			});
 			expect(remaining).toHaveLength(1);
 			expect(remaining[0].id).toBe(keepId);
@@ -160,7 +160,7 @@ describe('recipe-instructions repository', () => {
 			);
 
 			const all = await db.query.recipeInstructions.findMany({
-				where: (i, { and, eq, isNull }) => and(eq(i.recipeCookingMethodId, testCookingMethodId), isNull(i.deletedAt)),
+				where: { recipeCookingMethodId: testCookingMethodId, deletedAt: { isNull: true } },
 			});
 			expect(all).toHaveLength(2);
 
@@ -220,7 +220,7 @@ describe('recipe-instructions repository', () => {
 			await updateRecipeInstructions(testCookingMethodId, [{ stepNumber: 1, instruction: 'My step' }], testUserId, logger);
 
 			const otherInstructions = await db.query.recipeInstructions.findMany({
-				where: (i, { and, eq, isNull }) => and(eq(i.recipeCookingMethodId, otherMethod.id), isNull(i.deletedAt)),
+				where: { recipeCookingMethodId: otherMethod.id, deletedAt: { isNull: true } },
 			});
 			expect(otherInstructions).toHaveLength(1);
 			expect(otherInstructions[0].instruction).toBe('Other step');

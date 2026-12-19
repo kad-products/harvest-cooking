@@ -12,7 +12,7 @@ export async function getIngredientById(ingredientId: string, logger: RzLogger):
 
 	logger.debug(`Fetching ingredient ${ingredientId}`);
 	const ingredient = await db.query.ingredients.findFirst({
-		where: and(eq(ingredients.id, ingredientId), isNull(ingredients.deletedAt)),
+		where: { id: ingredientId, deletedAt: { isNull: true } },
 		with: {
 			seasons: {
 				with: {
