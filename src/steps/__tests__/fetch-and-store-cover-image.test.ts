@@ -7,7 +7,7 @@ const mockImagesBucket = vi.hoisted(() => ({
 }));
 
 vi.mock('cloudflare:workers', () => ({
-	env: { REZEPT_IMAGES: mockImagesBucket },
+	env: { R2_HARVEST_IMAGES: mockImagesBucket },
 }));
 
 vi.mock('@/repositories', () => ({

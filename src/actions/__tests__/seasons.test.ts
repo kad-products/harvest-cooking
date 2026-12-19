@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
 
 // Mock repositories
@@ -53,7 +53,7 @@ describe('saveSeason', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		// Set default mock returns
 		vi.mocked(createSeason).mockResolvedValue({ id: 'mock-season-id' } as any);
@@ -159,7 +159,7 @@ describe('saveSeason', () => {
 
 		it('handles repository errors gracefully', async () => {
 			vi.mocked(createSeason).mockRejectedValueOnce(new Error('Database error'));
-			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const data = {
 				name: 'Test',
 				country: 'USA',
@@ -214,7 +214,7 @@ describe('saveSeason', () => {
 
 		it('hides error details in production', async () => {
 			vi.mocked(createSeason).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const data = {
 				name: 'Test',
 				country: 'USA',

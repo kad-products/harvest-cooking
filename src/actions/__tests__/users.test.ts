@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
 vi.mock('@/repositories', () => ({
 	updateUser: vi.fn(),
@@ -45,7 +45,7 @@ describe('_saveUser', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(updateUser).mockResolvedValue(mockUser);
 	});
 
@@ -106,7 +106,7 @@ describe('_saveUser', () => {
 	});
 
 	it('returns generic message in production when repository throws unexpectedly', async () => {
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(updateUser).mockRejectedValue(new Error('DB error'));
 
 		const result = await _saveUser(validInput);

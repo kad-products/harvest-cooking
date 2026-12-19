@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
 
 vi.mock('@/repositories', () => ({
@@ -78,7 +78,7 @@ describe('saveVerification', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(verifyIngredient).mockResolvedValue({
 			verification: MOCK_VERIFICATION,
@@ -258,7 +258,7 @@ describe('saveVerification', () => {
 
 		it('surfaces the raw error message in dev mode', async () => {
 			vi.mocked(verifyIngredient).mockRejectedValueOnce(new Error('DB error'));
-			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 
@@ -267,7 +267,7 @@ describe('saveVerification', () => {
 
 		it('returns only the static message in production (no internal detail)', async () => {
 			vi.mocked(verifyIngredient).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 

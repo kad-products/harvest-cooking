@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
 vi.mock('cloudflare:workers', () => ({ env: mockEnv }));
 
@@ -101,7 +101,7 @@ const mockVerification = {
 describe('startPasskeyLogin', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(generateAuthenticationOptions).mockResolvedValue(mockOptions as any);
 		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
 	});
@@ -136,7 +136,7 @@ describe('startPasskeyLogin', () => {
 	});
 
 	it('hides error details in production', async () => {
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(generateAuthenticationOptions).mockRejectedValue(new Error('Internal details'));
 		const result = await startPasskeyLogin();
 		expect(result.success).toBe(false);
@@ -148,7 +148,7 @@ describe('startPasskeyLogin', () => {
 describe('finishPasskeyLogin', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(sessions.load).mockResolvedValue({ challenge: 'stored-challenge' } as any);
 		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
 		vi.mocked(getCredentialById).mockResolvedValue(mockCredential as any);
@@ -186,7 +186,7 @@ describe('finishPasskeyLogin', () => {
 	});
 
 	it('hides credential lookup error details in production', async () => {
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(getCredentialById).mockRejectedValue(new Error('getCredentialById: matchedCredentials length is 0'));
 		const result = await finishPasskeyLogin(mockLogin as any);
 		expect(result.success).toBe(false);
@@ -206,7 +206,7 @@ describe('finishPasskeyLogin', () => {
 	});
 
 	it('hides verification error details in production', async () => {
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(verifyAuthenticationResponse).mockRejectedValue(new Error('Signature check failed'));
 		const result = await finishPasskeyLogin(mockLogin as any);
 		expect(result.success).toBe(false);
@@ -265,7 +265,7 @@ describe('finishPasskeyLogin', () => {
 describe('analytics tracking', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 	});
 
 	describe('startPasskeyLogin', () => {

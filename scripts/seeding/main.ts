@@ -9,7 +9,7 @@ const dbPath = findD1DatabaseFile();
 console.log(`Seeding database at: ${dbPath}`);
 
 const client = createClient({ url: `file:${dbPath}` });
-const db = drizzle(client, { casing: 'snake_case' });
+const db = drizzle({ client });
 
 await reset(db, schema);
 

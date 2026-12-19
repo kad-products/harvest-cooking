@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createNoopLogger } from '@/logger';
 import type { RecipeDBRead, RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
 
 vi.mock('@/repositories', () => ({
@@ -55,7 +55,7 @@ const mockRecipes = [
 describe('_submitRecipeSearch', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockenv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(searchRecipes).mockResolvedValue(mockRecipes);
 	});
 
@@ -115,7 +115,7 @@ describe('_submitRecipeSearch', () => {
 
 		it('hides error details in production', async () => {
 			vi.mocked(searchRecipes).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockenv.KAD_PRODUCTS_ENVIRONMENT = 'production';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 
