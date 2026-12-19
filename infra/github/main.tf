@@ -9,9 +9,5 @@ terraform {
 
 provider "github" {
   owner = "kad-products"
-  # Token via GITHUB_TOKEN env var
-}
-
-data "github_user" "admin" {
-  username = "arsdehnel"
+  token = var.kad_github_token
 }
