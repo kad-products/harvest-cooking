@@ -1,6 +1,6 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
 import db from '@/db';
-import { createNoopLogger } from '@/logger';
 import { createUser } from '@/repositories';
 import { resetDb } from '../../../tests/mocks/db';
 import { updateRecipeCookingMethods } from '../recipe-cooking-methods';

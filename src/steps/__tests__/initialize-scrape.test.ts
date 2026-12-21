@@ -1,6 +1,6 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RzStepError } from '@/classes';
-import { createNoopLogger } from '@/logger';
 
 const mockScrapesBucket = vi.hoisted(() => ({
 	put: vi.fn(),

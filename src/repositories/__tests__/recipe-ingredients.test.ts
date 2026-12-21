@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RzRepositoryError } from '@/classes';
 import db from '@/db';
-import { createNoopLogger } from '@/logger';
 import { createIngredient, createUser } from '@/repositories';
 import { resetDb } from '../../../tests/mocks/db';
 import { getRecipeIngredientsByRecipeSectionId, updateRecipeIngredient, updateRecipeIngredients } from '../recipe-ingredients';

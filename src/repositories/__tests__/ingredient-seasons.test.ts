@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { createGrowingZone, createIngredient, createUser } from '@/repositories';
 import { resetDb } from '../../../tests/mocks/db';
 import {

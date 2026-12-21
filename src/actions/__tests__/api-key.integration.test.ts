@@ -1,6 +1,7 @@
 /// <reference types="@cloudflare/vitest-pool-workers/types" />
+
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { createUser, getApiKeyById, getApiKeysByUserId } from '@/repositories';
 import type { ApiKeyFormInput, RzLogger } from '@/types';
 

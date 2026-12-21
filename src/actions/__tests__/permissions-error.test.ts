@@ -6,10 +6,11 @@
  * - Server action requests (__rsc_action_id query param) → JSON ActionState
  * - Page navigation requests → React RootErrorHandler component
  */
+
+import { createNoopLogger } from '@kad-products/shed/logger';
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
 import { describe, expect, it } from 'vitest';
 import { RzAccessError } from '@/classes';
-import { createNoopLogger } from '@/logger';
 import { handlePageError } from '../../worker-error';
 
 function makeReqInfo(url: string): RequestInfo<DefaultAppContext> {

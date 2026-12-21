@@ -1,6 +1,6 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RzRepositoryError, RzRepositoryErrorTypes, RzStepError } from '@/classes';
-import { createNoopLogger } from '@/logger';
 
 vi.mock('@/repositories', () => ({
 	getIngredientsByNames: vi.fn(),

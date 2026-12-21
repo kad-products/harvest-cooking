@@ -1,6 +1,6 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RzStepError } from '@/classes';
-import { createNoopLogger } from '@/logger';
 import { saveRecipeIngredients } from '@/steps';
 import type { RecipeIngredientDBRead, RecipeSectionIngredientsInput } from '@/types';
 

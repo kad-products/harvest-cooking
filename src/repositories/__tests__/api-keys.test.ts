@@ -1,5 +1,5 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { createUser } from '@/repositories';
 import type { ApiKeyFormInput } from '@/types';
 import { resetDb } from '../../../tests/mocks/db';
