@@ -1,6 +1,5 @@
 'use client';
-import { FormInput } from '@kad-products/sofrito';
-import { Form } from 'radix-ui';
+import { Form, FormInput } from '@kad-products/sofrito';
 import { useFieldContext } from './context';
 
 type FieldMeta = {
