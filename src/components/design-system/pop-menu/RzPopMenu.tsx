@@ -1,6 +1,5 @@
 'use client';
-import { HamburgerMenuIcon } from '@radix-ui/react-icons';
-import { DropdownMenu } from 'radix-ui';
+import { DropdownMenu, HamburgerMenuIcon } from '@kad-products/sofrito';
 import type { Permission, RzLink as RzLinkType } from '@/types';
 import RzLink from '../link/RzLink';
 import styleClasses from './rz-pop-menu.module.css';
