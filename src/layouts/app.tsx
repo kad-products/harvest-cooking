@@ -1,5 +1,4 @@
-import { ThemeProvider } from '@kad-products/sofrito';
-import { QuestionMarkCircledIcon } from '@radix-ui/react-icons';
+import { QuestionMarkCircledIcon, ThemeProvider } from '@kad-products/sofrito';
 import classNames from 'classnames';
 import { StrictMode } from 'react';
 import type { DefaultAppContext } from 'rwsdk/worker';

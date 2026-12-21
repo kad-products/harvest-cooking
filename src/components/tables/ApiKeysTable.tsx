@@ -1,5 +1,5 @@
 'use client';
-import { CopyIcon, Pencil1Icon } from '@radix-ui/react-icons';
+import { CopyIcon, Pencil1Icon } from '@kad-products/sofrito';
 import { RzTable } from '@/components/design-system';
 import type { ApiKeyDBRead, Permission, RzTableColumn } from '@/types';
 

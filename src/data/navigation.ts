@@ -1,4 +1,4 @@
-import { ArchiveIcon, ColorWheelIcon, CookieIcon, EnterIcon, ExitIcon, HomeIcon, PersonIcon } from '@radix-ui/react-icons';
+import { ArchiveIcon, ColorWheelIcon, CookieIcon, EnterIcon, ExitIcon, HomeIcon, PersonIcon } from '@kad-products/sofrito';
 import type { NavItem, Permission } from '@/types';
 
 export const navItems: Record<string, NavItem[]> = {
