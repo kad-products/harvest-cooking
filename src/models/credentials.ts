@@ -12,8 +12,8 @@ export const credentials = snakeCase.table(
 		userId: text()
 			.notNull()
 			.references(() => users.id, { onDelete: 'cascade' }),
-		credentialId: text().notNull(),
-		publicKey: blob().$type<Uint8Array>().notNull(),
+		credentialId: text().notNull().unique(),
+		publicKey: blob({ mode: 'buffer' }).$type<Uint8Array>().notNull(),
 		counter: integer().notNull().default(0),
 		name: text(),
 		lastUsedAt: text(),

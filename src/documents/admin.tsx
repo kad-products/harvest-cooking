@@ -13,7 +13,7 @@ const AdminDocument: React.FC<DocumentProps<RequestInfo>> = ({ children }: Docum
 		</head>
 		<body className="rz-document-admin">
 			<div id="root">{children}</div>
-			<script>import("/src/client-admin.tsx")</script>
+			<script>import("/src/client.tsx")</script>
 		</body>
 	</html>
 );
