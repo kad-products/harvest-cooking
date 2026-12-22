@@ -1,7 +1,6 @@
 'use client';
-import { CopyIcon, Pencil1Icon } from '@kad-products/sofrito';
-import { RzTable } from '@/components/design-system';
-import type { ApiKeyDBRead, Permission, RzTableColumn } from '@/types';
+import { CopyIcon, Pencil1Icon, Table, type TableColumn } from '@kad-products/sofrito';
+import type { ApiKeyDBRead, Permission } from '@/types';
 
 export default function ApiKeysTable({
 	apiKeys,
@@ -16,7 +15,7 @@ export default function ApiKeysTable({
 	};
 
 	const rows = apiKeys.map(u => ({ ...u, editUrl: `/profile/api-keys/${u.id}` }));
-	const apiColumns: RzTableColumn[] = [
+	const apiColumns: TableColumn[] = [
 		{ label: 'API Key', key: 'apiKey', render: (apiKey: string): string => apiKey.substring(0, 12) },
 		{ label: 'Name', key: 'name' },
 		{ label: 'Permissions', key: 'permissions' },
@@ -27,12 +26,14 @@ export default function ApiKeysTable({
 			key: 'actions',
 			actions: [
 				{
+					actionKey: 'copy-button',
 					type: 'button',
 					handler: clipboardCopy,
 					label: <CopyIcon />,
 					requiredPermission: 'api-keys:copy',
 				},
 				{
+					actionKey: 'update-link',
 					type: 'link',
 					hrefProp: 'editUrl',
 					label: <Pencil1Icon />,
@@ -42,5 +43,5 @@ export default function ApiKeysTable({
 		},
 	];
 
-	return <RzTable columns={apiColumns} data={rows} userPermissions={userPermissions} rowIndex="apiKey" />;
+	return <Table columns={apiColumns} data={rows} userPermissions={userPermissions} rowIndex="apiKey" />;
 }

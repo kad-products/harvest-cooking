@@ -1,5 +1,5 @@
-import { RzTable } from '@/components/design-system';
-import type { Permission, RzTableColumn } from '@/types';
+import { Table, type TableColumn } from '@kad-products/sofrito';
+import type { Permission } from '@/types';
 
 export default function UserPermissionsTable({
 	permissionsList,
@@ -21,12 +21,12 @@ export default function UserPermissionsTable({
 		};
 	});
 
-	const permissionsColumns: RzTableColumn[] = [
+	const permissionsColumns: TableColumn[] = [
 		{ label: 'Entity', key: 'entity' },
 		{ label: 'Permissions', key: 'permissions' },
 	];
 
 	return (
-		<RzTable userPermissions={userPermissions} columns={permissionsColumns} data={permissionsData} rowIndex="permissionsKey" />
+		<Table userPermissions={userPermissions} columns={permissionsColumns} data={permissionsData} rowIndex="permissionsKey" />
 	);
 }

@@ -1,10 +1,10 @@
 'use client';
+import { Table, type TableColumn } from '@kad-products/sofrito';
 import { dump } from 'js-yaml';
 import { get } from 'object-path';
 import { useState } from 'react';
-import type { Permission, RecipeScrapeDBReadEnriched, RecipeScrapeSource, RzTableColumn } from '@/types';
+import type { Permission, RecipeScrapeDBReadEnriched, RecipeScrapeSource } from '@/types';
 import { findRecipeNode } from '@/utils';
-import { RzTable } from './design-system';
 
 export default function ScrapesExplorer({
 	userPermissions,
@@ -14,7 +14,7 @@ export default function ScrapesExplorer({
 	scrapes: RecipeScrapeDBReadEnriched[];
 }): React.ReactNode {
 	const [viewPath, setViewPath] = useState<string | undefined>(undefined);
-	const columns: RzTableColumn[] = [
+	const columns: TableColumn[] = [
 		{
 			key: 'Source URL',
 			label: 'Source URL',
@@ -24,7 +24,7 @@ export default function ScrapesExplorer({
 		{
 			key: 'actions',
 			label: 'Actions',
-			actions: [{ type: 'link', hrefProp: 'viewUrl', label: 'View', requiredPermission: 'recipes:read' }],
+			actions: [{ actionKey: 'view-link', type: 'link', hrefProp: 'viewUrl', label: 'View', requiredPermission: 'recipes:read' }],
 		},
 	];
 
@@ -47,7 +47,7 @@ export default function ScrapesExplorer({
 	return (
 		<>
 			<input type="text" onChange={(e: React.ChangeEvent<HTMLInputElement>): void => handleChange(e.target.value)} />
-			<RzTable userPermissions={userPermissions} columns={columns} data={withPath} />
+			<Table userPermissions={userPermissions} columns={columns} data={withPath} />
 		</>
 	);
 }

@@ -1,11 +1,11 @@
+import { Table, type TableColumn } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzPopMenu, RzTable } from '@/components/design-system';
+import { RzPopMenu } from '@/components/design-system';
 import VerificationForm from '@/forms/verification';
 import AdminLayout from '@/layouts/admin';
 import { getIngredientById } from '@/repositories';
-import type { RzTableColumn } from '@/types';
 
-const columns: RzTableColumn[] = [
+const columns: TableColumn[] = [
 	{ key: 'createdAt', label: 'Verified At' },
 	{ key: 'createdBy', label: 'Verified By' },
 ];
@@ -35,7 +35,7 @@ export default async function Pages__admin__ingredients__verify({ ctx, params }:
 					},
 				]}
 			/>
-			<RzTable userPermissions={ctx.permissions} columns={columns} data={ingredient.verifications} />
+			<Table userPermissions={ctx.permissions} columns={columns} data={ingredient.verifications} />
 			<VerificationForm verification={{ ingredientId: ingredient.id }} />
 		</AdminLayout>
 	);

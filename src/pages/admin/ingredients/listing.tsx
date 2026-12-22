@@ -1,11 +1,11 @@
+import { Table, type TableColumn } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
 import DownloadCSVButton from '@/components/DownloadCSVButton';
-import { RzPopMenu, RzTable } from '@/components/design-system';
+import { RzPopMenu } from '@/components/design-system';
 import AdminLayout from '@/layouts/admin';
 import { getIngredients } from '@/repositories';
-import type { RzTableColumn } from '@/types';
 
-const columns: RzTableColumn[] = [
+const columns: TableColumn[] = [
 	{ key: 'name', label: 'Name' },
 	{ key: 'description', label: 'Description' },
 	{ key: 'hasSeasons', label: 'Has Seasons' },
@@ -15,9 +15,21 @@ const columns: RzTableColumn[] = [
 		key: 'actions',
 		label: '',
 		actions: [
-			{ type: 'link', hrefProp: 'editUrl', label: 'Edit', requiredPermission: 'ingredients:update' },
-			{ type: 'link', hrefProp: 'seasonsUrl', label: 'Seasons', requiredPermission: 'ingredients:update' },
-			{ type: 'link', hrefProp: 'verifyUrl', label: 'Verify', requiredPermission: 'verifications:read' },
+			{ actionKey: 'edit-link', type: 'link', hrefProp: 'editUrl', label: 'Edit', requiredPermission: 'ingredients:update' },
+			{
+				actionKey: 'seasons-link',
+				type: 'link',
+				hrefProp: 'seasonsUrl',
+				label: 'Seasons',
+				requiredPermission: 'ingredients:update',
+			},
+			{
+				actionKey: 'verify-link',
+				type: 'link',
+				hrefProp: 'verifyUrl',
+				label: 'Verify',
+				requiredPermission: 'verifications:read',
+			},
 		],
 	},
 ];
@@ -49,7 +61,7 @@ export default async function Pages__admin__ingredients__listing({ ctx }: Reques
 				]}
 			/>
 			<DownloadCSVButton data={ingredients.map(i => i.name)} />
-			<RzTable userPermissions={ctx.permissions} columns={columns} data={rows} />
+			<Table userPermissions={ctx.permissions} columns={columns} data={rows} />
 		</AdminLayout>
 	);
 }

@@ -1,5 +1,5 @@
-import { RzTable } from '@/components/design-system';
-import type { CredentialDBRead, Permission, RzTableColumn } from '@/types';
+import { Table, type TableColumn } from '@kad-products/sofrito';
+import type { CredentialDBRead, Permission } from '@/types';
 
 export default function UserCredentialsTable({
 	credentials,
@@ -15,12 +15,12 @@ export default function UserCredentialsTable({
 		publicKey: undefined,
 	}));
 
-	const userCredentialsColumns: RzTableColumn[] = [
+	const userCredentialsColumns: TableColumn[] = [
 		{ label: 'ID', key: 'id' },
 		{ label: 'Name', key: 'name' },
 		{ label: 'Counter', key: 'counter' },
 		{ label: 'Created At', key: 'createdAt' },
 	];
 
-	return <RzTable userPermissions={userPermissions} columns={userCredentialsColumns} data={clientComponentCredentials} />;
+	return <Table userPermissions={userPermissions} columns={userCredentialsColumns} data={clientComponentCredentials} />;
 }

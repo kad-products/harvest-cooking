@@ -1,12 +1,12 @@
+import { Table, type TableColumn } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzPopMenu, RzTable } from '@/components/design-system';
+import { RzPopMenu } from '@/components/design-system';
 import { monthOptions } from '@/data/months';
 import IngredientSeasonForm from '@/forms/ingredient-season';
 import AdminLayout from '@/layouts/admin';
 import { getGrowingZones, getIngredientById } from '@/repositories';
-import type { RzTableColumn } from '@/types';
 
-const columns: RzTableColumn[] = [
+const columns: TableColumn[] = [
 	{ key: 'growingZoneId', label: 'Growing Zone Id' },
 	{ key: 'startMonth', label: 'Start Month' },
 	{ key: 'endMonth', label: 'End Month' },
@@ -14,7 +14,15 @@ const columns: RzTableColumn[] = [
 	{
 		key: 'actions',
 		label: '',
-		actions: [{ type: 'link', hrefProp: 'verifyUrl', label: 'Verify', requiredPermission: 'verifications:read' }],
+		actions: [
+			{
+				actionKey: 'verify-link',
+				type: 'link',
+				hrefProp: 'verifyUrl',
+				label: 'Verify',
+				requiredPermission: 'verifications:read',
+			},
+		],
 	},
 ];
 
@@ -48,7 +56,7 @@ export default async function Pages__admin__ingredients__seasons({ ctx, params }
 					},
 				]}
 			/>
-			<RzTable userPermissions={ctx.permissions} columns={columns} data={rows} />
+			<Table userPermissions={ctx.permissions} columns={columns} data={rows} />
 			<IngredientSeasonForm ingredientId={ingredient.id} growingZoneOptions={growingZoneOptions} monthOptions={monthOptions} />
 		</AdminLayout>
 	);

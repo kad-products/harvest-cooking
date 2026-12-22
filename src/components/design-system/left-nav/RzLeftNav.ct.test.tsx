@@ -1,24 +1,11 @@
-import { expect, test } from '@playwright/experimental-ct-react';
-import { navItems } from '@/data/navigation';
-import RzLeftNav from './RzLeftNav';
+import { expect, test } from '@playwright/test';
 
 test('renders basic left nav with single item', async ({ mount }) => {
-	const component = await mount(
-		<RzLeftNav
-			userPermissions={['__controls:read']}
-			navItems={[
-				{
-					href: '/foo/bar',
-					label: 'My label',
-					requiredPermission: '__controls:read',
-				},
-			]}
-		/>,
-	);
+	const component = await mount('components/design-system/left-nav/RzLeftNav/WithSingleItem');
 	await expect(component).toHaveScreenshot();
 });
 
 test('renders profile left nav for user with no permissions', async ({ mount }) => {
-	const component = await mount(<RzLeftNav userPermissions={[]} navItems={navItems.recipes} />);
+	const component = await mount('components/design-system/left-nav/RzLeftNav/RecipesNavNoPermissions');
 	await expect(component).toHaveScreenshot();
 });
