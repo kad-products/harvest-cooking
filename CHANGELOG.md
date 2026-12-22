@@ -1,3 +1,9 @@
+## [1.75.2](https://github.com/kad-products/harvest-cooking/compare/v1.75.1...v1.75.2) (2026-12-22)
+
+### Bug Fixes
+
+* have a deploy command for ci to use ([d563a09](https://github.com/kad-products/harvest-cooking/commit/d563a09a7b0573056e1704276eb5784552f88c5f))
+
 ## [1.75.1](https://github.com/kad-products/harvest-cooking/compare/v1.75.0...v1.75.1) (2026-12-22)
 
 ### Bug Fixes
