@@ -19,7 +19,7 @@ async function readDrizzleV1Migrations(migrationsPath: string): Promise<{ name: 
 }
 
 export default defineConfig(async () => {
-	const migrations = await readDrizzleV1Migrations(path.join(__dirname, 'drizzle'));
+	const migrations = await readDrizzleV1Migrations(path.join(import.meta.dirname, 'drizzle'));
 	return {
 		plugins: [
 			cloudflareTest({
@@ -40,7 +40,7 @@ export default defineConfig(async () => {
 		},
 		resolve: {
 			alias: {
-				'@': path.resolve(__dirname, 'src'),
+				'@': path.resolve(import.meta.dirname, 'src'),
 			},
 		},
 	};

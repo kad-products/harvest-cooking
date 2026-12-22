@@ -148,7 +148,7 @@ The vitest config aliases `@/db` to this mock in all tests:
 // vitest.config.ts
 resolve: {
   alias: {
-    '@/db': path.resolve(__dirname, 'tests/mocks/db.ts'),
+    '@/db': path.resolve(import.meta.dirname, 'tests/mocks/db.ts'),
   }
 }
 ```
@@ -176,10 +176,10 @@ These are "infrastructure" that doesn't exist in Node/test environment:
 ```typescript
 resolve: {
   alias: {
-    'cloudflare:workers': path.resolve(__dirname, 'tests/mocks/cloudflare-workers.ts'),
-    'rwsdk/auth': path.resolve(__dirname, 'tests/mocks/rwsdk-auth.ts'),
-    '@/db': path.resolve(__dirname, 'tests/mocks/db.ts'),
-    '@': path.resolve(__dirname, './src'),
+    'cloudflare:workers': path.resolve(import.meta.dirname, 'tests/mocks/cloudflare-workers.ts'),
+    'rwsdk/auth': path.resolve(import.meta.dirname, 'tests/mocks/rwsdk-auth.ts'),
+    '@/db': path.resolve(import.meta.dirname, 'tests/mocks/db.ts'),
+    '@': path.resolve(import.meta.dirname, './src'),
   }
 }
 ```
