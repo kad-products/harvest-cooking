@@ -1,3 +1,9 @@
+## [1.75.4](https://github.com/kad-products/harvest-cooking/compare/v1.75.3...v1.75.4) (2026-12-22)
+
+### Bug Fixes
+
+* make secrets explicitly required ([3f2e1c9](https://github.com/kad-products/harvest-cooking/commit/3f2e1c9f4de1bc74df77fbe067075b34073d105c))
+
 ## [1.75.3](https://github.com/kad-products/harvest-cooking/compare/v1.75.2...v1.75.3) (2026-12-22)
 
 ### Bug Fixes
