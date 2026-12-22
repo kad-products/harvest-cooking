@@ -18,7 +18,7 @@ interface TransformFixture {
 	};
 }
 
-const fixturesDir = join(__dirname, 'fixtures/transform-scrape-to-recipe');
+const fixturesDir = join(import.meta.dirname, 'fixtures/transform-scrape-to-recipe');
 const fixtureFiles = readdirSync(fixturesDir).filter(f => f.endsWith('.json'));
 
 const logger = createNoopLogger();

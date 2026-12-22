@@ -53,14 +53,14 @@ export default defineConfig({
 			},
 		},
 		alias: {
-			'cloudflare:workers': path.resolve(__dirname, 'tests/mocks/cloudflare-workers.ts'),
-			'rwsdk/auth': path.resolve(__dirname, 'tests/mocks/rwsdk-auth.ts'),
-			'@': path.resolve(__dirname, './src'),
+			'cloudflare:workers': path.resolve(import.meta.dirname, 'tests/mocks/cloudflare-workers.ts'),
+			'rwsdk/auth': path.resolve(import.meta.dirname, 'tests/mocks/rwsdk-auth.ts'),
+			'@': path.resolve(import.meta.dirname, './src'),
 		},
 	},
 	resolve: {
 		alias: {
-			'@/db': path.resolve(__dirname, 'tests/mocks/db.ts'),
+			'@/db': path.resolve(import.meta.dirname, 'tests/mocks/db.ts'),
 		},
 	},
 });

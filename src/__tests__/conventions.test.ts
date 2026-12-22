@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const SRC = join(__dirname, '..');
+const SRC = join(import.meta.dirname, '..');
 
 function getFiles(dir: string, exclude: string[] = []): string[] {
 	const abs = join(SRC, dir);

@@ -10,7 +10,7 @@ interface RecipeJsonLdFixture {
 	expectedName?: string;
 }
 
-const fixturesDir = join(__dirname, 'fixtures/recipe-jsonld');
+const fixturesDir = join(import.meta.dirname, 'fixtures/recipe-jsonld');
 const fixtureFiles = readdirSync(fixturesDir).filter(f => f.endsWith('.json'));
 
 describe('findRecipeNode — real-world payload fixtures', () => {
