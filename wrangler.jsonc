@@ -94,7 +94,7 @@
 			"d1_databases": [
 				{
 					"binding": "D1_HARVEST_COOKING",
-					"database_id": "1ea3d2e0-e4fe-4cd6-8469-2ab23bd51558",
+					"database_id": "7ef938a9-097d-4c08-9460-72b9015b25d6",
 					"database_name": "harvest-cooking-integration",
 					"migrations_dir": "drizzle",
 					"migrations_pattern": "drizzle/*/migration.sql"
