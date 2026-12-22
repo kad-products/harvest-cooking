@@ -19,8 +19,8 @@ importers:
         specifier: ^1.3.6
         version: 1.3.6
       '@kad-products/shed':
-        specifier: ^1.1.0
-        version: 1.1.0(react@19.2.8)
+        specifier: 1.1.1
+        version: 1.1.1(react@19.2.8)
       '@kad-products/sofrito':
         specifier: 1.12.0
         version: 1.12.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1548,8 +1548,8 @@ packages:
     resolution: {integrity: sha512-hloP58zRVCRSpgDxmqCWJNlizAlUgJFqG2ypq79DCvyv9tHjRYMDOcPFjzfl/A1/YxDvRCZz8wvZvmapQnKwFQ==}
     engines: {node: '>=12'}
 
-  '@kad-products/shed@1.1.0':
-    resolution: {integrity: sha512-cmqoicM3J9tKE1gOgrjb+JLkRiTtHbzdcxmSzmT2PnW2L+2ZqQrUAgbQpIGGdeAurhcpK1UkAwkN9ZFO4LWOtQ==, tarball: https://npm.pkg.github.com/download/@kad-products/shed/1.1.0/81506278f42bdce218e39b9ddb68541f6aa0a73e}
+  '@kad-products/shed@1.1.1':
+    resolution: {integrity: sha512-fBu8VCgbVLZGBlFcu+EH5EIyjgdQRe1M5MtQTkOd7UpkB4ysG5Vl56J8+bTQqKVldVXJlIvUauWC7Duu/pbSnQ==, tarball: https://npm.pkg.github.com/download/@kad-products/shed/1.1.1/293748fd69d316d3cd4f12d36be20ac3eb436c33}
     peerDependencies:
       react: '>=18'
 
@@ -7359,7 +7359,7 @@ snapshots:
     dependencies:
       jsbi: 4.3.2
 
-  '@kad-products/shed@1.1.0(react@19.2.8)':
+  '@kad-products/shed@1.1.1(react@19.2.8)':
     dependencies:
       chalk: 6.0.1
       chalk-template: 1.1.3

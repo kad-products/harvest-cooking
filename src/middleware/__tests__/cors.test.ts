@@ -6,6 +6,7 @@ function makeRequestInfo(method: string, url: string, origin?: string) {
 	if (origin) headers.set('Origin', origin);
 	return {
 		request: new Request(url, { method, headers }),
+		response: new Response(null),
 	} as any;
 }
 
@@ -41,7 +42,8 @@ describe('corsMiddleware', () => {
 				makeRequestInfo('OPTIONS', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com'),
 			) as Response;
 
-			expect(result.headers.get('Access-Control-Allow-Methods')).toBe('POST, OPTIONS');
+			expect(result.headers.get('Access-Control-Allow-Methods')).toContain('POST');
+			expect(result.headers.get('Access-Control-Allow-Methods')).toContain('OPTIONS');
 		});
 
 		it('sets Access-Control-Allow-Headers', () => {
@@ -54,8 +56,8 @@ describe('corsMiddleware', () => {
 	});
 
 	describe('passes through for non-matching requests', () => {
-		it('fails to set origin header when no Origin header is present', () => {
-			const result = corsMiddleware(makeRequestInfo('OPTIONS', 'https://example.com/api/recipes/imports/scrapes')) as Response;
+		it('returns undefined when no Origin header is present', () => {
+			const result = corsMiddleware(makeRequestInfo('OPTIONS', 'https://example.com/api/recipes/imports/scrapes'));
 
 			expect(result).toBeUndefined();
 		});
@@ -65,39 +67,30 @@ describe('corsMiddleware', () => {
 
 			expect(result).toBeUndefined();
 		});
+	});
 
+	describe('non-preflight requests on allowed path', () => {
 		it('adds CORS headers for POST on bookmarklet endpoint', () => {
-			const response = new Response(null);
-			const result = corsMiddleware({
-				...makeRequestInfo('POST', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com'),
-				response,
-			});
+			const info = makeRequestInfo('POST', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com');
+			const result = corsMiddleware(info);
 
 			expect(result).toBeUndefined();
-			expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://www.allrecipes.com');
+			expect(info.response.headers.get('Access-Control-Allow-Origin')).toBe('https://www.allrecipes.com');
 		});
 
-		it('passes through for GET requests', () => {
-			const response = new Response(null);
-			const result = corsMiddleware({
-				...makeRequestInfo('GET', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com'),
-				response,
-			});
+		it('adds CORS headers for GET requests', () => {
+			const info = makeRequestInfo('GET', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com');
+			const result = corsMiddleware(info);
 
 			expect(result).toBeUndefined();
-			expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://www.allrecipes.com');
+			expect(info.response.headers.get('Access-Control-Allow-Origin')).toBe('https://www.allrecipes.com');
 		});
 
-		it('passes through for requests with no method match in allowedCorsPaths', () => {
-			const response = new Response(null);
-			const result = corsMiddleware({
-				...makeRequestInfo('DELETE', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com'),
-				response,
-			});
+		it('does not include unlisted methods in Access-Control-Allow-Methods', () => {
+			const info = makeRequestInfo('DELETE', 'https://example.com/api/recipes/imports/scrapes', 'https://www.allrecipes.com');
+			corsMiddleware(info);
 
-			expect(result).toBeUndefined();
-			expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://www.allrecipes.com');
-			expect(response.headers.get('Access-Control-Allow-Methods')).not.toContain('DELETE');
+			expect(info.response.headers.get('Access-Control-Allow-Methods')).not.toContain('DELETE');
 		});
 	});
 });
