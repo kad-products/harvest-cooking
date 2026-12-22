@@ -18,6 +18,8 @@ jobs:
       contents: read
       packages: read
     secrets: inherit
+    with:
+      container-image: mcr.microsoft.com/playwright:v1.66.1-noble
 
   plan-github-setup:
     uses: kad-products/platform/.github/workflows/plan-open-tofu.yaml@main
