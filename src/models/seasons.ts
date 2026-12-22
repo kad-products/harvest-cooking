@@ -1,10 +1,9 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { seasonalIngredients } from './seasonal-ingredients';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { users } from './users';
 
-export const seasons = sqliteTable(
+export const seasons = snakeCase.table(
 	'seasons',
 	{
 		id: text()
@@ -17,9 +16,7 @@ export const seasons = sqliteTable(
 		startMonth: integer().notNull(), // 1-12
 		endMonth: integer().notNull(), // 1-12
 		notes: text(),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -34,12 +31,3 @@ export const seasons = sqliteTable(
 		index('seasons_country_region_idx').on(table.country, table.region),
 	],
 );
-
-export const seasonsRelations = relations(seasons, ({ one, many }) => ({
-	seasonalIngredients: many(seasonalIngredients),
-	creator: one(users, {
-		fields: [seasons.createdBy],
-		references: [users.id],
-		relationName: 'seasonCreator',
-	}),
-}));

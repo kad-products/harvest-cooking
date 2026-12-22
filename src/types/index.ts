@@ -21,7 +21,6 @@ export * from './recipe-uploads';
 export * from './recipes';
 export * from './rz-link';
 export * from './rz-logger';
-export * from './rz-table';
 export * from './seasonal-ingredients';
 export * from './seasons';
 export * from './sessions';

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { describe, expect, it } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { transformScrapeToRecipe } from '@/steps';
 import type { RecipeScrapeJsonLdNode } from '@/types';
 

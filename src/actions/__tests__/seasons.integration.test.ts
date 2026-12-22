@@ -1,6 +1,7 @@
 /// <reference types="@cloudflare/vitest-pool-workers/types" />
+
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { createUser, getSeasonById, getSeasons } from '@/repositories';
 import type { RzLogger } from '@/types';
 import { _saveSeason } from '../seasons';

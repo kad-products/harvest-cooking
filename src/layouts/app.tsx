@@ -1,4 +1,4 @@
-import { QuestionMarkCircledIcon } from '@radix-ui/react-icons';
+import { QuestionMarkCircledIcon, ThemeProvider } from '@kad-products/sofrito';
 import classNames from 'classnames';
 import { StrictMode } from 'react';
 import type { DefaultAppContext } from 'rwsdk/worker';
@@ -29,39 +29,41 @@ export default function AppLayout({
 
 	return (
 		<StrictMode>
-			<header>
-				<nav className="main-nav">
-					{mainNavItems.map(item => {
-						const Icon = item.icon || QuestionMarkCircledIcon;
-						return (
-							<a
-								key={item.key}
-								className={classNames({
-									'nav-item': true,
-									'nav-item-active': currentBasePage === item.key,
-								})}
-								href={item.href}
-							>
-								<span className="nav-item-icon">
-									<Icon />
-								</span>
-								<span className="nav-item-label">{item.label}</span>
-							</a>
-						);
-					})}
-				</nav>
-			</header>
-			<main>
-				<h2 className="page-title">{pageTitle}</h2>
-				<div className="app-layout-inner">
-					{leftNav && (
-						<div className="app-layout-left-nav">
-							<RzLeftNav navItems={leftNavItems} userPermissions={userPerms} />
-						</div>
-					)}
-					<div className="app-layout-content">{children}</div>
-				</div>
-			</main>
+			<ThemeProvider>
+				<header>
+					<nav className="main-nav">
+						{mainNavItems.map(item => {
+							const Icon = item.icon || QuestionMarkCircledIcon;
+							return (
+								<a
+									key={item.key}
+									className={classNames({
+										'nav-item': true,
+										'nav-item-active': currentBasePage === item.key,
+									})}
+									href={item.href}
+								>
+									<span className="nav-item-icon">
+										<Icon />
+									</span>
+									<span className="nav-item-label">{item.label}</span>
+								</a>
+							);
+						})}
+					</nav>
+				</header>
+				<main>
+					<h2 className="page-title">{pageTitle}</h2>
+					<div className="app-layout-inner">
+						{leftNav && (
+							<div className="app-layout-left-nav">
+								<RzLeftNav navItems={leftNavItems} userPermissions={userPerms} />
+							</div>
+						)}
+						<div className="app-layout-content">{children}</div>
+					</div>
+				</main>
+			</ThemeProvider>
 		</StrictMode>
 	);
 }

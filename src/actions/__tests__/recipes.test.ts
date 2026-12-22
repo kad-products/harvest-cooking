@@ -1,8 +1,8 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
 
 // Mock steps
@@ -55,7 +55,7 @@ describe('_saveRecipe', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(saveRecipe).mockResolvedValue({
 			id: 'mock-recipe-id',
@@ -405,7 +405,7 @@ describe('_saveRecipe', () => {
 					'Error saving recipe: Connection failed: postgres://user:password@db.internal',
 				),
 			);
-			mockEnv.REZEPT_ENV = 'production';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 
 			const data = { authorId: randomUUID(), title: 'Test', sections: [] };
 

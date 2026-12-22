@@ -1,6 +1,6 @@
 import type { WorkflowEvent } from 'cloudflare:workers';
 import { WorkflowEntrypoint, type WorkflowStep } from 'cloudflare:workers';
-import { createWorkflowLogger } from '@/logger';
+import { createWorkflowLogger } from '@kad-products/shed/logger';
 import {
 	getIngredients,
 	getRecipeById,

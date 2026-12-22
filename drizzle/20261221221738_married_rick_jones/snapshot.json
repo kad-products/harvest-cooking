@@ -1,0 +1,3962 @@
+{
+	"version": "7",
+	"dialect": "sqlite",
+	"id": "83fb0db9-cc4f-4505-9cb3-7c00aad0f508",
+	"prevIds": ["9f808b92-9ef6-464d-ba1c-3ab660cb432d"],
+	"ddl": [
+		{
+			"name": "api_keys",
+			"entityType": "tables"
+		},
+		{
+			"name": "credentials",
+			"entityType": "tables"
+		},
+		{
+			"name": "growing_zones",
+			"entityType": "tables"
+		},
+		{
+			"name": "image_types",
+			"entityType": "tables"
+		},
+		{
+			"name": "images",
+			"entityType": "tables"
+		},
+		{
+			"name": "ingredient_seasons",
+			"entityType": "tables"
+		},
+		{
+			"name": "ingredient_units",
+			"entityType": "tables"
+		},
+		{
+			"name": "ingredients",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_cooking_methods",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_ingredients",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_instructions",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_scrape_attempts",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_scrapes",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_sections",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipe_uploads",
+			"entityType": "tables"
+		},
+		{
+			"name": "recipes",
+			"entityType": "tables"
+		},
+		{
+			"name": "seasonal_ingredients",
+			"entityType": "tables"
+		},
+		{
+			"name": "seasons",
+			"entityType": "tables"
+		},
+		{
+			"name": "users",
+			"entityType": "tables"
+		},
+		{
+			"name": "verifications",
+			"entityType": "tables"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "user_id",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "'[]'",
+			"generated": null,
+			"name": "permissions",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "revoke_at",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "api_key",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "api_keys"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "user_id",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "credential_id",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "blob",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "public_key",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "0",
+			"generated": null,
+			"name": "counter",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "last_used_at",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "code",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "growing_zones"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "image_types"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "image_type_id",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "description",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "original_filename",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "mime_type",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "file_size",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "integer",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "width",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "integer",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "height",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "images"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "ingredient_id",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "growing_zone_id",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "start_month",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "end_month",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "notes",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "last_verified_at",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "ingredient_seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "abbreviation",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "type",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "ingredient_units"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "description",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "true",
+			"generated": null,
+			"name": "has_seasons",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "last_verified_at",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "recipe_section_id",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "order",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "recipe_section_id",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "raw",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "ingredient_id",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "real",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "quantity",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "unit_id",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "preparation",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "modifier",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "order",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipe_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "recipe_cooking_method_id",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "step_number",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "instruction",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipe_instructions"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "recipe_scrape_id",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "'api'",
+			"generated": null,
+			"name": "source",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "workflow_instance_id",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "status",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "status_text",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "app_version",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "user_id",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "body_size",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "'SCRAPED'",
+			"generated": null,
+			"name": "status",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "recipe_id",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "status_text",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipe_scrapes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "recipe_id",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "title",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "order",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipe_sections"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "user_id",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "original_filename",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "mime_type",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "file_size",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "'UPLOADED'",
+			"generated": null,
+			"name": "status",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipe_uploads"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "author_id",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "title",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "description",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "source",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "integer",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "servings",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "integer",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "prep_time",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "integer",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "cook_time",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "cover_image_id",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "recipes"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "ingredient_id",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "season_id",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "notes",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "name",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "description",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "country",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "region",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "start_month",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "end_month",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "notes",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "seasons"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "username",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "'BASIC'",
+			"generated": null,
+			"name": "role",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "users"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "id",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "ingredient_id",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "ingredient_season_id",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+			"generated": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "created_by",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "updated_by",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"type": "text",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "deleted_by",
+			"entityType": "columns",
+			"table": "verifications"
+		},
+		{
+			"columns": ["user_id"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_api_keys_user_id_users_id_fk",
+			"entityType": "fks",
+			"table": "api_keys"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_api_keys_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "api_keys"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_api_keys_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "api_keys"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_api_keys_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "api_keys"
+		},
+		{
+			"columns": ["user_id"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_credentials_user_id_users_id_fk",
+			"entityType": "fks",
+			"table": "credentials"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_credentials_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "credentials"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_credentials_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "credentials"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_credentials_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "credentials"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_growing_zones_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "growing_zones"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_growing_zones_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "growing_zones"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_growing_zones_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "growing_zones"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_image_types_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "image_types"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_image_types_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "image_types"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_image_types_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "image_types"
+		},
+		{
+			"columns": ["image_type_id"],
+			"tableTo": "image_types",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_images_image_type_id_image_types_id_fk",
+			"entityType": "fks",
+			"table": "images"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_images_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "images"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_images_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "images"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_images_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "images"
+		},
+		{
+			"columns": ["ingredient_id"],
+			"tableTo": "ingredients",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_ingredient_seasons_ingredient_id_ingredients_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": ["growing_zone_id"],
+			"tableTo": "growing_zones",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_ingredient_seasons_growing_zone_id_growing_zones_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredient_seasons_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredient_seasons_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredient_seasons_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredient_units_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_units"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredient_units_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_units"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredient_units_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredient_units"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredients_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredients"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredients_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredients"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_ingredients_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "ingredients"
+		},
+		{
+			"columns": ["recipe_section_id"],
+			"tableTo": "recipe_sections",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_cooking_methods_recipe_section_id_recipe_sections_id_fk",
+			"entityType": "fks",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_cooking_methods_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_cooking_methods_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_cooking_methods_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": ["recipe_section_id"],
+			"tableTo": "recipe_sections",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_ingredients_recipe_section_id_recipe_sections_id_fk",
+			"entityType": "fks",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": ["ingredient_id"],
+			"tableTo": "ingredients",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_ingredients_ingredient_id_ingredients_id_fk",
+			"entityType": "fks",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": ["unit_id"],
+			"tableTo": "ingredient_units",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_ingredients_unit_id_ingredient_units_id_fk",
+			"entityType": "fks",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_ingredients_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_ingredients_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_ingredients_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": ["recipe_cooking_method_id"],
+			"tableTo": "recipe_cooking_methods",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_instructions_recipe_cooking_method_id_recipe_cooking_methods_id_fk",
+			"entityType": "fks",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_instructions_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_instructions_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_instructions_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": ["recipe_scrape_id"],
+			"tableTo": "recipe_scrapes",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrape_attempts_recipe_scrape_id_recipe_scrapes_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrape_attempts_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"columns": ["user_id"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrapes_user_id_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrapes"
+		},
+		{
+			"columns": ["recipe_id"],
+			"tableTo": "recipes",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrapes_recipe_id_recipes_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrapes"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrapes_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrapes"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrapes_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrapes"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_scrapes_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_scrapes"
+		},
+		{
+			"columns": ["recipe_id"],
+			"tableTo": "recipes",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_sections_recipe_id_recipes_id_fk",
+			"entityType": "fks",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_sections_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_sections_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_sections_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": ["user_id"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipe_uploads_user_id_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_uploads"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_uploads_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_uploads"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_uploads_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_uploads"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipe_uploads_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipe_uploads"
+		},
+		{
+			"columns": ["author_id"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_recipes_author_id_users_id_fk",
+			"entityType": "fks",
+			"table": "recipes"
+		},
+		{
+			"columns": ["cover_image_id"],
+			"tableTo": "images",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipes_cover_image_id_images_id_fk",
+			"entityType": "fks",
+			"table": "recipes"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipes_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipes"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipes_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipes"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_recipes_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "recipes"
+		},
+		{
+			"columns": ["ingredient_id"],
+			"tableTo": "ingredients",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_seasonal_ingredients_ingredient_id_ingredients_id_fk",
+			"entityType": "fks",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": ["season_id"],
+			"tableTo": "seasons",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_seasonal_ingredients_season_id_seasons_id_fk",
+			"entityType": "fks",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_seasonal_ingredients_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_seasonal_ingredients_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_seasonal_ingredients_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_seasons_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "seasons"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_seasons_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "seasons"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_seasons_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "seasons"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_users_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "users"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_users_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "users"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_users_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "users"
+		},
+		{
+			"columns": ["ingredient_id"],
+			"tableTo": "ingredients",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_verifications_ingredient_id_ingredients_id_fk",
+			"entityType": "fks",
+			"table": "verifications"
+		},
+		{
+			"columns": ["ingredient_season_id"],
+			"tableTo": "ingredient_seasons",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"nameExplicit": false,
+			"name": "fk_verifications_ingredient_season_id_ingredient_seasons_id_fk",
+			"entityType": "fks",
+			"table": "verifications"
+		},
+		{
+			"columns": ["created_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_verifications_created_by_users_id_fk",
+			"entityType": "fks",
+			"table": "verifications"
+		},
+		{
+			"columns": ["updated_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_verifications_updated_by_users_id_fk",
+			"entityType": "fks",
+			"table": "verifications"
+		},
+		{
+			"columns": ["deleted_by"],
+			"tableTo": "users",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"nameExplicit": false,
+			"name": "fk_verifications_deleted_by_users_id_fk",
+			"entityType": "fks",
+			"table": "verifications"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "api_keys_pk",
+			"table": "api_keys",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "credentials_pk",
+			"table": "credentials",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "growing_zones_pk",
+			"table": "growing_zones",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "image_types_pk",
+			"table": "image_types",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "images_pk",
+			"table": "images",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "ingredient_seasons_pk",
+			"table": "ingredient_seasons",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "ingredient_units_pk",
+			"table": "ingredient_units",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "ingredients_pk",
+			"table": "ingredients",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_cooking_methods_pk",
+			"table": "recipe_cooking_methods",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_ingredients_pk",
+			"table": "recipe_ingredients",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_instructions_pk",
+			"table": "recipe_instructions",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_scrape_attempts_pk",
+			"table": "recipe_scrape_attempts",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_scrapes_pk",
+			"table": "recipe_scrapes",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_sections_pk",
+			"table": "recipe_sections",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipe_uploads_pk",
+			"table": "recipe_uploads",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "recipes_pk",
+			"table": "recipes",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "seasonal_ingredients_pk",
+			"table": "seasonal_ingredients",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "seasons_pk",
+			"table": "seasons",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "users_pk",
+			"table": "users",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "verifications_pk",
+			"table": "verifications",
+			"entityType": "pks"
+		},
+		{
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "api_keys_user_id_idx",
+			"entityType": "indexes",
+			"table": "api_keys"
+		},
+		{
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "credentials_user_id_idx",
+			"entityType": "indexes",
+			"table": "credentials"
+		},
+		{
+			"columns": [
+				{
+					"value": "credential_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "credentials_credential_id_idx",
+			"entityType": "indexes",
+			"table": "credentials"
+		},
+		{
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false
+				},
+				{
+					"value": "credential_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "credentials_user_credential_idx",
+			"entityType": "indexes",
+			"table": "credentials"
+		},
+		{
+			"columns": [
+				{
+					"value": "image_type_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "images_image_type_id_idx",
+			"entityType": "indexes",
+			"table": "images"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "ingredient_seasons_ingredient_id_idx",
+			"entityType": "indexes",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": [
+				{
+					"value": "growing_zone_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "ingredient_seasons_growing_zone_id_idx",
+			"entityType": "indexes",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_id",
+					"isExpression": false
+				},
+				{
+					"value": "growing_zone_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": "\"deleted_at\" IS NULL",
+			"origin": "manual",
+			"name": "ingredient_seasons_ingredient_id_growing_zone_id_unique",
+			"entityType": "indexes",
+			"table": "ingredient_seasons"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_cooking_methods_section_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				},
+				{
+					"value": "name",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_cooking_methods_section_id_name_idx",
+			"entityType": "indexes",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				},
+				{
+					"value": "name",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": "\"deleted_at\" IS NULL",
+			"origin": "manual",
+			"name": "recipe_cooking_methods_recipe_section_id_name_unique",
+			"entityType": "indexes",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				},
+				{
+					"value": "order",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_cooking_methods_section_id_order_idx",
+			"entityType": "indexes",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				},
+				{
+					"value": "order",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": "\"deleted_at\" IS NULL",
+			"origin": "manual",
+			"name": "recipe_cooking_methods_recipe_section_id_order_unique",
+			"entityType": "indexes",
+			"table": "recipe_cooking_methods"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_ingredients_section_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_ingredients_ingredient_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_section_id",
+					"isExpression": false
+				},
+				{
+					"value": "order",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_ingredients_section_id_order_idx",
+			"entityType": "indexes",
+			"table": "recipe_ingredients"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_cooking_method_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_instructions_cooking_method_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_cooking_method_id",
+					"isExpression": false
+				},
+				{
+					"value": "step_number",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_instructions_cooking_method_id_step_idx",
+			"entityType": "indexes",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_cooking_method_id",
+					"isExpression": false
+				},
+				{
+					"value": "step_number",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": "\"deleted_at\" IS NULL",
+			"origin": "manual",
+			"name": "recipe_instructions_recipe_cooking_method_id_step_number_unique",
+			"entityType": "indexes",
+			"table": "recipe_instructions"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_scrape_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_scrape_attempts_scrape_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"columns": [
+				{
+					"value": "status",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_scrape_attempts_status_idx",
+			"entityType": "indexes",
+			"table": "recipe_scrape_attempts"
+		},
+		{
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_scrapes_user_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_scrapes"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_sections_recipe_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_id",
+					"isExpression": false
+				},
+				{
+					"value": "order",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_sections_recipe_id_order_idx",
+			"entityType": "indexes",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": [
+				{
+					"value": "recipe_id",
+					"isExpression": false
+				},
+				{
+					"value": "order",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": "\"deleted_at\" IS NULL",
+			"origin": "manual",
+			"name": "recipe_sections_recipe_id_order_unique",
+			"entityType": "indexes",
+			"table": "recipe_sections"
+		},
+		{
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipe_uploads_user_id_idx",
+			"entityType": "indexes",
+			"table": "recipe_uploads"
+		},
+		{
+			"columns": [
+				{
+					"value": "author_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "recipes_author_id_idx",
+			"entityType": "indexes",
+			"table": "recipes"
+		},
+		{
+			"columns": [
+				{
+					"value": "source",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": "\"source\" IS NOT NULL",
+			"origin": "manual",
+			"name": "recipes_source_unique",
+			"entityType": "indexes",
+			"table": "recipes"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "seasonal_ingredients_ingredient_id_idx",
+			"entityType": "indexes",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": [
+				{
+					"value": "season_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "seasonal_ingredients_season_id_idx",
+			"entityType": "indexes",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_id",
+					"isExpression": false
+				},
+				{
+					"value": "season_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"origin": "manual",
+			"name": "seasonal_ingredients_ingredient_season_unique",
+			"entityType": "indexes",
+			"table": "seasonal_ingredients"
+		},
+		{
+			"columns": [
+				{
+					"value": "country",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "seasons_country_idx",
+			"entityType": "indexes",
+			"table": "seasons"
+		},
+		{
+			"columns": [
+				{
+					"value": "region",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "seasons_region_idx",
+			"entityType": "indexes",
+			"table": "seasons"
+		},
+		{
+			"columns": [
+				{
+					"value": "country",
+					"isExpression": false
+				},
+				{
+					"value": "region",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "seasons_country_region_idx",
+			"entityType": "indexes",
+			"table": "seasons"
+		},
+		{
+			"columns": [
+				{
+					"value": "username",
+					"isExpression": false
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"origin": "manual",
+			"name": "users_username_idx",
+			"entityType": "indexes",
+			"table": "users"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "verifications_ingredient_id_idx",
+			"entityType": "indexes",
+			"table": "verifications"
+		},
+		{
+			"columns": [
+				{
+					"value": "ingredient_season_id",
+					"isExpression": false
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"origin": "manual",
+			"name": "verifications_ingredient_season_id_idx",
+			"entityType": "indexes",
+			"table": "verifications"
+		},
+		{
+			"columns": ["credential_id"],
+			"nameExplicit": false,
+			"name": "credentials_credential_id_unique",
+			"entityType": "uniques",
+			"table": "credentials"
+		},
+		{
+			"columns": ["code"],
+			"nameExplicit": false,
+			"name": "growing_zones_code_unique",
+			"entityType": "uniques",
+			"table": "growing_zones"
+		},
+		{
+			"columns": ["name"],
+			"nameExplicit": false,
+			"name": "image_types_name_unique",
+			"entityType": "uniques",
+			"table": "image_types"
+		},
+		{
+			"columns": ["name"],
+			"nameExplicit": false,
+			"name": "ingredients_name_unique",
+			"entityType": "uniques",
+			"table": "ingredients"
+		},
+		{
+			"value": "\"ingredient_id\" IS NOT NULL OR \"ingredient_season_id\" IS NOT NULL",
+			"name": "verifications_ingredient_or_season_required",
+			"entityType": "checks",
+			"table": "verifications"
+		}
+	],
+	"renames": []
+}

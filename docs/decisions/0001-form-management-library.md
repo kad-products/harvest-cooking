@@ -34,7 +34,7 @@ Really they all seemed like they could do the job so it came down to just kind o
 
 ### Negative Consequences / Trade-offs
 
-- for sure, the biggest drawback and negative against TanStack is that it is newer and less well used by the community. Their docs have a good structure to them, but are lacking in their completeness. 
+- for sure, the biggest drawback and negative against TanStack is that it is newer and less well used by the community. Their docs have a good structure to them, but are lacking in their completeness.
 
 ---
 
@@ -46,42 +46,42 @@ Newcomer to the space that feels just like that: a newcomer. Run by a well estab
 
 - 🔗 Site: https://tanstack.com/form/latest
 - ✅ Pros:
-    - Everything explicit (no magic)
-    - Inline array handling (no extra hooks)
-    - Per-field validation control
-    - Framework agnostic (if you ever need it)
-    - Modern API design
+  - Everything explicit (no magic)
+  - Inline array handling (no extra hooks)
+  - Per-field validation control
+  - Framework agnostic (if you ever need it)
+  - Modern API design
 - 🚫 Cons
-    - More verbose for simple cases
-    - Nested arrays get deeply indented
-    - Manual key management for arrays
-    - Smaller ecosystem
+  - More verbose for simple cases
+  - Nested arrays get deeply indented
+  - Manual key management for arrays
+  - Smaller ecosystem
 
 ### Option B: React Hook Form
 
 - 🔗 Site: https://react-hook-form.com/
 - ✅ Pros:
-     - Works well with Zod (server-side validation library)
-     - Well established and heavily used
-     - Covers all our functional needs
-     - Less boilerplate
+  - Works well with Zod (server-side validation library)
+  - Well established and heavily used
+  - Covers all our functional needs
+  - Less boilerplate
 - 🚫 Cons:
-     - Less explicit (magic spread)
-     - Harder to customize per-field validation
-     - Separate hooks for arrays
+  - Less explicit (magic spread)
+  - Harder to customize per-field validation
+  - Separate hooks for arrays
 
 ### Option C: Mantine Form
 
 - 🔗 Site: https://mantine.dev/form/package/
 - ✅ Pros:
-    - Works with Zod (server-side validation library)
-    - Could be nice if we use mantine UI components too
+  - Works with Zod (server-side validation library)
+  - Could be nice if we use mantine UI components too
 - 🚫 Cons:
-    - Baked into UI library so limited options
-    - Less mature and well used
+  - Baked into UI library so limited options
+  - Less mature and well used
 
 ---
 
 ## Links and References
 
-- [Evaluation issue](https://github.com/kad-products/rezept-core/issues/3)
+- [Evaluation issue](https://github.com/kad-products/harvest-cooking/issues/3)

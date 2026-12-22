@@ -78,8 +78,8 @@ The payload passed to a repository `create` or `update` call. Derived from Drizz
 
 ```ts
 export type SeasonWriteInput = Omit<
-  typeof seasons.$inferInsert,
-  'id' | 'createdAt' | 'createdBy' | 'updatedAt' | 'updatedBy' | 'deletedAt' | 'deletedBy'
+	typeof seasons.$inferInsert,
+	'id' | 'createdAt' | 'createdBy' | 'updatedAt' | 'updatedBy' | 'deletedAt' | 'deletedBy'
 >;
 ```
 

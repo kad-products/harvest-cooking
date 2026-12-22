@@ -1,8 +1,8 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
 vi.mock('cloudflare:workers', () => ({ env: mockEnv }));
 
@@ -121,7 +121,7 @@ const mockUser = { id: 'user-id', username: 'testuser' };
 describe('startPasskeyRegistration', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockEnv.REZEPT_ENV = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(generateRegistrationOptions).mockResolvedValue(mockOptions as any);
 		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
 	});
@@ -160,7 +160,7 @@ describe('startPasskeyRegistration', () => {
 	});
 
 	it('hides error details in production', async () => {
-		mockEnv.REZEPT_ENV = 'production';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(generateRegistrationOptions).mockRejectedValue(new Error('Internal config error'));
 		const result = await startPasskeyRegistration('testuser');
 		expect(result.success).toBe(false);
@@ -172,7 +172,7 @@ describe('startPasskeyRegistration', () => {
 describe('finishPasskeyRegistration', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockEnv.REZEPT_ENV = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		mockRequestInfo.request = new Request('https://example.com/', {
 			headers: {
 				'User-Agent':

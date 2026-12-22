@@ -1,17 +1,11 @@
-import { expect, test } from '@playwright/experimental-ct-react';
-import RootErrorHandler from '../RootErrorHandler';
+import { expect, test } from '@playwright/test';
 
 test('renders error message', async ({ mount }) => {
-	const error = new Error('Something went wrong');
-	const component = await mount(<RootErrorHandler error={error} />);
+	const component = await mount('components/RootErrorHandler/WithBasicError');
 	await expect(component).toHaveScreenshot();
 });
 
 test('renders error with additional properties', async ({ mount }) => {
-	const error = Object.assign(new Error('Database connection failed'), {
-		code: 'DB_ERROR',
-		statusCode: 500,
-	});
-	const component = await mount(<RootErrorHandler error={error} />);
+	const component = await mount('components/RootErrorHandler/WithAdditionalProperties');
 	await expect(component).toHaveScreenshot();
 });

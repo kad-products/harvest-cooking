@@ -37,6 +37,9 @@
 		/* Enable all strict type-checking options. */
 		"strict": true,
 
+		/* Allow imports with .ts/.mts extensions (Vite handles resolution; noEmit is set). */
+		"allowImportingTsExtensions": true,
+
 		/* Skip type checking all .d.ts files. */
 		"skipLibCheck": true
 	},

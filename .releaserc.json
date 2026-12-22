@@ -1,6 +1,6 @@
 {
 	"branches": ["main"],
-	"repositoryUrl": "https://github.com/kad-products/rezept-core",
+	"repositoryUrl": "https://github.com/kad-products/harvest-cooking",
 	"plugins": [
 		[
 			"@semantic-release/commit-analyzer",

@@ -7,7 +7,7 @@ Interrupters are a first-class rwsdk concept — this directory is the project's
 Interrupters sit in a specific route's handler chain and run before the final handler. If an interrupter returns a `Response`, execution halts and that response is sent — the rest of the chain never runs. If it returns nothing, the chain continues.
 
 ```ts
-route('/recipes', [requireAuthentication, RecipesPage])
+route('/recipes', [requireAuthentication, RecipesPage]);
 ```
 
 ## When to add one

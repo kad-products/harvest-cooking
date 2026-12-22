@@ -18,11 +18,11 @@ Do not add trackers for debugging — use the logger for that. Trackers record b
 
 Cloudflare Analytics Engine data points have three field types:
 
-| Field | CF type | Used for |
-|---|---|---|
+| Field     | CF type    | Used for                                                                        |
+| --------- | ---------- | ------------------------------------------------------------------------------- |
 | `indexes` | `string[]` | The primary dimension to group or filter by — typically `userId` or `'unknown'` |
-| `blobs` | `string[]` | Categorical or text values (type, stage, status, path, method) |
-| `doubles` | `number[]` | Numeric measures (counts, durations, sizes) — not used yet |
+| `blobs`   | `string[]` | Categorical or text values (type, stage, status, path, method)                  |
+| `doubles` | `number[]` | Numeric measures (counts, durations, sizes) — not used yet                      |
 
 **Important:** AE has no native boolean type. Serialise booleans to `'true'` / `'false'` strings so they can be filtered in SQL queries:
 

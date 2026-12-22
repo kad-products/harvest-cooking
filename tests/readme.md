@@ -19,13 +19,13 @@ Unit and schema tests use a Node.js environment with mocked Cloudflare bindings.
 
 **`mocks/db.ts`** — Proxy-based `@/db` substitute. Forwards every property access to the current `db` instance. Call `resetDb()` in `beforeEach` to swap in a fresh database without touching production code.
 
-**`mocks/cloudflare-workers.ts`** — Stub for the `cloudflare:workers` module, which doesn't exist in Node.js. Provides a configurable `env` object so tests can set environment variables like `REZEPT_ENV`.
+**`mocks/cloudflare-workers.ts`** — Stub for the `cloudflare:workers` module, which doesn't exist in Node.js. Provides a configurable `env` object so tests can set environment variables like `KAD_PRODUCTS_ENVIRONMENT`.
 
 **`mocks/rwsdk-auth.ts`** — Stub for `rwsdk/auth`.
 
 ### Workers pool test support (`vitest.workers.config.ts`)
 
-**`wrangler.test.jsonc`** — Minimal wrangler config used only during integration tests. Declares just the `REZEPT_CORE` D1 binding — no Durable Objects, R2 buckets, or assets. The full `wrangler.jsonc` includes Durable Objects with SQLite storage that cause Miniflare to hold open WebSocket servers, preventing the process from exiting after tests complete.
+**`wrangler.test.jsonc`** — Minimal wrangler config used only during integration tests. Declares just the `HARVEST_CORE` D1 binding — no Durable Objects, R2 buckets, or assets. The full `wrangler.jsonc` includes Durable Objects with SQLite storage that cause Miniflare to hold open WebSocket servers, preventing the process from exiting after tests complete.
 
 **`worker.ts`** — Stub worker entrypoint required by `cloudflareTest`. Integration tests import action and repository functions directly rather than via `SELF.fetch()`, so the worker itself does nothing — it exists only to satisfy the configuration requirement.
 

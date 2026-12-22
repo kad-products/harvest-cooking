@@ -14,7 +14,7 @@ export async function createCredential(
 
 	const [insertedCredential] = await db
 		.insert(credentials)
-		.values({ ...newCredential, createdBy: actingUserId })
+		.values({ ...newCredential, createdBy: actingUserId ?? newCredential.userId })
 		.returning();
 	logger.info(`Created credential ${insertedCredential.id}`);
 	return insertedCredential;

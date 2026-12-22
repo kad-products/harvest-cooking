@@ -1,6 +1,6 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RzStepError } from '@/classes';
-import { createNoopLogger } from '@/logger';
 
 const mockScrapesBucket = vi.hoisted(() => ({
 	put: vi.fn(),
@@ -8,7 +8,7 @@ const mockScrapesBucket = vi.hoisted(() => ({
 }));
 
 vi.mock('cloudflare:workers', () => ({
-	env: { REZEPT_RECIPE_SCRAPES: mockScrapesBucket },
+	env: { R2_HARVEST_RECIPE_SCRAPES: mockScrapesBucket },
 }));
 
 vi.mock('@/repositories', () => ({

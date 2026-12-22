@@ -1,12 +1,12 @@
 # Releases
 
-Gathering notes as I start the process of going from just local to the integration environment.  
+Gathering notes as I start the process of going from just local to the integration environment.
 
 ## Integration
 
 ### Wranlger File
 
-I updated my wrangler file to have things structured for multiple environments.  I started reading the docs and honestly kind of figured I might as well just have Claude do it.  I'm not going to meaningfully retain that information anyway.  Commit 0120b3e32f7f5057969d097cd3877c9df5780a36 is the one for these changes.  Keep everything at the top level as that is what wrangler uses locally.
+I updated my wrangler file to have things structured for multiple environments. I started reading the docs and honestly kind of figured I might as well just have Claude do it. I'm not going to meaningfully retain that information anyway. Commit 0120b3e32f7f5057969d097cd3877c9df5780a36 is the one for these changes. Keep everything at the top level as that is what wrangler uses locally.
 
 ### Secret
 

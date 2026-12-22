@@ -1,9 +1,8 @@
 # Project Dashboard
 
-The [project dashboard](https://kad-products.github.io/rezept-core/) is the central hub for day-to-day links across environments, project tracking, test reports, and design.
+The [project dashboard](https://kad-products.github.io/harvest-cooking/) is the central hub for day-to-day links across environments, project tracking, test reports, and design.
 
 Check out the [**video walkthrough**](../videos/project-dashboard.mp4.mp4) for some more details on it.
-
 
 ## Sections
 
@@ -20,11 +19,11 @@ Links to the GitHub project board views:
 
 ### Environments
 
-| Environment | URL                                              |
-| ----------- | ------------------------------------------------ |
-| Integration | https://rezept-integration.arsdehnel.workers.dev |
-| Staging     | https://rezept-staging.arsdehnel.workers.dev     |
-| Production  | https://rezept.arsdehnel.workers.dev             |
+| Environment | URL                                               |
+| ----------- | ------------------------------------------------- |
+| Integration | https://harvest-integration.arsdehnel.workers.dev |
+| Staging     | https://harvest-staging.arsdehnel.workers.dev     |
+| Production  | https://harvest.arsdehnel.workers.dev             |
 
 Integration receives every merge to `main`. Staging and production are promoted via releases. See [the deployment docs](../development/) for the full promotion flow.
 
@@ -32,19 +31,19 @@ Integration receives every merge to `main`. Staging and production are promoted 
 
 Published after each release. Use these to review coverage trends or investigate failures from a recent deployment.
 
-| Report                                                                    | What it covers                                                          |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [Unit tests](https://kad-products.github.io/rezept-core/reports/unit/)    | Vitest coverage — schemas, repositories, actions, middleware            |
-| [E2E tests](https://kad-products.github.io/rezept-core/reports/e2e/)      | Playwright full-browser flows against the running app                   |
-| [Component tests](https://kad-products.github.io/rezept-core/reports/ct/) | Playwright CT — design-system component behavioral and screenshot tests |
+| Report                                                                        | What it covers                                                          |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [Unit tests](https://kad-products.github.io/harvest-cooking/reports/unit/)    | Vitest coverage — schemas, repositories, actions, middleware            |
+| [E2E tests](https://kad-products.github.io/harvest-cooking/reports/e2e/)      | Playwright full-browser flows against the running app                   |
+| [Component tests](https://kad-products.github.io/harvest-cooking/reports/ct/) | Playwright CT — design-system component behavioral and screenshot tests |
 
 For running tests locally see [testing.md](../development/testing.md), [playwright-e2e.md](../development/playwright-e2e.md), and [playwright-ct.md](../development/playwright-ct.md).
 
 ### Design
 
-| Link                                                               | What it is                                                                  |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| [Storybook](https://kad-products.github.io/rezept-core/storybook/) | Interactive component library — browse and inspect design-system components |
+| Link                                                                   | What it is                                                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Storybook](https://kad-products.github.io/harvest-cooking/storybook/) | Interactive component library — browse and inspect design-system components |
 
 See [storybook.md](../development/storybook.md) for how to run Storybook locally and contribute stories.
 
@@ -52,10 +51,10 @@ See [storybook.md](../development/storybook.md) for how to run Storybook locally
 
 Quick links to the repository:
 
-- [Issues](https://github.com/kad-products/rezept-core/issues)
-- [Pull requests](https://github.com/kad-products/rezept-core/pulls)
-- [Releases](https://github.com/kad-products/rezept-core/releases)
-- [Changelog](https://github.com/kad-products/rezept-core/blob/main/CHANGELOG.md)
+- [Issues](https://github.com/kad-products/harvest-cooking/issues)
+- [Pull requests](https://github.com/kad-products/harvest-cooking/pulls)
+- [Releases](https://github.com/kad-products/harvest-cooking/releases)
+- [Changelog](https://github.com/kad-products/harvest-cooking/blob/main/CHANGELOG.md)
 
 ## How the dashboard is updated
 

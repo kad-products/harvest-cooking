@@ -21,9 +21,9 @@ Steps always throw `RzStepError` on failure. Never return an error value — thr
 
 ```ts
 throw new RzStepError(
-  400,
-  'Failed to save recipe',                   // publicMessage — shown to users in production
-  `Error saving recipe: ${error}`,            // devMessage — shown in development, written to logs
+	400,
+	'Failed to save recipe', // publicMessage — shown to users in production
+	`Error saving recipe: ${error}`, // devMessage — shown in development, written to logs
 );
 ```
 
@@ -34,6 +34,7 @@ When only one message is passed, it is used for both. The orchestrator (not the 
 Steps accept a `logger: RzLogger` argument. The caller is responsible for passing the logger down — steps never reach for the request context themselves. This keeps steps usable outside of request contexts.
 
 Log level guidance:
+
 - `logger.info` — step completion milestones (e.g. "Recipe saved", "Scrape initialized")
 - `logger.warn` — caught errors before re-throwing as `RzStepError`
 - `logger.debug` — diagnostic payload data (full objects, JSON dumps)

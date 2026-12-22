@@ -1,5 +1,5 @@
 'use client';
-import { Form } from 'radix-ui';
+import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { clearPermissionsOverride, savePermissionsOverride } from '@/actions/permissions';
 import permissions from '@/data/permissions';

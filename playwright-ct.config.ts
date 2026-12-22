@@ -1,8 +1,4 @@
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { defineConfig, devices } from '@playwright/experimental-ct-react';
-
-const __dirname: string = fileURLToPath(new URL('.', import.meta.url));
+import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
 	testDir: './src',
@@ -13,26 +9,21 @@ export default defineConfig({
 	retries: process.env.CI ? 2 : 0,
 	workers: process.env.CI ? 1 : undefined,
 	reporter: 'html',
-	use: {
-		trace: 'on-first-retry',
-		screenshot: 'on',
-		ctPort: 3100,
-		ctViteConfig: {
-			resolve: {
-				alias: [
-					{
-						find: '@/actions/submit-recipe-search',
-						replacement: resolve(__dirname, './tests/mocks/actions/submit-recipe-search.ts'),
-					},
-					{ find: '@', replacement: resolve(__dirname, './src') },
-				],
-			},
-		},
-	},
 	projects: [
 		{
-			name: 'chromium',
-			use: { ...devices['Desktop Chrome'] },
+			name: 'components',
+			use: {
+				...devices['Desktop Chrome'],
+				baseURL: 'http://localhost:5173/playwright/gallery/index.html',
+				serviceWorkers: 'block',
+				reuseContext: true,
+			},
 		},
 	],
+	webServer: {
+		command: 'pnpm dev',
+		url: 'http://localhost:5173/playwright/gallery/index.html',
+		reuseExistingServer: !process.env.CI,
+		timeout: 60_000,
+	},
 });

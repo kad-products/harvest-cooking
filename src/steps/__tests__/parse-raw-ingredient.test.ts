@@ -1,6 +1,6 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { describe, expect, it } from 'vitest';
 import { RzStepError } from '@/classes';
-import { createNoopLogger } from '@/logger';
 import { parseRawIngredient } from '@/steps';
 
 const logger = createNoopLogger();

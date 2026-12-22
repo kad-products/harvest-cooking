@@ -1,8 +1,6 @@
-import { and, eq, isNull } from 'drizzle-orm';
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
 import db from '@/db';
-import { createNoopLogger } from '@/logger';
-import { seasonalIngredients } from '@/models';
 import { createUser } from '@/repositories';
 import { resetDb } from '../../../tests/mocks/db';
 import { createIngredient } from '../ingredients';
@@ -38,7 +36,7 @@ describe('seasonal-ingredients repository', () => {
 			await updateSeasonalIngredientsForSeason(testSeasonId, [tomato.id, onion.id], testUserId, logger);
 
 			const result = await db.query.seasonalIngredients.findMany({
-				where: and(eq(seasonalIngredients.seasonId, testSeasonId), isNull(seasonalIngredients.deletedAt)),
+				where: { seasonId: testSeasonId, deletedAt: { isNull: true } },
 			});
 			expect(result).toHaveLength(2);
 		});
@@ -48,7 +46,7 @@ describe('seasonal-ingredients repository', () => {
 			await updateSeasonalIngredientsForSeason(testSeasonId, [tomato.id], testUserId, logger);
 
 			const result = await db.query.seasonalIngredients.findMany({
-				where: and(eq(seasonalIngredients.seasonId, testSeasonId), isNull(seasonalIngredients.deletedAt)),
+				where: { seasonId: testSeasonId, deletedAt: { isNull: true } },
 			});
 			expect(result[0].seasonId).toBe(testSeasonId);
 			expect(result[0].createdBy).toBe(testUserId);
@@ -62,7 +60,7 @@ describe('seasonal-ingredients repository', () => {
 			await updateSeasonalIngredientsForSeason(testSeasonId, [tomato.id], testUserId, logger);
 
 			const result = await db.query.seasonalIngredients.findMany({
-				where: and(eq(seasonalIngredients.seasonId, testSeasonId), isNull(seasonalIngredients.deletedAt)),
+				where: { seasonId: testSeasonId, deletedAt: { isNull: true } },
 			});
 			expect(result).toHaveLength(1);
 			expect(result[0].ingredientId).toBe(tomato.id);
@@ -75,7 +73,7 @@ describe('seasonal-ingredients repository', () => {
 			await updateSeasonalIngredientsForSeason(testSeasonId, [tomato.id], testUserId, logger);
 
 			const result = await db.query.seasonalIngredients.findMany({
-				where: and(eq(seasonalIngredients.seasonId, testSeasonId), isNull(seasonalIngredients.deletedAt)),
+				where: { seasonId: testSeasonId, deletedAt: { isNull: true } },
 			});
 			expect(result).toHaveLength(1);
 		});
@@ -89,7 +87,7 @@ describe('seasonal-ingredients repository', () => {
 			await updateSeasonalIngredientsForSeason(testSeasonId, [onion.id, garlic.id], testUserId, logger);
 
 			const result = await db.query.seasonalIngredients.findMany({
-				where: and(eq(seasonalIngredients.seasonId, testSeasonId), isNull(seasonalIngredients.deletedAt)),
+				where: { seasonId: testSeasonId, deletedAt: { isNull: true } },
 			});
 			expect(result).toHaveLength(2);
 
@@ -109,7 +107,7 @@ describe('seasonal-ingredients repository', () => {
 			await updateSeasonalIngredientsForSeason(testSeasonId, [tomato.id], testUserId, logger);
 
 			const otherResult = await db.query.seasonalIngredients.findMany({
-				where: and(eq(seasonalIngredients.seasonId, otherSeason.id), isNull(seasonalIngredients.deletedAt)),
+				where: { seasonId: otherSeason.id, deletedAt: { isNull: true } },
 			});
 			expect(otherResult).toHaveLength(1);
 			expect(otherResult[0].ingredientId).toBe(onion.id);

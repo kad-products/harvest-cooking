@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { index, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, snakeCase, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { ingredients } from './ingredients';
 import { seasons } from './seasons';
 import { users } from './users';
 
-export const seasonalIngredients = sqliteTable(
+export const seasonalIngredients = snakeCase.table(
 	'seasonal_ingredients',
 	{
 		id: text()
@@ -18,9 +18,7 @@ export const seasonalIngredients = sqliteTable(
 			.notNull()
 			.references(() => seasons.id, { onDelete: 'cascade' }),
 		notes: text(),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -35,19 +33,3 @@ export const seasonalIngredients = sqliteTable(
 		uniqueIndex('seasonal_ingredients_ingredient_season_unique').on(table.ingredientId, table.seasonId),
 	],
 );
-
-export const seasonalIngredientsRelations = relations(seasonalIngredients, ({ one }) => ({
-	ingredient: one(ingredients, {
-		fields: [seasonalIngredients.ingredientId],
-		references: [ingredients.id],
-	}),
-	season: one(seasons, {
-		fields: [seasonalIngredients.seasonId],
-		references: [seasons.id],
-	}),
-	creator: one(users, {
-		fields: [seasonalIngredients.createdBy],
-		references: [users.id],
-		relationName: 'seasonalIngredientCreator',
-	}),
-}));

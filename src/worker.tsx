@@ -1,3 +1,4 @@
+import { botMiddleware, createLoggerMiddleware, headersMiddleware } from '@kad-products/shed/middleware';
 import { except, prefix, render, route } from 'rwsdk/router';
 import { type DefaultAppContext, defineApp, type RequestInfo } from 'rwsdk/worker';
 import apiRoutes from '@/api/routes';
@@ -5,10 +6,7 @@ import AdminDocument from '@/documents/admin';
 import AppDocument from '@/documents/app';
 import NoJSDocument from '@/documents/no-js';
 import apiKeyMiddleware from '@/middleware/api-key';
-import botMiddleware from '@/middleware/bot';
 import corsMiddleware from '@/middleware/cors';
-import headersMiddleware from '@/middleware/headers';
-import loggerMiddleware from '@/middleware/logger';
 import permissionsMiddleware from '@/middleware/permissions';
 import sessionMiddleware from '@/middleware/session';
 import userMiddleware from '@/middleware/user';
@@ -28,7 +26,7 @@ export * from '@/workflows';
 export default defineApp(
 	[
 		botMiddleware,
-		loggerMiddleware,
+		createLoggerMiddleware(import.meta.env.DEV),
 		headersMiddleware,
 		corsMiddleware,
 		sessionMiddleware,

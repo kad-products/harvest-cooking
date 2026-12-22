@@ -1,5 +1,5 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { resetDb } from '../../../tests/mocks/db';
 import { createUser, deleteUser, getUserById, getUsers, updateUser } from '../users';
 

@@ -3,7 +3,7 @@
 - **Date:** 2026-07-03
 - **Status:** Proposed
 - **Deciders:** Adam Dehnel, Dorothy Dehnel
-- **Issues:** [#523](https://github.com/kad-products/rezept-core/issues/523), [#524](https://github.com/kad-products/rezept-core/issues/524), [#525](https://github.com/kad-products/rezept-core/issues/525)
+- **Issues:** [#523](https://github.com/kad-products/harvest-cooking/issues/523), [#524](https://github.com/kad-products/harvest-cooking/issues/524), [#525](https://github.com/kad-products/harvest-cooking/issues/525)
 
 ---
 

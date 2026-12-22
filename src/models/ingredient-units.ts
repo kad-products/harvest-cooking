@@ -1,19 +1,16 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { recipeIngredients } from './recipe-ingredients';
+import { sql } from 'drizzle-orm';
+import { snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { users } from './users';
 
-export const ingredientUnits = sqliteTable('ingredient_units', {
+export const ingredientUnits = snakeCase.table('ingredient_units', {
 	id: text()
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
 	name: text().notNull(),
 	abbreviation: text().notNull(),
 	type: text().notNull(), // volume, weight, count, etc.
-	createdAt: text()
-		.notNull()
-		.$defaultFn(() => new Date().toISOString()),
+	createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 	createdBy: text()
 		.notNull()
 		.references(() => users.id),
@@ -22,12 +19,3 @@ export const ingredientUnits = sqliteTable('ingredient_units', {
 	deletedAt: text(),
 	deletedBy: text().references(() => users.id),
 });
-
-export const ingredientUnitsRelations = relations(ingredientUnits, ({ many, one }) => ({
-	recipeIngredients: many(recipeIngredients),
-	creator: one(users, {
-		fields: [ingredientUnits.createdBy],
-		references: [users.id],
-		relationName: 'unitCreator',
-	}),
-}));

@@ -14,12 +14,12 @@ Each file exports a default object keyed by HTTP method, with authentication and
 
 ```ts
 export default {
-    post: [requireAuthentication, requirePermissions('recipes:scrape'), _postHandler] as const,
+	post: [requireAuthentication, requirePermissions('recipes:scrape'), _postHandler] as const,
 };
 
 /** @private — exported for testing only, do not call directly */
 export async function _postHandler({ request, ctx }: RequestInfo<DefaultAppContext>) {
-    // ...
+	// ...
 }
 ```
 

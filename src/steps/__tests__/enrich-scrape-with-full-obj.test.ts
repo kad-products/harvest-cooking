@@ -1,12 +1,12 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 
 const mockScrapesBucket = vi.hoisted(() => ({
 	get: vi.fn(),
 }));
 
 vi.mock('cloudflare:workers', () => ({
-	env: { REZEPT_RECIPE_SCRAPES: mockScrapesBucket },
+	env: { R2_HARVEST_RECIPE_SCRAPES: mockScrapesBucket },
 }));
 
 import { enrichScrapeWithFullObj } from '@/steps';

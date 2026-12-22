@@ -6,7 +6,7 @@ export function errorResponse<T>(
 	status: number = 400,
 	prodErrorMessage?: string,
 ): ActionState<T> {
-	if (env.REZEPT_ENV === 'production') {
+	if (env.KAD_PRODUCTS_ENVIRONMENT === 'production') {
 		return { success: false, code: status, errors: { _form: [prodErrorMessage ?? 'An error occurred'] } };
 	}
 

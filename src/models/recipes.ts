@@ -1,11 +1,10 @@
 import crypto from 'node:crypto';
-import { relations, sql } from 'drizzle-orm';
-import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { images } from './images';
-import { recipeSections } from './recipe-sections';
 import { users } from './users';
 
-export const recipes = sqliteTable(
+export const recipes = snakeCase.table(
 	'recipes',
 	{
 		id: text()
@@ -21,9 +20,7 @@ export const recipes = sqliteTable(
 		prepTime: integer(), // minutes
 		cookTime: integer(), // minutes
 		coverImageId: text().references(() => images.id),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -37,22 +34,3 @@ export const recipes = sqliteTable(
 		uniqueIndex('recipes_source_unique').on(table.source).where(sql`"source" IS NOT NULL`),
 	],
 );
-
-export const recipesRelations = relations(recipes, ({ many, one }) => ({
-	sections: many(recipeSections),
-	author: one(users, {
-		fields: [recipes.authorId],
-		references: [users.id],
-		relationName: 'recipeAuthor',
-	}),
-	creator: one(users, {
-		fields: [recipes.createdBy],
-		references: [users.id],
-		relationName: 'recipeCreator',
-	}),
-	coverImage: one(images, {
-		fields: [recipes.coverImageId],
-		references: [images.id],
-		relationName: 'recipeCoverImage',
-	}),
-}));

@@ -1,5 +1,5 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { Permission, RzLogger } from '@/types';
 
 const capturedChain = vi.hoisted(() => ({ saveHandlers: [] as unknown[], clearHandlers: [] as unknown[] }));

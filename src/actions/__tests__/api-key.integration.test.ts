@@ -1,6 +1,7 @@
 /// <reference types="@cloudflare/vitest-pool-workers/types" />
+
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { createUser, getApiKeyById, getApiKeysByUserId } from '@/repositories';
 import type { ApiKeyFormInput, RzLogger } from '@/types';
 
@@ -63,7 +64,7 @@ describe('saveApiKey integration', () => {
 			const result = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
 			expect(result.success).toBe(true);
-			expect(result.data?.apiKey).toMatch(/^rz_std_[0-9a-f]{64}$/);
+			expect(result.data?.apiKey).toMatch(/^hv_std_[0-9a-f]{64}$/);
 		});
 
 		it('validates data before saving', async () => {

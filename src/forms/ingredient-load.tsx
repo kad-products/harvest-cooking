@@ -1,5 +1,5 @@
 'use client';
-import { Form } from 'radix-ui';
+import { Form } from '@kad-products/sofrito';
 import { useRef, useState } from 'react';
 
 export default function IngredientLoadForm(): React.ReactNode {

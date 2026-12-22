@@ -1,0 +1,14 @@
+name: Upgrade Dependencies
+
+on:
+  schedule:
+    # Weekly on Wednesday at 02:00 UTC
+    - cron: "0 2 * * 3"
+  push:
+    branches:
+      - main
+
+jobs:
+  upgrade-dependencies:
+    uses: kad-products/platform/.github/workflows/upgrade-dependencies.yaml@main
+    secrets: inherit

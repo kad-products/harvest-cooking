@@ -1,5 +1,5 @@
 'use client';
-import { Form } from 'radix-ui';
+import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveSeason } from '@/actions/seasons';
 import { seasonsSchemas } from '@/schemas';

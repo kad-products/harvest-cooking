@@ -1,8 +1,8 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
-const mockEnv = vi.hoisted(() => ({ REZEPT_ENV: 'development' as string }));
+const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
 
 // Mock repositories
@@ -58,7 +58,7 @@ const baseApiKeyData: Pick<ApiKeyFormInput, 'name' | 'userId' | 'permissions' | 
 const mockApiKey = {
 	id: 'mock-api-key-id',
 	...baseApiKeyData,
-	apiKey: 'rz_std_abc123',
+	apiKey: 'hv_std_abc123',
 	createdAt: new Date().toISOString(),
 	updatedAt: null,
 	deletedAt: null,
@@ -68,7 +68,7 @@ describe('_saveApiKey', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockRequestInfo.ctx.user = { id: 'test-user-id' };
-		mockEnv.REZEPT_ENV = 'development';
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 		vi.mocked(createApiKey).mockResolvedValue(mockApiKey as any);
 		vi.mocked(updateApiKey).mockResolvedValue(mockApiKey as any);
@@ -129,7 +129,7 @@ describe('_saveApiKey', () => {
 
 		it('hides error details in non-development environments', async () => {
 			vi.mocked(createApiKey).mockRejectedValueOnce(new Error('Connection failed: postgres://user:password@db.internal'));
-			mockEnv.REZEPT_ENV = 'production';
+			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const result = await _saveApiKey(baseApiKeyData);
 
 			expect(result.errors?._form?.[0]).toBe('Failed to save item');

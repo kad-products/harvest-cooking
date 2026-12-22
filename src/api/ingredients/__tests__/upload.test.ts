@@ -1,9 +1,9 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { IngredientDBRead, RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({
-	REZEPT_ADMIN_OPERATIONS: {
+	R2_HARVEST_ADMIN_OPERATIONS: {
 		put: vi.fn(),
 	},
 }));
@@ -70,7 +70,7 @@ describe('_postHandler', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		ctx = { user: { id: userId }, logger: createNoopLogger() };
-		mockEnv.REZEPT_ADMIN_OPERATIONS.put.mockResolvedValue(undefined);
+		mockEnv.R2_HARVEST_ADMIN_OPERATIONS.put.mockResolvedValue(undefined);
 		vi.mocked(readCsvFromR2Object).mockResolvedValue([mockRecord]);
 		vi.mocked(saveIngredientLoad).mockResolvedValue([mockSavedIngredient]);
 	});
@@ -120,7 +120,7 @@ describe('_postHandler', () => {
 
 			await _postHandler({ request, ctx } as any);
 
-			expect(mockEnv.REZEPT_ADMIN_OPERATIONS.put).toHaveBeenCalledOnce();
+			expect(mockEnv.R2_HARVEST_ADMIN_OPERATIONS.put).toHaveBeenCalledOnce();
 		});
 
 		it('calls readCsvFromR2Object with the R2 key and bucket', async () => {
@@ -129,7 +129,7 @@ describe('_postHandler', () => {
 			await _postHandler({ request, ctx } as any);
 
 			expect(readCsvFromR2Object).toHaveBeenCalledWith(
-				mockEnv.REZEPT_ADMIN_OPERATIONS,
+				mockEnv.R2_HARVEST_ADMIN_OPERATIONS,
 				expect.stringMatching(/^ingredients\//),
 				ctx.logger,
 				expect.anything(),

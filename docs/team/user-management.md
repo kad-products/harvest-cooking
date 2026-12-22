@@ -5,6 +5,7 @@
 All new accounts are created with the **Basic** role. Basic users can create and manage recipes but cannot manage seasons or access admin pages.
 
 The **Admin** role adds:
+
 - Season management (create, edit, delete)
 - Access to the admin dashboard (`/admin`)
 - Ability to view and edit any user's role
@@ -15,7 +16,7 @@ See [`docs/permissions.md`](../permissions.md) and [`docs/roles.md`](../roles.md
 
 ## Upgrading a user's role
 
-There is no in-app request mechanism as it won't happen often so just create an [issue in Rezept](https://github.com/kad-products/rezept-core/issues) (use the blank issue option) and include your username so he can find your account.
+There is no in-app request mechanism as it won't happen often so just create an [issue in Harvest](https://github.com/kad-products/harvest-cooking/issues) (use the blank issue option) and include your username so he can find your account.
 
 **To process the request:**
 

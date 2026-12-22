@@ -2,19 +2,19 @@
 
 ## What Are Permissions?
 
-Permissions control what actions a user can take in Rezept. Every action in the app — creating a recipe, editing a season, deleting content — is tied to a permission. Users only see and can use features their role allows.
+Permissions control what actions a user can take in Harvest. Every action in the app — creating a recipe, editing a season, deleting content — is tied to a permission. Users only see and can use features their role allows.
 
 ---
 
 ## Roles
 
-Every user in Rezept has one of the following roles:
+Every user in Harvest has one of the following roles:
 
-| Role | Description |
-|------|-------------|
-| `ADMIN` | Full access to everything |
-| `BASIC` | Can create and edit recipes, read-only on seasons |
-| *(no role / public)* | Read-only access to public content |
+| Role                 | Description                                       |
+| -------------------- | ------------------------------------------------- |
+| `ADMIN`              | Full access to everything                         |
+| `BASIC`              | Can create and edit recipes, read-only on seasons |
+| _(no role / public)_ | Read-only access to public content                |
 
 ---
 
@@ -22,16 +22,16 @@ Every user in Rezept has one of the following roles:
 
 Permissions follow a `resource:action` format, for example `recipes:create` or `seasons:delete`. Each permission is granted to one or more roles. Here's the current breakdown:
 
-| Permission | ADMIN | BASIC | Public |
-|---|---|---|---|
-| `seasons:create` | ✅ | ❌ | ❌ |
-| `seasons:read` | ✅ | ✅ | ✅ |
-| `seasons:update` | ✅ | ❌ | ❌ |
-| `seasons:delete` | ✅ | ❌ | ❌ |
-| `recipes:create` | ✅ | ✅ | ❌ |
-| `recipes:read` | ✅ | ✅ | ✅ |
-| `recipes:update` | ✅ | ✅ | ❌ |
-| `recipes:delete` | ✅ | ✅ | ❌ |
+| Permission       | ADMIN | BASIC | Public |
+| ---------------- | ----- | ----- | ------ |
+| `seasons:create` | ✅    | ❌    | ❌     |
+| `seasons:read`   | ✅    | ✅    | ✅     |
+| `seasons:update` | ✅    | ❌    | ❌     |
+| `seasons:delete` | ✅    | ❌    | ❌     |
+| `recipes:create` | ✅    | ✅    | ❌     |
+| `recipes:read`   | ✅    | ✅    | ✅     |
+| `recipes:update` | ✅    | ✅    | ❌     |
+| `recipes:delete` | ✅    | ✅    | ❌     |
 
 ---
 
@@ -52,18 +52,22 @@ When designing flows, assume that unauthorized controls are simply not visible �
 When testing permission-related behavior, you'll want to test each role separately. Key things to verify:
 
 **As a `BASIC` user:**
+
 - Create, edit, and delete recipe actions should be available and functional
 - Season create, edit, and delete controls should not be visible
 - Attempting to access a season edit URL directly should be handled gracefully
 
 **As an `ADMIN` user:**
+
 - All controls across all resources should be visible and functional
 
 **As a logged-out user:**
+
 - No create, edit, or delete controls should be visible anywhere
 - Read-only content should still be accessible
 
 **General:**
+
 - A user should never see a permission error during normal use — if they do, that's a bug worth flagging
 - If a control is visible but produces an error when used, that's also a bug — visibility and enforcement should always be in sync
 

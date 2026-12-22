@@ -1,5 +1,5 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import { createUser } from '@/repositories';
 import type { ApiKeyFormInput } from '@/types';
 import { resetDb } from '../../../tests/mocks/db';
@@ -136,7 +136,7 @@ describe('api-keys repository', () => {
 		it('generates a key with correct format', async () => {
 			const result = await createApiKey({ ...baseApiKeyData, userId: testUserId }, testUserId, logger);
 
-			expect(result.apiKey).toMatch(/^rz_std_[0-9a-f]{64}$/);
+			expect(result.apiKey).toMatch(/^hv_std_[0-9a-f]{64}$/);
 		});
 
 		it('generates unique keys for each api key', async () => {
@@ -173,7 +173,7 @@ describe('api-keys repository', () => {
 		});
 
 		it('throws when key does not exist', async () => {
-			await expect(getApiKeyByKey('rz_std_nonexistent', logger)).rejects.toThrow('Expected 1 ApiKey record(s), but found 0');
+			await expect(getApiKeyByKey('hv_std_nonexistent', logger)).rejects.toThrow('Expected 1 ApiKey record(s), but found 0');
 		});
 
 		it('searches by apiKey value not internal id', async () => {

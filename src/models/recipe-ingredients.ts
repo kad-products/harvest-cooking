@@ -1,12 +1,12 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { index, integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, real, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { ingredientUnits } from './ingredient-units';
 import { ingredients } from './ingredients';
 import { recipeSections } from './recipe-sections';
 import { users } from './users';
 
-export const recipeIngredients = sqliteTable(
+export const recipeIngredients = snakeCase.table(
 	'recipe_ingredients',
 	{
 		id: text()
@@ -22,9 +22,7 @@ export const recipeIngredients = sqliteTable(
 		preparation: text(), // chopped, diced, etc.
 		modifier: text(), // optional, substitute, etc.
 		order: integer().notNull(),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -39,23 +37,3 @@ export const recipeIngredients = sqliteTable(
 		index('recipe_ingredients_section_id_order_idx').on(table.recipeSectionId, table.order),
 	],
 );
-
-export const recipeIngredientsRelations = relations(recipeIngredients, ({ one }) => ({
-	section: one(recipeSections, {
-		fields: [recipeIngredients.recipeSectionId],
-		references: [recipeSections.id],
-	}),
-	ingredient: one(ingredients, {
-		fields: [recipeIngredients.ingredientId],
-		references: [ingredients.id],
-	}),
-	unit: one(ingredientUnits, {
-		fields: [recipeIngredients.unitId],
-		references: [ingredientUnits.id],
-	}),
-	creator: one(users, {
-		fields: [recipeIngredients.createdBy],
-		references: [users.id],
-		relationName: 'recipeIngredientCreator',
-	}),
-}));

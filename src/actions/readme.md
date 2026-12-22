@@ -11,11 +11,15 @@ Actions accept form data, validate it, check authorization, and orchestrate the 
 One file per entity, multiple operations per file. Each operation is a private implementation function. When the operation needs interruptors, it is wrapped in `serverAction()`:
 
 ```ts
-export const saveWidget = serverAction([requireAuthentication, requirePermissions('widgets:create', 'widgets:update'), _saveWidget]);
+export const saveWidget = serverAction([
+	requireAuthentication,
+	requirePermissions('widgets:create', 'widgets:update'),
+	_saveWidget,
+]);
 
 /** @private — exported for testing only, do not call directly */
 export async function _saveWidget(formData: WidgetFormInput): Promise<ActionState<WidgetDBRead>> {
-    // ...
+	// ...
 }
 ```
 

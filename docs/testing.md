@@ -5,6 +5,7 @@ This guide helps you read and understand our automated tests to verify feature c
 ## Why Automated Tests Matter
 
 Automated tests:
+
 - Document what the system does
 - Catch bugs before production
 - Verify acceptance criteria are met
@@ -21,10 +22,11 @@ We have three main types of tests in this project:
 **What they test:** Data validation rules
 
 **Example:**
+
 ```typescript
 it('rejects invalid country code', () => {
-  const result = schema.safeParse({ country: 'USA' }); // Must be 2 letters
-  expect(result.success).toBe(false);
+	const result = schema.safeParse({ country: 'USA' }); // Must be 2 letters
+	expect(result.success).toBe(false);
 });
 ```
 
@@ -37,14 +39,15 @@ it('rejects invalid country code', () => {
 **What they test:** Individual pieces in isolation
 
 **Example:**
+
 ```typescript
 it('rejects unauthenticated requests', async () => {
-  mockRequestInfo.ctx.user = null; // Simulate logged-out user
-  
-  const result = await saveSeason(formData);
-  
-  expect(result?.success).toBe(false);
-  expect(result?.errors?._form).toContain('You must be logged in');
+	mockRequestInfo.ctx.user = null; // Simulate logged-out user
+
+	const result = await saveSeason(formData);
+
+	expect(result?.success).toBe(false);
+	expect(result?.errors?._form).toContain('You must be logged in');
 });
 ```
 
@@ -57,15 +60,16 @@ it('rejects unauthenticated requests', async () => {
 **What they test:** Full workflows end-to-end
 
 **Example:**
+
 ```typescript
 it('creates season and persists to database', async () => {
-  const result = await saveSeason(formData);
-  
-  expect(result?.success).toBe(true);
-  
-  // Verify it's actually saved
-  const season = await getSeasonById(result.data.id);
-  expect(season?.name).toBe('Spring Season');
+	const result = await saveSeason(formData);
+
+	expect(result?.success).toBe(true);
+
+	// Verify it's actually saved
+	const season = await getSeasonById(result.data.id);
+	expect(season?.name).toBe('Spring Season');
 });
 ```
 
@@ -76,57 +80,63 @@ it('creates season and persists to database', async () => {
 ## How to Read a Test
 
 Tests follow a common pattern:
+
 ```typescript
-describe('Feature Name', () => {          // What's being tested
-  
-  it('does something specific', async () => {  // Specific scenario
-    
-    // ARRANGE - Set up test data
-    const formData = new FormData();
-    formData.set('name', 'Test');
-    
-    // ACT - Do the thing
-    const result = await saveSeason(formData);
-    
-    // ASSERT - Verify it worked
-    expect(result?.success).toBe(true);
-  });
+describe('Feature Name', () => {
+	// What's being tested
+
+	it('does something specific', async () => {
+		// Specific scenario
+
+		// ARRANGE - Set up test data
+		const formData = new FormData();
+		formData.set('name', 'Test');
+
+		// ACT - Do the thing
+		const result = await saveSeason(formData);
+
+		// ASSERT - Verify it worked
+		expect(result?.success).toBe(true);
+	});
 });
 ```
 
 ### Reading `describe` blocks
+
 ```typescript
 describe('saveSeason', () => {
-  describe('authentication', () => {
-    // Tests about auth requirements
-  });
-  
-  describe('create season', () => {
-    // Tests about creating new seasons
-  });
-  
-  describe('update season', () => {
-    // Tests about updating existing seasons
-  });
+	describe('authentication', () => {
+		// Tests about auth requirements
+	});
+
+	describe('create season', () => {
+		// Tests about creating new seasons
+	});
+
+	describe('update season', () => {
+		// Tests about updating existing seasons
+	});
 });
 ```
 
 **Nested `describe` blocks organize related scenarios.**
 
 ### Reading `it` blocks
+
 ```typescript
 it('validates country code format', () => {
-  // This test verifies country codes must be 2 letters
+	// This test verifies country codes must be 2 letters
 });
 
 it('requires authentication', () => {
-  // This test verifies users must be logged in
+	// This test verifies users must be logged in
 });
 ```
 
 **The `it` description tells you exactly what's being verified.**
 
 ### Reading Expectations
+
 ```typescript
 expect(result?.success).toBe(true);
 // ✅ Operation succeeded
@@ -148,6 +158,7 @@ expect(season?.name).toBe('Spring Season');
 **Why mock?** To test one piece without depending on others.
 
 ### Common Mocks You'll See
+
 ```typescript
 mockRequestInfo.ctx.user = null;
 // Simulates: user is logged out
@@ -164,6 +175,7 @@ vi.mocked(createSeason).mockRejectedValueOnce(new Error('Database error'));
 ## Mapping Tests to Acceptance Criteria
 
 ### Example Story:
+
 ```
 As a user
 I want to create a season
@@ -180,45 +192,50 @@ Acceptance Criteria:
 ### Finding Coverage:
 
 **Auth requirement:**
+
 ```typescript
 it('requires authentication', async () => {
-  mockRequestInfo.ctx.user = null;
-  // ... verifies rejection
+	mockRequestInfo.ctx.user = null;
+	// ... verifies rejection
 });
 ```
 ✅ Covered
 
 **Name required:**
+
 ```typescript
 it('validates required fields', async () => {
-  // ... missing name
-  expect(result?.errors?.name).toBeDefined();
+	// ... missing name
+	expect(result?.errors?.name).toBeDefined();
 });
 ```
 ✅ Covered
 
 **Country validation:**
+
 ```typescript
 it('validates country code format', async () => {
-  formData.set('country', 'USA');
-  expect(result?.errors?.country).toBeDefined();
+	formData.set('country', 'USA');
+	expect(result?.errors?.country).toBeDefined();
 });
 ```
 ✅ Covered
 
 **Saves to database:**
+
 ```typescript
 it('creates season and persists to database', async () => {
-  // ... saves, then retrieves to verify
+	// ... saves, then retrieves to verify
 });
 ```
 ✅ Covered (integration test)
 
 **Error handling:**
+
 ```typescript
 it('handles repository errors gracefully', async () => {
-  // ... simulates database error
-  expect(result?.errors?._form).toBeDefined();
+	// ... simulates database error
+	expect(result?.errors?._form).toBeDefined();
 });
 ```
 ✅ Covered
@@ -229,7 +246,7 @@ it('handles repository errors gracefully', async () => {
 
 1. **Happy path covered?**
    - Can users complete the task successfully?
-   
+
 2. **Error cases covered?**
    - What if data is invalid?
    - What if user lacks permission?
@@ -249,6 +266,7 @@ it('handles repository errors gracefully', async () => {
 ### Example Missing Scenarios:
 
 Looking at season tests, we might notice:
+
 - ❓ What if name is very long (1000+ characters)?
 - ❓ What if two users create the same season simultaneously?
 - ❓ What if user tries to update someone else's season?
@@ -256,6 +274,7 @@ Looking at season tests, we might notice:
 **These could be new tests to add!**
 
 ## Where to Find Tests
+
 ```
 src/
   schemas/__tests__/
@@ -295,6 +314,7 @@ src/
 🔲 **Full user journeys** - Browser-based E2E tests
 
 ## Running Tests Yourself
+
 ```bash
 # See all tests pass/fail
 pnpm test
@@ -312,6 +332,7 @@ pnpm test integration
 ## When Tests Fail
 
 Failed tests mean:
+
 - Code change broke existing functionality
 - New requirement conflicts with old behavior
 - Bug was caught before production 🎉

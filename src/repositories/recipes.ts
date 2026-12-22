@@ -1,15 +1,7 @@
-import { and, asc, eq, gt, gte, inArray, isNull, like, lte, or, type SQL, sql } from 'drizzle-orm';
+import { and, eq, gt, gte, inArray, isNull, like, lte, or, type SQL, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
-import {
-	ingredientSeasons,
-	ingredients,
-	recipeCookingMethods,
-	recipeIngredients,
-	recipeInstructions,
-	recipeSections,
-	recipes,
-} from '@/models';
+import { ingredientSeasons, ingredients, recipeIngredients, recipeSections, recipes } from '@/models';
 import type { RecipeDBRead, RecipeFilters, RecipeWithSections, RecipeWriteInput, RzLogger } from '@/types';
 import { validateUuid } from './utils';
 
@@ -47,27 +39,27 @@ export async function getRecipeById(recipeId: string, logger: RzLogger): Promise
 
 	logger.debug(`Fetching recipe ${recipeId}`);
 	const recipe = await db.query.recipes.findFirst({
-		where: and(eq(recipes.id, recipeId), isNull(recipes.deletedAt)),
+		where: { id: recipeId, deletedAt: { isNull: true } },
 		with: {
 			author: true,
 			sections: {
-				where: isNull(recipeSections.deletedAt),
-				orderBy: [asc(recipeSections.order)],
+				where: { deletedAt: { isNull: true } },
+				orderBy: { order: 'asc' },
 				with: {
 					ingredients: {
-						where: isNull(recipeIngredients.deletedAt),
-						orderBy: [asc(recipeIngredients.order)],
+						where: { deletedAt: { isNull: true } },
+						orderBy: { order: 'asc' },
 						with: {
 							unit: true,
 						},
 					},
 					cookingMethods: {
-						where: isNull(recipeCookingMethods.deletedAt),
-						orderBy: [asc(recipeCookingMethods.order)],
+						where: { deletedAt: { isNull: true } },
+						orderBy: { order: 'asc' },
 						with: {
 							instructions: {
-								where: isNull(recipeInstructions.deletedAt),
-								orderBy: [asc(recipeInstructions.stepNumber)],
+								where: { deletedAt: { isNull: true } },
+								orderBy: { stepNumber: 'asc' },
 							},
 						},
 					},

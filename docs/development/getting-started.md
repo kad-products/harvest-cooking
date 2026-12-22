@@ -15,14 +15,14 @@ Check out the [**video walkthrough**](../videos/getting-started.mp4) of this set
 
 1. Open VS Code and open the Command Palette (`Cmd+Shift+P`)
 2. Type **Git: Clone** and select it
-3. Paste `https://github.com/kad-products/rezept-core.git` and press Enter
+3. Paste `https://github.com/kad-products/harvest-cooking.git` and press Enter
 4. Choose a folder to clone into — VS Code will open the project automatically when it's done
 
 **Option B — Terminal**
 
 ```bash
-git clone https://github.com/kad-products/rezept-core.git
-cd rezept-core
+git clone https://github.com/kad-products/harvest-cooking.git
+cd harvest-cooking
 ```
 
 ### 2. Install Dependencies
@@ -35,7 +35,7 @@ pnpm install
 
 ### 3. Environment variables
 
-Generate a secret key, copy the example file, and fill in values.  In the vscode terminal run these two commands:
+Generate a secret key, copy the example file, and fill in values. In the vscode terminal run these two commands:
 
 ```bash
 openssl rand -base64 32
@@ -78,7 +78,7 @@ See [Seed data](#seed-data) below for what this generates.
 pnpm dev
 ```
 
-The app runs at `http://rezept.localhost:5173`.
+The app runs at `http://harvest.localhost:5173`.
 
 ---
 
@@ -94,18 +94,18 @@ These are Cloudflare Worker secrets for local development. The file is gitignore
 
 ### `.env` — Vite client-side variables
 
-| Variable        | Default                        | Description                             |
-| --------------- | ------------------------------ | --------------------------------------- |
-| `VITE_BASE_URL` | `http://rezept.localhost:5173` | Base URL used by the Vite client build. |
+| Variable        | Default                         | Description                             |
+| --------------- | ------------------------------- | --------------------------------------- |
+| `VITE_BASE_URL` | `http://harvest.localhost:5173` | Base URL used by the Vite client build. |
 
 ### `wrangler.jsonc` — non-secret worker vars
 
 These are set directly in `wrangler.jsonc` and do not need to be in `.dev.vars`:
 
-| Variable            | Local value   | Description                                              |
-| ------------------- | ------------- | -------------------------------------------------------- |
-| `WEBAUTHN_APP_NAME` | `rezept`      | Display name used in WebAuthn/passkey prompts.           |
-| `REZEPT_ENV`        | `development` | Runtime environment name, used for conditional behavior. |
+| Variable                   | Local value       | Description                                              |
+| -------------------------- | ----------------- | -------------------------------------------------------- |
+| `WEBAUTHN_APP_NAME`        | `harvest-cooking` | Display name used in WebAuthn/passkey prompts.           |
+| `KAD_PRODUCTS_ENVIRONMENT` | `development`     | Runtime environment name, used for conditional behavior. |
 
 ---
 

@@ -32,7 +32,7 @@ export async function _postHandler({ request, ctx }: RequestInfo<DefaultAppConte
 	const key = `ingredients/upload/${new Date().toISOString().replace(/[TZ:\-.]/g, '')}`;
 
 	// Stream the file directly to R2
-	await env.REZEPT_ADMIN_OPERATIONS.put(key, file.stream(), {
+	await env.R2_HARVEST_ADMIN_OPERATIONS.put(key, file.stream(), {
 		httpMetadata: {
 			contentType: file.type,
 		},
@@ -41,7 +41,7 @@ export async function _postHandler({ request, ctx }: RequestInfo<DefaultAppConte
 	ctx.logger.info('Ingredient file uploaded', { key, size: file.size });
 
 	const ingredientsData = await readCsvFromR2Object<IngredientLoadRecord>(
-		env.REZEPT_ADMIN_OPERATIONS,
+		env.R2_HARVEST_ADMIN_OPERATIONS,
 		key,
 		ctx.logger,
 		ingredientsSchemas.loadRecord,

@@ -6,6 +6,7 @@
 @import "./nav.less";
 @import "./recipes.less";
 @import "./typography.less";
+@import "@kad-products/sofrito/styles.css";
 
 html,
 body {

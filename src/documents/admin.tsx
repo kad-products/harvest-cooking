@@ -7,13 +7,13 @@ const AdminDocument: React.FC<DocumentProps<RequestInfo>> = ({ children }: Docum
 		<head>
 			<meta charSet="utf-8" />
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
-			<title>Rezept Admin</title>
+			<title>Harvest Admin</title>
 			<link rel="modulepreload" href="/src/client-admin.tsx" />
 			<link rel="stylesheet" href={styles} />
 		</head>
 		<body className="rz-document-admin">
 			<div id="root">{children}</div>
-			<script>import("/src/client-admin.tsx")</script>
+			<script>import("/src/client.tsx")</script>
 		</body>
 	</html>
 );

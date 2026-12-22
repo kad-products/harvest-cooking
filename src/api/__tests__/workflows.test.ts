@@ -1,9 +1,9 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({
-	REZEPT_ENV: 'development' as string,
+	KAD_PRODUCTS_ENVIRONMENT: 'development' as string,
 	RECIPE_RAW_INGREDIENTS_TO_INGREDIENTS_WORKFLOW: {
 		create: vi.fn(),
 	},

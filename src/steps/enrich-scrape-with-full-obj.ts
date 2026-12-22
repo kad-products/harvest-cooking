@@ -16,7 +16,7 @@ export async function enrichScrapeWithFullObj(
 	return await Promise.all(
 		scrapes.map(async scrape => {
 			try {
-				const object = await env.REZEPT_RECIPE_SCRAPES.get(scrape.id);
+				const object = await env.R2_HARVEST_RECIPE_SCRAPES.get(scrape.id);
 				const source: R2Structure = await object?.json();
 				if (!source) {
 					throw new RzStepError(400, 'No source R2 object found', `R2 object ${scrape.id} is either not found or stored empty`);

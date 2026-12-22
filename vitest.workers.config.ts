@@ -1,9 +1,25 @@
+import fs from 'node:fs';
 import path from 'node:path';
-import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-pool-workers';
+import { cloudflareTest } from '@cloudflare/vitest-pool-workers';
 import { defineConfig } from 'vitest/config';
 
+// Drizzle v1 changed from flat SQL files (0000_name.sql) to per-migration
+// directories (20261219.../migration.sql). readD1Migrations only handles the
+// flat layout, so we walk subdirectories instead.
+async function readDrizzleV1Migrations(migrationsPath: string): Promise<{ name: string; queries: string[] }[]> {
+	const { unstable_splitSqlQuery } = await import('wrangler');
+	const dirs = fs
+		.readdirSync(migrationsPath, { withFileTypes: true })
+		.filter(e => e.isDirectory())
+		.sort((a, b) => a.name.localeCompare(b.name));
+	return dirs.map(dir => ({
+		name: dir.name,
+		queries: unstable_splitSqlQuery(fs.readFileSync(path.join(migrationsPath, dir.name, 'migration.sql'), 'utf8')),
+	}));
+}
+
 export default defineConfig(async () => {
-	const migrations = await readD1Migrations(path.join(__dirname, 'drizzle'));
+	const migrations = await readDrizzleV1Migrations(path.join(__dirname, 'drizzle'));
 	return {
 		plugins: [
 			cloudflareTest({

@@ -1,12 +1,10 @@
 import crypto from 'node:crypto';
-import { relations, sql } from 'drizzle-orm';
-import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
-import { recipeCookingMethods } from './recipe-cooking-methods';
-import { recipeIngredients } from './recipe-ingredients';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { recipes } from './recipes';
 import { users } from './users';
 
-export const recipeSections = sqliteTable(
+export const recipeSections = snakeCase.table(
 	'recipe_sections',
 	{
 		id: text()
@@ -17,9 +15,7 @@ export const recipeSections = sqliteTable(
 			.references(() => recipes.id, { onDelete: 'cascade' }),
 		title: text(), // nullable for simple recipes
 		order: integer().notNull(),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -34,17 +30,3 @@ export const recipeSections = sqliteTable(
 		uniqueIndex('recipe_sections_recipe_id_order_unique').on(table.recipeId, table.order).where(sql`"deleted_at" IS NULL`),
 	],
 );
-
-export const recipeSectionsRelations = relations(recipeSections, ({ one, many }) => ({
-	recipe: one(recipes, {
-		fields: [recipeSections.recipeId],
-		references: [recipes.id],
-	}),
-	ingredients: many(recipeIngredients),
-	cookingMethods: many(recipeCookingMethods),
-	creator: one(users, {
-		fields: [recipeSections.createdBy],
-		references: [users.id],
-		relationName: 'sectionCreator',
-	}),
-}));

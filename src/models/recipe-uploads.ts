@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
-import { relations } from 'drizzle-orm';
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
 import { users } from './users';
 
 export const recipeUploadStatus = ['UPLOADED', 'PROCESSING', 'PROCESSED', 'FAILED'] as const;
 
-export const recipeUploads = sqliteTable(
+export const recipeUploads = snakeCase.table(
 	'recipe_uploads',
 	{
 		id: text()
@@ -18,9 +18,7 @@ export const recipeUploads = sqliteTable(
 		mimeType: text().notNull(),
 		fileSize: integer().notNull(), // bytes
 		status: text({ enum: recipeUploadStatus }).notNull().default('UPLOADED'),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -31,16 +29,3 @@ export const recipeUploads = sqliteTable(
 	},
 	table => [index('recipe_uploads_user_id_idx').on(table.userId)],
 );
-
-export const recipeUploadsRelations = relations(recipeUploads, ({ one }) => ({
-	user: one(users, {
-		fields: [recipeUploads.userId],
-		references: [users.id],
-		relationName: 'recipeUploadUser',
-	}),
-	creator: one(users, {
-		fields: [recipeUploads.createdBy],
-		references: [users.id],
-		relationName: 'recipeUploadCreator',
-	}),
-}));

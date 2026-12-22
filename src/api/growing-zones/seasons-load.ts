@@ -44,7 +44,7 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 	const key = `growing-zones/seasons-load/${new Date().toISOString().replace(/[TZ:\-.]/g, '')}`;
 
 	// Stream the file directly to R2
-	await env.REZEPT_ADMIN_OPERATIONS.put(key, file.stream(), {
+	await env.R2_HARVEST_ADMIN_OPERATIONS.put(key, file.stream(), {
 		httpMetadata: {
 			contentType: file.type,
 		},
@@ -53,7 +53,7 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 	ctx.logger.info('Ingredient seasons file uploaded', { key, size: file.size });
 
 	const ingredientSeasonsData = await readCsvFromR2Object<IngredientSeasonLoadRecord>(
-		env.REZEPT_ADMIN_OPERATIONS,
+		env.R2_HARVEST_ADMIN_OPERATIONS,
 		key,
 		ctx.logger,
 		ingredientSeasonsSchemas.loadRecord,

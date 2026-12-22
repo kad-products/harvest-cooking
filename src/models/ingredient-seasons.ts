@@ -1,12 +1,11 @@
 import crypto from 'node:crypto';
-import { relations, sql } from 'drizzle-orm';
-import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+import { index, integer, snakeCase, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { growingZones } from './growing-zones';
 import { ingredients } from './ingredients';
 import { users } from './users';
-import { verifications } from './verifications';
 
-export const ingredientSeasons = sqliteTable(
+export const ingredientSeasons = snakeCase.table(
 	'ingredient_seasons',
 	{
 		id: text()
@@ -22,9 +21,7 @@ export const ingredientSeasons = sqliteTable(
 		endMonth: integer().notNull(), // 1-12
 		notes: text(),
 		lastVerifiedAt: text(),
-		createdAt: text()
-			.notNull()
-			.$defaultFn(() => new Date().toISOString()),
+		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
 		createdBy: text()
 			.notNull()
 			.references(() => users.id),
@@ -41,20 +38,3 @@ export const ingredientSeasons = sqliteTable(
 			.where(sql`"deleted_at" IS NULL`),
 	],
 );
-
-export const ingredientSeasonsRelations = relations(ingredientSeasons, ({ one, many }) => ({
-	ingredient: one(ingredients, {
-		fields: [ingredientSeasons.ingredientId],
-		references: [ingredients.id],
-	}),
-	growingZone: one(growingZones, {
-		fields: [ingredientSeasons.growingZoneId],
-		references: [growingZones.id],
-	}),
-	creator: one(users, {
-		fields: [ingredientSeasons.createdBy],
-		references: [users.id],
-		relationName: 'ingredientSeasonCreator',
-	}),
-	verifications: many(verifications),
-}));

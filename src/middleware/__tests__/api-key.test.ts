@@ -1,5 +1,5 @@
+import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createNoopLogger } from '@/logger';
 import type { RzLogger } from '@/types';
 
 vi.mock('@/analytics', () => ({
@@ -41,7 +41,7 @@ const mockApiKey = {
 	id: 'mock-api-key-id',
 	userId: 'test-user-id',
 	name: 'Test Key',
-	apiKey: 'rz_std_abc123',
+	apiKey: 'hv_std_abc123',
 	permissions: ['recipes:upload'],
 	revokeAt: null,
 	createdAt: new Date().toISOString(),
@@ -85,7 +85,7 @@ describe('apiKeyMiddleware', () => {
 	describe('valid api key', () => {
 		beforeEach(() => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 		});
 
@@ -94,7 +94,7 @@ describe('apiKeyMiddleware', () => {
 
 			await apiKeyMiddleware(mockRequestInfo);
 
-			expect(getApiKeyByKey).toHaveBeenCalledWith('rz_std_abc123', expect.anything());
+			expect(getApiKeyByKey).toHaveBeenCalledWith('hv_std_abc123', expect.anything());
 		});
 
 		it('sets session userId from api key', async () => {
@@ -128,7 +128,7 @@ describe('apiKeyMiddleware', () => {
 	describe('invalid api key', () => {
 		it('returns 403 when key is not found', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_invalid' },
+				headers: { Authorization: 'Bearer hv_std_invalid' },
 			});
 			vi.mocked(getApiKeyByKey).mockRejectedValue(new Error('getApiKeyByKey: matchedApiKeys length is 0'));
 
@@ -144,7 +144,7 @@ describe('apiKeyMiddleware', () => {
 
 		it('does not set session or apiKey on invalid key', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_invalid' },
+				headers: { Authorization: 'Bearer hv_std_invalid' },
 			});
 			vi.mocked(getApiKeyByKey).mockRejectedValue(new Error('not found'));
 
@@ -158,7 +158,7 @@ describe('apiKeyMiddleware', () => {
 	describe('revoked api key', () => {
 		it('returns 403 when key is past its revokeAt date', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue({
 				...mockApiKey,
@@ -177,7 +177,7 @@ describe('apiKeyMiddleware', () => {
 
 		it('does not set session or apiKey on revoked key', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue({
 				...mockApiKey,
@@ -192,7 +192,7 @@ describe('apiKeyMiddleware', () => {
 
 		it('allows key that has not yet reached revokeAt', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue({
 				...mockApiKey,
@@ -207,7 +207,7 @@ describe('apiKeyMiddleware', () => {
 
 		it('allows key with no revokeAt', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/test', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue(mockApiKey as any);
 
@@ -221,7 +221,7 @@ describe('apiKeyMiddleware', () => {
 	describe('analytics tracking', () => {
 		it('tracks valid key usage with valid: true and the userId from the key', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/recipes', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue(mockApiKey as any);
 
@@ -237,7 +237,7 @@ describe('apiKeyMiddleware', () => {
 
 		it('tracks invalid key usage with valid: false and userId "unknown"', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/recipes', {
-				headers: { Authorization: 'Bearer rz_std_invalid' },
+				headers: { Authorization: 'Bearer hv_std_invalid' },
 			});
 			vi.mocked(getApiKeyByKey).mockRejectedValue(new Error('not found'));
 
@@ -255,7 +255,7 @@ describe('apiKeyMiddleware', () => {
 		// key as either valid or invalid since it's a distinct category.
 		it('does not track revoked key usage', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/recipes', {
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue({
 				...mockApiKey,
@@ -270,7 +270,7 @@ describe('apiKeyMiddleware', () => {
 		it('includes the request method in the tracked data point', async () => {
 			mockRequestInfo.request = new Request('https://example.com/api/recipes/import', {
 				method: 'POST',
-				headers: { Authorization: 'Bearer rz_std_abc123' },
+				headers: { Authorization: 'Bearer hv_std_abc123' },
 			});
 			vi.mocked(getApiKeyByKey).mockResolvedValue(mockApiKey as any);
 

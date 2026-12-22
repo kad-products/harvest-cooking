@@ -1,6 +1,5 @@
 'use client';
-import { Form } from 'radix-ui';
-import { RzFormInput } from '@/components/design-system';
+import { Form, FormInput } from '@kad-products/sofrito';
 import { useFieldContext } from './context';
 
 type FieldMeta = {
@@ -103,18 +102,7 @@ export function CheckboxGroupInput({
 	const field = useFieldContext<string[]>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta} controlGroup>
-			<RzFormInput.RzCheckboxGroup
-				options={options}
-				value={field.state.value}
-				onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-					const current = field.state.value ?? [];
-					if (e.target.checked) {
-						field.handleChange([...current, e.target.value]);
-					} else {
-						field.handleChange(current.filter(v => v !== e.target.value));
-					}
-				}}
-			/>
+			<FormInput.CheckboxGroup options={options} value={field.state.value} onChange={field.handleChange} />
 		</FieldComponent>
 	);
 }
@@ -123,12 +111,7 @@ export function DateInput({ label, required = false }: { label: string; required
 	const field = useFieldContext<string>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta}>
-			<RzFormInput.RzDate
-				name={field.name}
-				value={field.state.value}
-				onBlur={field.handleBlur}
-				onChange={(e: React.ChangeEvent<HTMLInputElement>) => field.handleChange(e.target.value)}
-			/>
+			<FormInput.Date name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={field.handleChange} />
 		</FieldComponent>
 	);
 }
@@ -137,12 +120,7 @@ export function NumberInput({ label, required = false }: { label: string; requir
 	const field = useFieldContext<string>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta}>
-			<RzFormInput.RzNumber
-				name={field.name}
-				value={field.state.value}
-				onBlur={field.handleBlur}
-				onChange={(e: React.ChangeEvent<HTMLInputElement>) => field.handleChange(e.target.value)}
-			/>
+			<FormInput.Number name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={field.handleChange} />
 		</FieldComponent>
 	);
 }
@@ -159,7 +137,7 @@ export function SelectInput({
 	const field = useFieldContext<string>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta}>
-			<RzFormInput.RzSelect
+			<FormInput.Select
 				value={field.state.value}
 				onChange={(value: string): void => {
 					field.handleChange(value);
@@ -175,7 +153,7 @@ export function SwitchInput({ label, required = false }: { label: string; requir
 	const field = useFieldContext<boolean>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta}>
-			<RzFormInput.RzSwitch checked={field.state.value} onChange={field.handleChange} />
+			<FormInput.Switch checked={field.state.value} onChange={field.handleChange} />
 		</FieldComponent>
 	);
 }
@@ -184,12 +162,7 @@ export function TextareaInput({ label, required = false }: { label: string; requ
 	const field = useFieldContext<string>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta}>
-			<RzFormInput.RzTextarea
-				name={field.name}
-				value={field.state.value}
-				onBlur={field.handleBlur}
-				onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => field.handleChange(e.target.value)}
-			/>
+			<FormInput.Textarea name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={field.handleChange} />
 		</FieldComponent>
 	);
 }
@@ -198,12 +171,7 @@ export function TextInput({ label, required = false }: { label: string; required
 	const field = useFieldContext<string>();
 	return (
 		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta}>
-			<RzFormInput.RzText
-				name={field.name}
-				value={field.state.value}
-				onBlur={field.handleBlur}
-				onChange={(e: React.ChangeEvent<HTMLInputElement>) => field.handleChange(e.target.value)}
-			/>
+			<FormInput.Text name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={field.handleChange} />
 		</FieldComponent>
 	);
 }

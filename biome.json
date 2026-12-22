@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"formatter": {
 		"enabled": true,
 		"formatWithErrors": false,
@@ -27,16 +27,13 @@
 			"arrowParentheses": "asNeeded"
 		}
 	},
-	"css": {
-		"formatter": {
-			"enabled": true,
-			"indentStyle": "tab"
-		}
-	},
 	"files": {
 		"includes": [
 			"**",
 			"!.claude",
+			"!CHANGELOG.md",
+			"!src/*/generated.md",
+			"!pnpm-workspace.yaml",
 			"!coverage",
 			"!worker-configuration.d.ts",
 			"!**/.terraform",
@@ -44,11 +41,11 @@
 			"!**/dist",
 			"!**/.wrangler",
 			"!**/bundle-stats*.html",
-			"!playwright-report",
-			"!test-results",
-			"!playwright/.cache",
-			"!storybook-static",
-			"!tests"
+			"!**/playwright",
+			"!**/playwright-report",
+			"!**/storybook-static",
+			"!**/test-results",
+			"!**/.pnpm-store"
 		]
 	},
 	"overrides": [

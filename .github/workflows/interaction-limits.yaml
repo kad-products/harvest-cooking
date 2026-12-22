@@ -2,7 +2,7 @@ name: Refresh interaction limits
 
 on:
   schedule:
-    - cron: '0 0 1 */3 *' # First of every third month — well within the 6-month API maximum
+    - cron: "0 0 1 */3 *" # First of every third month — well within the 6-month API maximum
   workflow_dispatch:
 
 jobs:
@@ -16,4 +16,4 @@ jobs:
             -f limit=collaborators_only \
             -f expiry=six_months
         env:
-          GH_TOKEN: ${{ secrets.REZEPT_CORE_WORKFLOW_AUTOMATION }}
+          GH_TOKEN: ${{ secrets.KAD_GITHUB_TOKEN }}

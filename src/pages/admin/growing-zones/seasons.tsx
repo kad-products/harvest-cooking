@@ -1,10 +1,10 @@
+import { Table, type TableColumn } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzPopMenu, RzTable } from '@/components/design-system';
+import { RzPopMenu } from '@/components/design-system';
 import AdminLayout from '@/layouts/admin';
 import { getGrowingZoneById } from '@/repositories';
-import type { RzTableColumn } from '@/types';
 
-const columns: RzTableColumn[] = [
+const columns: TableColumn[] = [
 	{ key: 'ingredient', label: 'Ingredient' },
 	{ key: 'startMonth', label: 'Start Month' },
 	{ key: 'endMonth', label: 'End Month' },
@@ -42,7 +42,7 @@ export default async function Pages__admin__growing_zones__seasons({ ctx, params
 					},
 				]}
 			/>
-			<RzTable userPermissions={ctx.permissions} columns={columns} data={seasons} />
+			<Table userPermissions={ctx.permissions} columns={columns} data={seasons} />
 		</AdminLayout>
 	);
 }

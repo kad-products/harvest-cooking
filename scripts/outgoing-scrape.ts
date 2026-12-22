@@ -1,7 +1,7 @@
 import { JSDOM } from 'jsdom';
 
-const url = process.env.REZEPT_SCRAPE_URL;
-const apiBase = process.env.REZEPT_API_BASE;
+const url = process.env.HARVEST_SCRAPE_URL;
+const apiBase = process.env.HARVEST_API_BASE;
 if (!url) {
 	console.log(`No URL provided`);
 	process.exit();
@@ -35,13 +35,13 @@ const scrapeData = { url, jsonld: data };
 
 console.log(`Scrape data for ${url}:\n${JSON.stringify(scrapeData, null, 2)}`);
 console.log(`Sending scrape data to API endpoint ${apiBase}/api/recipes/imports/scrapes...`);
-console.log(`Using API key from environment variable REZEPT_API_KEY: ${process.env.REZEPT_API_KEY}`);
+console.log(`Using API key from environment variable HARVEST_API_KEY: ${process.env.HARVEST_API_KEY}`);
 
 const apiResponse = await fetch(`${apiBase}/api/recipes/imports/scrapes`, {
 	method: 'POST',
 	headers: {
 		'Content-Type': 'application/json',
-		Authorization: `Bearer ${process.env.REZEPT_API_KEY}`,
+		Authorization: `Bearer ${process.env.HARVEST_API_KEY}`,
 	},
 	body: JSON.stringify(scrapeData),
 });

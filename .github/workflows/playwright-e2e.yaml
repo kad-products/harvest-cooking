@@ -9,18 +9,29 @@ jobs:
   e2e-tests:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
         with:
-          node-version-file: '.nvmrc'
-          cache: 'pnpm'
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+          registry-url: "https://npm.pkg.github.com"
 
       - name: Install dependencies
         run: pnpm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install chromium --with-deps
@@ -29,7 +40,8 @@ jobs:
         run: pnpm playwright-e2e:run
         env:
           VITE_BASE_URL: http://localhost:5173
-          SESSION_SECRET_KEY: rezept-e2e-session-key
+          SESSION_SECRET_KEY: harvest-e2e-session-key
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

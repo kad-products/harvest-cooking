@@ -3,20 +3,20 @@
 	// Only declares the D1 binding — no Durable Objects, R2, or assets.
 	// Those bindings cause Miniflare to create persistent WebSocket servers
 	// that prevent the Node.js process from exiting after tests complete.
-	"name": "rezept-test",
+	"name": "harvest-test",
 	"main": "worker.ts",
 	"compatibility_date": "2025-08-21",
 	"compatibility_flags": ["nodejs_compat"],
 	"vars": {
-		"REZEPT_ENV": "development",
-		"WEBAUTHN_APP_NAME": "rezept",
+		"KAD_PRODUCTS_ENVIRONMENT": "development",
+		"WEBAUTHN_APP_NAME": "harvest-cooking",
 		"LOG_LEVEL": "error",
 		"LOG_LEVEL_TASK_OVERRIDE": ""
 	},
 	"d1_databases": [
 		{
-			"binding": "REZEPT_CORE",
-			"database_name": "rezept-core-test",
+			"binding": "D1_HARVEST_COOKING",
+			"database_name": "harvest-cooking-test",
 			"database_id": "local"
 		}
 	]

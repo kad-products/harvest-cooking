@@ -3,7 +3,7 @@
 - **Date:** 2026-05-31
 - **Status:** Accepted
 - **Deciders:** Adam Dehnel
-- **Issue:** [#329 — Design system documentation](https://github.com/kad-products/rezept-core/issues/329)
+- **Issue:** [#329 — Design system documentation](https://github.com/kad-products/harvest-cooking/issues/329)
 
 ---
 

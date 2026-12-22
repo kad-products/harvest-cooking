@@ -1,5 +1,5 @@
 'use client';
-import { Form } from 'radix-ui';
+import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveIngredient } from '@/actions/ingredients';
 import { ingredientsSchemas } from '@/schemas';

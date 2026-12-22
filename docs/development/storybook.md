@@ -1,6 +1,6 @@
 # Storybook — Component Contribution Guide
 
-This guide covers how to get Storybook running locally and make design or component changes. You don't need to set up the full Rezept app to work on components — Storybook runs independently.
+This guide covers how to get Storybook running locally and make design or component changes. You don't need to set up the full Harvest app to work on components — Storybook runs independently.
 
 ## Prerequisites
 
@@ -45,17 +45,17 @@ import type { Meta, StoryObj } from '@storybook/react';
 import RzCard from './RzCard';
 
 const meta: Meta<typeof RzCard> = {
-  component: RzCard,
+	component: RzCard,
 };
 export default meta;
 
 type Story = StoryObj<typeof RzCard>;
 
 export const Default: Story = {
-  args: {
-    title: 'Summer Pasta',
-    actions: [{ href: '#', text: 'View' }],
-  },
+	args: {
+		title: 'Summer Pasta',
+		actions: [{ href: '#', text: 'View' }],
+	},
 };
 ```
 
@@ -80,7 +80,7 @@ If you're adding a brand-new component with new styles, create a `your-component
 
 ## Publishing Changes
 
-One changes are ready we can follow our standard PR to `main` workflow to publish. The latest Storybook build is published to the [project dashboard](https://kad-products.github.io/rezept-core/) under **Design → Storybook** after each release. Use the local dev server for active work; the published site is just for reference.
+One changes are ready we can follow our standard PR to `main` workflow to publish. The latest Storybook build is published to the [project dashboard](https://kad-products.github.io/harvest-cooking/) under **Design → Storybook** after each release. Use the local dev server for active work; the published site is just for reference.
 
 1. Commit the changes
 2. Push to GitHub
