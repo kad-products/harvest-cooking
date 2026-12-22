@@ -9,6 +9,8 @@ jobs:
   e2e-tests:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
     permissions:
       contents: read
       packages: read
@@ -39,6 +41,7 @@ jobs:
         env:
           VITE_BASE_URL: http://localhost:5173
           SESSION_SECRET_KEY: harvest-e2e-session-key
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
