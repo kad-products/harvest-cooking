@@ -1,9 +1,9 @@
+import { AccessError } from '@kad-products/shed/errors';
 import { getRequestInfo } from 'rwsdk/worker';
-import { RzAccessError } from '@/classes';
 
 export function requireAuthentication(): void {
 	const { ctx } = getRequestInfo();
 	if (!ctx.user) {
-		throw new RzAccessError(401, 'Authentication required');
+		throw new AccessError(401, 'Authentication required');
 	}
 }

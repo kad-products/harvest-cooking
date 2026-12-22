@@ -1,18 +1,19 @@
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { imageTypes } from '@/models';
-import type { ImageTypeDBRead, ImageTypeWriteInput, RzLogger } from '@/types';
-import { validateUuid } from './utils';
+import type { ImageTypeDBRead, ImageTypeWriteInput } from '@/types';
 
-export async function getImageTypes(logger: RzLogger): Promise<ImageTypeDBRead[]> {
+export async function getImageTypes(logger: Logger): Promise<ImageTypeDBRead[]> {
 	logger.debug('Fetching all image types');
 	const results = await db.select().from(imageTypes).where(isNull(imageTypes.deletedAt));
 	logger.debug(`Fetched ${results.length} image types`);
 	return results;
 }
 
-export async function getImageTypeById(imageTypeId: string, logger: RzLogger): Promise<ImageTypeDBRead> {
+export async function getImageTypeById(imageTypeId: string, logger: Logger): Promise<ImageTypeDBRead> {
 	if (!validateUuid(imageTypeId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageTypeId, 'ImageType']);
 	}
@@ -30,7 +31,7 @@ export async function getImageTypeById(imageTypeId: string, logger: RzLogger): P
 	return results[0];
 }
 
-export async function getImageTypeByName(name: string, logger: RzLogger): Promise<ImageTypeDBRead> {
+export async function getImageTypeByName(name: string, logger: Logger): Promise<ImageTypeDBRead> {
 	logger.debug(`Fetching image type "${name}"`);
 	const results = await db
 		.select()
@@ -47,7 +48,7 @@ export async function getImageTypeByName(name: string, logger: RzLogger): Promis
 export async function createImageType(
 	imageType: ImageTypeWriteInput,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<ImageTypeDBRead> {
 	logger.debug(`Creating image type "${imageType.name}"`);
 
@@ -65,7 +66,7 @@ export async function updateImageType(
 	imageTypeId: string,
 	imageType: ImageTypeWriteInput,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<ImageTypeDBRead> {
 	if (!validateUuid(imageTypeId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageTypeId, 'ImageType']);
@@ -87,7 +88,7 @@ export async function updateImageType(
 	return updated[0];
 }
 
-export async function deleteImageType(imageTypeId: string, actingUserId: string, logger: RzLogger): Promise<ImageTypeDBRead> {
+export async function deleteImageType(imageTypeId: string, actingUserId: string, logger: Logger): Promise<ImageTypeDBRead> {
 	if (!validateUuid(imageTypeId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageTypeId, 'ImageType']);
 	}

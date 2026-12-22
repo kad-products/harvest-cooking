@@ -1,18 +1,19 @@
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { seasons } from '@/models';
-import type { RzLogger, SeasonDBRead, SeasonWithIngredients, SeasonWriteInput } from '@/types';
-import { validateUuid } from './utils';
+import type { SeasonDBRead, SeasonWithIngredients, SeasonWriteInput } from '@/types';
 
-export async function getSeasons(logger: RzLogger): Promise<SeasonDBRead[]> {
+export async function getSeasons(logger: Logger): Promise<SeasonDBRead[]> {
 	logger.debug('Fetching all seasons');
 	const allSeasons = await db.select().from(seasons).where(isNull(seasons.deletedAt));
 	logger.debug(`Fetched ${allSeasons.length} seasons`);
 	return allSeasons;
 }
 
-export async function getSeasonById(seasonId: string, logger: RzLogger): Promise<SeasonWithIngredients> {
+export async function getSeasonById(seasonId: string, logger: Logger): Promise<SeasonWithIngredients> {
 	if (!validateUuid(seasonId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [seasonId, 'Season']);
 	}
@@ -38,7 +39,7 @@ export async function getSeasonById(seasonId: string, logger: RzLogger): Promise
 	return season;
 }
 
-export async function createSeason(season: SeasonWriteInput, userId: string, logger: RzLogger): Promise<SeasonDBRead> {
+export async function createSeason(season: SeasonWriteInput, userId: string, logger: Logger): Promise<SeasonDBRead> {
 	logger.debug('Creating season');
 
 	const createdSeasons = await db
@@ -54,7 +55,7 @@ export async function createSeason(season: SeasonWriteInput, userId: string, log
 	return result;
 }
 
-export async function deleteSeason(seasonId: string, actingUserId: string, logger: RzLogger): Promise<SeasonDBRead> {
+export async function deleteSeason(seasonId: string, actingUserId: string, logger: Logger): Promise<SeasonDBRead> {
 	if (!validateUuid(seasonId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [seasonId, 'Season']);
 	}
@@ -78,7 +79,7 @@ export async function updateSeason(
 	seasonId: string,
 	seasonData: SeasonWriteInput,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<SeasonDBRead> {
 	logger.debug(`Updating season ${seasonId}`);
 

@@ -1,6 +1,6 @@
+import { AccessError } from '@kad-products/shed/errors';
 import type { JSX } from 'react';
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
-import { RzAccessError } from '@/classes';
 import RootErrorHandler from './components/RootErrorHandler';
 
 /**
@@ -17,7 +17,7 @@ export function handlePageError(error: unknown, { request, ctx }: RequestInfo<De
 
 	if (isActionRequest) {
 		const message = error instanceof Error ? error.message : 'An unexpected error occurred';
-		const code = error instanceof RzAccessError ? error.code : 500;
+		const code = error instanceof AccessError ? error.code : 500;
 		return Response.json({ success: false, code, errors: { _form: [message] } }, { status: code });
 	}
 

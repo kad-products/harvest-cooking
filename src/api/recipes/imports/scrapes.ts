@@ -1,8 +1,8 @@
 import { env } from 'cloudflare:workers';
+import { StepError } from '@kad-products/shed/errors';
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
 import { trackScrapeAttempt } from '@/analytics';
 import { apiErrorResponse, successResponse } from '@/api/utils';
-import { RzStepError } from '@/classes/rz-step-error';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createRecipeScrapeAttempt, linkRecipeScrapeToRecipe, updateRecipeScrapeStatus } from '@/repositories';
 import {
@@ -53,7 +53,7 @@ export async function _postHandler({ request, ctx }: RequestInfo<DefaultAppConte
 			try {
 				coverImage = await fetchAndStoreCoverImage(transformedRecipe.coverImage, userId, ctx.logger);
 			} catch (err) {
-				if (err instanceof RzStepError && err.retryable) {
+				if (err instanceof StepError && err.retryable) {
 					const workflowInstance = await env.RECIPE_SCRAPE_COVER_IMAGE_RETRY_WORKFLOW.get(recipeScrape.id);
 					if (workflowInstance) {
 						ctx.logger.info(`Existing cover image retry workflow found for scrape ${recipeScrape.id}, not creating a new one`);

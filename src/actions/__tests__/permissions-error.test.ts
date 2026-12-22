@@ -7,10 +7,10 @@
  * - Page navigation requests → React RootErrorHandler component
  */
 
+import { AccessError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
 import { describe, expect, it } from 'vitest';
-import { RzAccessError } from '@/classes';
 import { handlePageError } from '../../worker-error';
 
 function makeReqInfo(url: string): RequestInfo<DefaultAppContext> {
@@ -24,16 +24,16 @@ const actionReqInfo = makeReqInfo('https://example.com/recipes?__rsc_action_id=a
 const pageReqInfo = makeReqInfo('https://example.com/recipes');
 
 describe('handlePageError — server action requests', () => {
-	it('returns JSON 403 for RzAccessError(403)', async () => {
-		const result = handlePageError(new RzAccessError(403, 'Forbidden'), actionReqInfo);
+	it('returns JSON 403 for AccessError(403)', async () => {
+		const result = handlePageError(new AccessError(403, 'Forbidden'), actionReqInfo);
 		expect(result).toBeInstanceOf(Response);
 		expect((result as Response).status).toBe(403);
 		const body = await (result as Response).json();
 		expect(body).toMatchObject({ success: false, code: 403 });
 	});
 
-	it('returns JSON 401 for RzAccessError(401)', async () => {
-		const result = handlePageError(new RzAccessError(401, 'Authentication required'), actionReqInfo);
+	it('returns JSON 401 for AccessError(401)', async () => {
+		const result = handlePageError(new AccessError(401, 'Authentication required'), actionReqInfo);
 		expect(result).toBeInstanceOf(Response);
 		expect((result as Response).status).toBe(401);
 		const body = await (result as Response).json();
@@ -50,8 +50,8 @@ describe('handlePageError — server action requests', () => {
 });
 
 describe('handlePageError — page navigation requests', () => {
-	it('passes RzAccessError to RootErrorHandler (not a Response)', () => {
-		const result = handlePageError(new RzAccessError(403, 'Forbidden'), pageReqInfo);
+	it('passes AccessError to RootErrorHandler (not a Response)', () => {
+		const result = handlePageError(new AccessError(403, 'Forbidden'), pageReqInfo);
 		expect(result).not.toBeInstanceOf(Response);
 	});
 

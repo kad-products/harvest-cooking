@@ -1,14 +1,15 @@
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { credentials } from '@/models';
-import type { CredentialDBRead, CredentialWriteInput, RzLogger } from '@/types';
-import { validateUuid } from './utils';
+import type { CredentialDBRead, CredentialWriteInput } from '@/types';
 
 export async function createCredential(
 	newCredential: CredentialWriteInput,
 	actingUserId: string | null,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<CredentialDBRead> {
 	logger.debug(`Creating credential for user ${newCredential.userId}`);
 
@@ -20,7 +21,7 @@ export async function createCredential(
 	return insertedCredential;
 }
 
-export async function deleteCredential(credentialId: string, actingUserId: string, logger: RzLogger): Promise<CredentialDBRead> {
+export async function deleteCredential(credentialId: string, actingUserId: string, logger: Logger): Promise<CredentialDBRead> {
 	if (!validateUuid(credentialId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [credentialId, 'Credential']);
 	}
@@ -40,7 +41,7 @@ export async function deleteCredential(credentialId: string, actingUserId: strin
 	return deleted[0];
 }
 
-export async function getCredentialsByUserId(userId: string, logger: RzLogger): Promise<CredentialDBRead[]> {
+export async function getCredentialsByUserId(userId: string, logger: Logger): Promise<CredentialDBRead[]> {
 	logger.debug(`Fetching credentials for user ${userId}`);
 	const matchedCredentials = await db
 		.select()
@@ -50,7 +51,7 @@ export async function getCredentialsByUserId(userId: string, logger: RzLogger): 
 	return matchedCredentials;
 }
 
-export async function getCredentialById(credentialId: string, logger: RzLogger): Promise<CredentialDBRead> {
+export async function getCredentialById(credentialId: string, logger: Logger): Promise<CredentialDBRead> {
 	// credentialId is a WebAuthn credential identifier, not an internal UUID — no UUID validation
 	logger.debug(`Fetching credential ${credentialId}`);
 	const matchedCredentials = await db
@@ -69,7 +70,7 @@ export async function updateCredentialCounter(
 	credentialId: string,
 	counter: number,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<void> {
 	logger.debug(`Updating credential counter for ${credentialId}`);
 	const updated = await db

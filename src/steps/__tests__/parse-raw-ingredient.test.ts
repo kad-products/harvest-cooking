@@ -1,6 +1,6 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { describe, expect, it } from 'vitest';
-import { RzStepError } from '@/classes';
 import { parseRawIngredient } from '@/steps';
 
 const logger = createNoopLogger();
@@ -26,8 +26,8 @@ describe('parseRawIngredient', () => {
 		expect(parseRawIngredient('1 packet', logger)).toBeUndefined();
 	});
 
-	it('throws RzStepError when passed a non-string value', () => {
-		expect(() => parseRawIngredient(null as unknown as string, logger)).toThrow(RzStepError);
+	it('throws StepError when passed a non-string value', () => {
+		expect(() => parseRawIngredient(null as unknown as string, logger)).toThrow(StepError);
 	});
 
 	it('handles our somewhat realistic and small list of recipe ingredients', () => {

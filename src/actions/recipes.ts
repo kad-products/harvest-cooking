@@ -1,6 +1,6 @@
 'use server';
+import { StepError } from '@kad-products/shed/errors';
 import { requestInfo, serverAction } from 'rwsdk/worker';
-import { RzStepError } from '@/classes';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { recipesSchemas } from '@/schemas';
 import { saveRecipeCookingMethods, saveRecipeIngredients, saveRecipeSections, saveRecipe as saveRecipeStep } from '@/steps';
@@ -70,7 +70,7 @@ export async function _saveRecipe(formData: RecipeFormInput): Promise<ActionStat
 			200,
 		);
 	} catch (error) {
-		if (error instanceof RzStepError) {
+		if (error instanceof StepError) {
 			return errorResponse<RecipeFormInput>(error, error.code, error.publicMessage);
 		}
 		return errorResponse<RecipeFormInput>(error, 500, 'Failed to save recipe');

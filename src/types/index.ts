@@ -19,7 +19,6 @@ export * from './recipe-scrapes';
 export * from './recipe-sections';
 export * from './recipe-uploads';
 export * from './recipes';
-export * from './rz-logger';
 export * from './seasonal-ingredients';
 export * from './seasons';
 export * from './sessions';

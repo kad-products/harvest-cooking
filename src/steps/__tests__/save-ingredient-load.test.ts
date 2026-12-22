@@ -1,6 +1,7 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzRepositoryError, RzRepositoryErrorTypes, RzStepError } from '@/classes';
+import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 
 vi.mock('@/repositories', () => ({
 	getIngredientsByNames: vi.fn(),
@@ -157,28 +158,28 @@ describe('saveIngredientLoad', () => {
 				new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, ['bad-id', 'Ingredient']),
 			);
 
-			await expect(saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger)).rejects.toThrow(RzStepError);
+			await expect(saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger)).rejects.toThrow(StepError);
 		});
 	});
 
 	describe('error handling', () => {
-		it('throws RzStepError(500) when getIngredientsByNames rejects', async () => {
+		it('throws StepError(500) when getIngredientsByNames rejects', async () => {
 			vi.mocked(getIngredientsByNames).mockRejectedValue(new Error('DB error'));
 
 			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toMatchObject({ code: 500 });
 		});
 
-		it('throws RzStepError(500) when createIngredient rejects', async () => {
+		it('throws StepError(500) when createIngredient rejects', async () => {
 			vi.mocked(getIngredientsByNames).mockResolvedValue([]);
 			vi.mocked(createIngredient).mockRejectedValue(new Error('constraint violation'));
 
 			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toMatchObject({ code: 500 });
 		});
 
-		it('throws RzStepError when any repo call fails', async () => {
+		it('throws StepError when any repo call fails', async () => {
 			vi.mocked(getIngredientsByNames).mockRejectedValue(new Error('DB error'));
 
-			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toBeInstanceOf(RzStepError);
+			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toBeInstanceOf(StepError);
 		});
 
 		it('returns results for all records when no errors occur', async () => {

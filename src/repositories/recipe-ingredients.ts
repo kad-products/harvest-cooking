@@ -1,13 +1,14 @@
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { recipeIngredients } from '@/models';
-import type { RecipeIngredientDBRead, RecipeIngredientWriteInput, RzLogger } from '@/types';
-import { validateUuid } from './utils';
+import type { RecipeIngredientDBRead, RecipeIngredientWriteInput } from '@/types';
 
 export async function getRecipeIngredientsByRecipeSectionId(
 	recipeSectionId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeIngredientDBRead[]> {
 	logger.debug(`Fetching all recipe ingredients for section ${recipeSectionId}`);
 
@@ -23,7 +24,7 @@ export async function updateRecipeIngredients(
 	recipeSectionId: string,
 	ingredientsData: RecipeIngredientWriteInput[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeIngredientDBRead[]> {
 	logger.debug(`Updating ingredients for section ${recipeSectionId}`);
 
@@ -106,7 +107,7 @@ export async function updateRecipeIngredient(
 	recipeIngredientId: string,
 	recipeIngredient: Partial<RecipeIngredientWriteInput>,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeIngredientDBRead> {
 	if (!validateUuid(recipeIngredientId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeIngredientId, 'Recipe Ingredient']);

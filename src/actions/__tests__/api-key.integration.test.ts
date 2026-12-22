@@ -1,14 +1,14 @@
 /// <reference types="@cloudflare/vitest-pool-workers/types" />
 
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createUser, getApiKeyById, getApiKeysByUserId } from '@/repositories';
-import type { ApiKeyFormInput, RzLogger } from '@/types';
+import type { ApiKeyFormInput } from '@/types';
 
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 

@@ -1,6 +1,6 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { describe, expect, it, vi } from 'vitest';
-import { RzStepError } from '@/classes';
 import { recipesSchemas } from '@/schemas';
 import { validateAsRecipe } from '@/steps';
 import type { ParsedRecipeScrape } from '@/types';
@@ -47,26 +47,26 @@ describe('validateAsRecipe', () => {
 		expect(result.cookTime).toBe(30);
 	});
 
-	it('throws RzStepError 400 when title is empty', async () => {
+	it('throws StepError 400 when title is empty', async () => {
 		const scrape: ParsedRecipeScrape = { ...validScrape, title: '' };
 
-		await expect(validateAsRecipe(scrape, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(validateAsRecipe(scrape, userId, logger)).rejects.toThrow(StepError);
 		await expect(validateAsRecipe(scrape, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError 400 when userId is not a valid UUID', async () => {
-		await expect(validateAsRecipe(validScrape, 'not-a-uuid', logger)).rejects.toThrow(RzStepError);
+	it('throws StepError 400 when userId is not a valid UUID', async () => {
+		await expect(validateAsRecipe(validScrape, 'not-a-uuid', logger)).rejects.toThrow(StepError);
 		await expect(validateAsRecipe(validScrape, 'not-a-uuid', logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError 400 when sections array is empty', async () => {
+	it('throws StepError 400 when sections array is empty', async () => {
 		const scrape: ParsedRecipeScrape = { ...validScrape, sections: [] };
 
-		await expect(validateAsRecipe(scrape, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(validateAsRecipe(scrape, userId, logger)).rejects.toThrow(StepError);
 		await expect(validateAsRecipe(scrape, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('wraps unexpected non-RzStepError exceptions in RzStepError 400', async () => {
+	it('wraps unexpected non-StepError exceptions in StepError 400', async () => {
 		const spy = vi.spyOn(recipesSchemas.scrape, 'safeParse').mockImplementationOnce(() => {
 			throw new Error('Schema engine failure');
 		});

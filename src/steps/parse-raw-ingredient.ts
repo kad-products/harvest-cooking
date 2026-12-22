@@ -1,6 +1,6 @@
 import { parseIngredient } from '@jlucaspains/sharp-recipe-parser';
-import { RzStepError } from '@/classes';
-import type { RzLogger } from '@/types';
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
 
 const measurements: string[] = ['cup', 'tsp', 'teaspoon', 'tbsp', 'pinch'];
 const measurementsRegex = new RegExp(`\\b(${measurements.flatMap(m => [m, `${m}s`]).join('|')})\\b`, 'g');
@@ -11,7 +11,7 @@ const modifiersRegex = new RegExp(`\\b(${modifiers.join('|')})\\b`, 'g');
 // Used to drop entries where the parser returned only a size/unit word with no actual ingredient.
 const DISALLOWED_STANDALONE: Set<string> = new Set(['medium', 'packet']);
 
-export function parseRawIngredient(rawIngredient: string, logger: RzLogger): string | undefined {
+export function parseRawIngredient(rawIngredient: string, logger: Logger): string | undefined {
 	try {
 		let parsedIngredient: string = rawIngredient;
 		try {
@@ -62,7 +62,7 @@ export function parseRawIngredient(rawIngredient: string, logger: RzLogger): str
 
 		return parsedIngredient;
 	} catch (err) {
-		throw new RzStepError(
+		throw new StepError(
 			400,
 			'Error parsing raw ingredients',
 			`Unexpected error in parsing the raw ingredients, see logs for more details: ${err}`,

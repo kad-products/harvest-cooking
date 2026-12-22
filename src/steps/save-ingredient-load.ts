@@ -1,11 +1,13 @@
-import { RzRepositoryError, RzRepositoryErrorTypes, RzStepError } from '@/classes';
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
+import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import { createIngredient, getIngredientsByNames, updateIngredient } from '@/repositories';
-import type { IngredientDBRead, IngredientFormInput, IngredientLoadRecord, RzLogger } from '@/types';
+import type { IngredientDBRead, IngredientFormInput, IngredientLoadRecord } from '@/types';
 
 export async function saveIngredientLoad(
 	records: IngredientLoadRecord[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<IngredientDBRead[]> {
 	logger.debug(`Processing ${records.length} ingredient load records`);
 
@@ -44,9 +46,9 @@ export async function saveIngredientLoad(
 		logger.info(`Saved ${results.length} ingredients from load`);
 		return results;
 	} catch (err) {
-		if (err instanceof RzStepError) throw err;
+		if (err instanceof StepError) throw err;
 		logger.warn(`Error saving ingredient load: ${err}`);
-		throw new RzStepError(500, 'Failed to save ingredients', `Error saving ingredient load: ${err}`, false, err);
+		throw new StepError(500, 'Failed to save ingredients', `Error saving ingredient load: ${err}`, false, err);
 	}
 }
 

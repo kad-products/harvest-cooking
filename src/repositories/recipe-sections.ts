@@ -1,9 +1,10 @@
+import type { Logger } from '@kad-products/shed/logger';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { recipeSections } from '@/models';
-import type { RecipeSectionDBRead, RecipeSectionWriteInput, RzLogger } from '@/types';
+import type { RecipeSectionDBRead, RecipeSectionWriteInput } from '@/types';
 
-export async function getSectionsByRecipeId(recipeId: string, logger: RzLogger): Promise<RecipeSectionDBRead[]> {
+export async function getSectionsByRecipeId(recipeId: string, logger: Logger): Promise<RecipeSectionDBRead[]> {
 	logger.debug(`Fetching sections for recipe ${recipeId}`);
 	const sections = await db
 		.select()
@@ -17,7 +18,7 @@ export async function updateRecipeSections(
 	recipeId: string,
 	sectionsData: RecipeSectionWriteInput[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeSectionDBRead[]> {
 	logger.debug(`Updating sections for recipe ${recipeId}`);
 

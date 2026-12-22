@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
  * Regression baseline for issue #127 — page UX for auth failures.
  *
  * When an unauthenticated user hits a protected page route, requireAuthentication
- * throws RzAccessError(401), which bubbles up to handlePageError. Because the
+ * throws AccessError(401), which bubbles up to handlePageError. Because the
  * request is a page navigation (no __rsc_action_id param), handlePageError renders
  * RootErrorHandler inside the normal Document shell.
  *

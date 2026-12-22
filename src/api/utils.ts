@@ -1,11 +1,11 @@
 import { env } from 'cloudflare:workers';
-import { RzAccessError, RzStepError } from '@/classes';
+import { AccessError, StepError } from '@kad-products/shed/errors';
 
 export function apiErrorResponse(err: unknown, fallbackMessage: string = 'An error occurred'): Response {
-	if (err instanceof RzAccessError) {
+	if (err instanceof AccessError) {
 		return Response.json({ success: false, error: err.message }, { status: err.code });
 	}
-	if (err instanceof RzStepError) {
+	if (err instanceof StepError) {
 		return Response.json(
 			{
 				success: false,

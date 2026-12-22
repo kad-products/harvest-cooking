@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RecipeDBRead, RzLogger } from '@/types';
+import type { RecipeDBRead } from '@/types';
 
 vi.mock('@/repositories', () => ({
 	getRecipes: vi.fn(),
@@ -26,7 +26,7 @@ function makeJsonRequest(body: Record<string, unknown> = {}): Request {
 }
 
 describe('_postHandler', () => {
-	let ctx: { logger: RzLogger };
+	let ctx: { logger: Logger };
 
 	beforeEach(() => {
 		vi.clearAllMocks();

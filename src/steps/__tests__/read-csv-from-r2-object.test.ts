@@ -1,7 +1,7 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { RzStepError } from '@/classes';
 import { readCsvFromR2Object } from '@/steps';
 
 const logger = createNoopLogger();
@@ -78,7 +78,7 @@ describe('readCsvFromR2Object', () => {
 			expect(result).toHaveLength(2);
 		});
 
-		it('throws RzStepError(422) when a row fails schema validation', async () => {
+		it('throws StepError(422) when a row fails schema validation', async () => {
 			const bucket = makeBucket(makeR2Object('name,has_seasons\n,false'));
 
 			await expect(readCsvFromR2Object(bucket, 'test-key', logger, schema)).rejects.toMatchObject({
@@ -86,17 +86,17 @@ describe('readCsvFromR2Object', () => {
 			});
 		});
 
-		it('throws RzStepError when validation fails, not a generic error', async () => {
+		it('throws StepError when validation fails, not a generic error', async () => {
 			const bucket = makeBucket(makeR2Object('name,has_seasons\n,false'));
 
-			await expect(readCsvFromR2Object(bucket, 'test-key', logger, schema)).rejects.toBeInstanceOf(RzStepError);
+			await expect(readCsvFromR2Object(bucket, 'test-key', logger, schema)).rejects.toBeInstanceOf(StepError);
 		});
 
 		it('includes the row number in the dev message', async () => {
 			const bucket = makeBucket(makeR2Object('name,has_seasons\nbacon,false\n,true'));
 
 			const err = await readCsvFromR2Object(bucket, 'test-key', logger, schema).catch(e => e);
-			expect(err).toBeInstanceOf(RzStepError);
+			expect(err).toBeInstanceOf(StepError);
 			expect(err.devMessage).toMatch('Row 2');
 		});
 
@@ -110,7 +110,7 @@ describe('readCsvFromR2Object', () => {
 	});
 
 	describe('error handling', () => {
-		it('throws RzStepError(404) when the R2 object does not exist', async () => {
+		it('throws StepError(404) when the R2 object does not exist', async () => {
 			const bucket = makeBucket(null);
 
 			await expect(readCsvFromR2Object(bucket, 'missing-key', logger)).rejects.toMatchObject({
@@ -118,15 +118,15 @@ describe('readCsvFromR2Object', () => {
 			});
 		});
 
-		it('throws RzStepError(404) as a non-retryable error', async () => {
+		it('throws StepError(404) as a non-retryable error', async () => {
 			const bucket = makeBucket(null);
 
 			const err = await readCsvFromR2Object(bucket, 'missing-key', logger).catch(e => e);
-			expect(err).toBeInstanceOf(RzStepError);
+			expect(err).toBeInstanceOf(StepError);
 			expect(err.retryable).toBe(false);
 		});
 
-		it('throws RzStepError(500) when obj.text() rejects', async () => {
+		it('throws StepError(500) when obj.text() rejects', async () => {
 			const r2Obj = { text: vi.fn().mockRejectedValue(new Error('stream error')) };
 			const bucket = makeBucket(r2Obj);
 

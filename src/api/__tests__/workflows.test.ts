@@ -1,6 +1,5 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({
 	KAD_PRODUCTS_ENVIRONMENT: 'development' as string,
@@ -25,7 +24,7 @@ import handler, { _postHandler } from '../workflows';
 const mockWorkflowInstance = { id: 'workflow-instance-id' };
 
 describe('_postHandler', () => {
-	let ctx: { user: { id: string }; logger: RzLogger };
+	let ctx: { user: { id: string }; logger: Logger };
 
 	beforeEach(() => {
 		vi.clearAllMocks();

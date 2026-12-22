@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { StepError } from '@kad-products/shed/errors';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
@@ -21,7 +21,7 @@ vi.mock('cloudflare:workers', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -46,7 +46,6 @@ vi.mock('rwsdk/worker', () => ({
 }));
 
 import { randomUUID } from 'node:crypto';
-import { RzStepError } from '@/classes';
 import { requireAuthentication } from '@/interrupters';
 import { saveRecipe, saveRecipeCookingMethods, saveRecipeIngredients, saveRecipeSections } from '@/steps';
 import { _saveRecipe } from '../recipes';
@@ -192,7 +191,7 @@ describe('_saveRecipe', () => {
 		});
 
 		it('handles save errors gracefully', async () => {
-			vi.mocked(saveRecipe).mockRejectedValueOnce(new RzStepError(400, 'Failed to save recipe', 'Database error'));
+			vi.mocked(saveRecipe).mockRejectedValueOnce(new StepError(400, 'Failed to save recipe', 'Database error'));
 
 			const data = {
 				authorId: randomUUID(),
@@ -380,7 +379,7 @@ describe('_saveRecipe', () => {
 		});
 
 		it('handles update errors', async () => {
-			vi.mocked(saveRecipe).mockRejectedValueOnce(new RzStepError(400, 'Failed to save recipe', 'Update failed'));
+			vi.mocked(saveRecipe).mockRejectedValueOnce(new StepError(400, 'Failed to save recipe', 'Update failed'));
 
 			const data = {
 				id: randomUUID(),
@@ -399,7 +398,7 @@ describe('_saveRecipe', () => {
 	describe('error handling', () => {
 		it('hides sensitive error details in production', async () => {
 			vi.mocked(saveRecipe).mockRejectedValueOnce(
-				new RzStepError(
+				new StepError(
 					400,
 					'Failed to save recipe',
 					'Error saving recipe: Connection failed: postgres://user:password@db.internal',
@@ -418,7 +417,7 @@ describe('_saveRecipe', () => {
 
 		it('handles section save errors', async () => {
 			vi.mocked(saveRecipeSections).mockRejectedValueOnce(
-				new RzStepError(400, 'Failed to save recipe sections', 'Section save failed'),
+				new StepError(400, 'Failed to save recipe sections', 'Section save failed'),
 			);
 
 			const data = {
@@ -435,7 +434,7 @@ describe('_saveRecipe', () => {
 
 		it('handles ingredient save errors', async () => {
 			vi.mocked(saveRecipeIngredients).mockRejectedValueOnce(
-				new RzStepError(400, 'Failed to save recipe ingredients', 'Ingredient save failed'),
+				new StepError(400, 'Failed to save recipe ingredients', 'Ingredient save failed'),
 			);
 
 			const data = {
@@ -466,7 +465,7 @@ describe('_saveRecipe', () => {
 
 		it('handles cooking method save errors', async () => {
 			vi.mocked(saveRecipeCookingMethods).mockRejectedValueOnce(
-				new RzStepError(400, 'Failed to save recipe cooking methods', 'Cooking method save failed'),
+				new StepError(400, 'Failed to save recipe cooking methods', 'Cooking method save failed'),
 			);
 
 			const data = {

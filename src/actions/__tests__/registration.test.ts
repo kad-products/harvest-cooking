@@ -1,6 +1,5 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
@@ -52,7 +51,7 @@ vi.mock('ua-parser-js', () => ({
 interface MockRequestInfo {
 	request: Request;
 	response: { headers: Headers };
-	ctx: { logger: RzLogger };
+	ctx: { logger: Logger };
 }
 
 const mockRequestInfo: MockRequestInfo = {

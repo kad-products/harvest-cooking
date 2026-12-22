@@ -1,11 +1,12 @@
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { ingredients, verifications } from '@/models';
-import type { IngredientDBRead, IngredientFormInput, IngredientWithSeasons, RzLogger, VerificationDBRead } from '@/types';
-import { validateUuid } from './utils';
+import type { IngredientDBRead, IngredientFormInput, IngredientWithSeasons, VerificationDBRead } from '@/types';
 
-export async function getIngredientById(ingredientId: string, logger: RzLogger): Promise<IngredientWithSeasons> {
+export async function getIngredientById(ingredientId: string, logger: Logger): Promise<IngredientWithSeasons> {
 	if (!validateUuid(ingredientId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);
 	}
@@ -36,7 +37,7 @@ type IngredientLookupOptions = {
 
 export async function getIngredients(
 	{ verifiedOnly = false }: IngredientLookupOptions,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<IngredientDBRead[]> {
 	logger.debug('Fetching all ingredients');
 
@@ -51,7 +52,7 @@ export async function getIngredients(
 export async function createIngredient(
 	ingredient: IngredientFormInput,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<IngredientDBRead> {
 	logger.debug(`Creating ingredient ${ingredient.name}`);
 	ingredient.name = normalizeApostrophes(ingredient.name);
@@ -68,7 +69,7 @@ export async function updateIngredient(
 	ingredientId: string,
 	ingredient: IngredientFormInput,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<IngredientDBRead> {
 	if (!validateUuid(ingredientId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);
@@ -91,7 +92,7 @@ export async function updateIngredient(
 	return updatedIngredient;
 }
 
-export async function getIngredientsByNames(names: string[], logger: RzLogger): Promise<IngredientDBRead[]> {
+export async function getIngredientsByNames(names: string[], logger: Logger): Promise<IngredientDBRead[]> {
 	if (names.length === 0) {
 		return [];
 	}
@@ -124,7 +125,7 @@ export async function getIngredientsByNames(names: string[], logger: RzLogger): 
 export async function ensureIngredientsByName(
 	ingredientNames: string[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<IngredientDBRead[]> {
 	logger.debug(`Ensuring ${ingredientNames.length} ingredients`);
 
@@ -193,7 +194,7 @@ export async function ensureIngredientsByName(
 export async function verifyIngredient(
 	ingredientId: string,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<{ ingredient: IngredientDBRead; verification: VerificationDBRead }> {
 	if (!validateUuid(ingredientId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);

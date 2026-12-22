@@ -1,21 +1,21 @@
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
 import Papa from 'papaparse';
 import type { ZodType } from 'zod';
-import { RzStepError } from '@/classes';
-import type { RzLogger } from '@/types';
 
-export async function readCsvFromR2Object<T>(bucket: R2Bucket, key: string, logger: RzLogger, schema?: ZodType<T>): Promise<T[]> {
+export async function readCsvFromR2Object<T>(bucket: R2Bucket, key: string, logger: Logger, schema?: ZodType<T>): Promise<T[]> {
 	logger.debug(`Reading CSV from R2 key ${key}`);
 
 	const obj = await bucket.get(key);
 	if (!obj) {
-		throw new RzStepError(404, 'File not found', `R2 object not found for key: ${key}`, false);
+		throw new StepError(404, 'File not found', `R2 object not found for key: ${key}`, false);
 	}
 
 	let csvText: string;
 	try {
 		csvText = await obj.text();
 	} catch (err) {
-		throw new RzStepError(500, 'Failed to read file', `Error reading R2 object text for key ${key}: ${err}`, false, err);
+		throw new StepError(500, 'Failed to read file', `Error reading R2 object text for key ${key}: ${err}`, false, err);
 	}
 
 	const result = Papa.parse<T>(csvText, {
@@ -27,7 +27,7 @@ export async function readCsvFromR2Object<T>(bucket: R2Bucket, key: string, logg
 
 	if (result.errors.length > 0) {
 		const firstError = result.errors[0];
-		throw new RzStepError(500, 'Failed to parse CSV', `CSV parse error in row ${firstError.row}: ${firstError.message}`, false);
+		throw new StepError(500, 'Failed to parse CSV', `CSV parse error in row ${firstError.row}: ${firstError.message}`, false);
 	}
 
 	if (!schema) {
@@ -39,7 +39,7 @@ export async function readCsvFromR2Object<T>(bucket: R2Bucket, key: string, logg
 		if (!validation.success) {
 			const firstIssue = validation.error.issues[0];
 			const field = firstIssue.path.join('.') || '(root)';
-			throw new RzStepError(
+			throw new StepError(
 				422,
 				'CSV data does not match expected format',
 				`Row ${i + 1}: field "${field}" — ${firstIssue.message} - ${JSON.stringify(result.data[i])}`,

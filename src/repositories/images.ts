@@ -1,18 +1,19 @@
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { images } from '@/models';
-import type { ImageDBRead, ImageWriteInput, RzLogger } from '@/types';
-import { validateUuid } from './utils';
+import type { ImageDBRead, ImageWriteInput } from '@/types';
 
-export async function getImages(logger: RzLogger): Promise<ImageDBRead[]> {
+export async function getImages(logger: Logger): Promise<ImageDBRead[]> {
 	logger.debug('Fetching all images');
 	const results = await db.select().from(images).where(isNull(images.deletedAt));
 	logger.debug(`Fetched ${results.length} images`);
 	return results;
 }
 
-export async function getImageById(imageId: string, logger: RzLogger): Promise<ImageDBRead> {
+export async function getImageById(imageId: string, logger: Logger): Promise<ImageDBRead> {
 	if (!validateUuid(imageId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageId, 'Image']);
 	}
@@ -30,7 +31,7 @@ export async function getImageById(imageId: string, logger: RzLogger): Promise<I
 	return results[0];
 }
 
-export async function createImage(image: ImageWriteInput, actingUserId: string, logger: RzLogger): Promise<ImageDBRead> {
+export async function createImage(image: ImageWriteInput, actingUserId: string, logger: Logger): Promise<ImageDBRead> {
 	logger.debug(`Creating image "${image.name}"`);
 
 	const inserted = await db
@@ -47,7 +48,7 @@ export async function updateImage(
 	imageId: string,
 	image: ImageWriteInput,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<ImageDBRead> {
 	if (!validateUuid(imageId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageId, 'Image']);
@@ -69,7 +70,7 @@ export async function updateImage(
 	return updated[0];
 }
 
-export async function deleteImage(imageId: string, actingUserId: string, logger: RzLogger): Promise<ImageDBRead> {
+export async function deleteImage(imageId: string, actingUserId: string, logger: Logger): Promise<ImageDBRead> {
 	if (!validateUuid(imageId)) {
 		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageId, 'Image']);
 	}

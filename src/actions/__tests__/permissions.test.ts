@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Permission, RzLogger } from '@/types';
+import type { Permission } from '@/types';
 
 const capturedChain = vi.hoisted(() => ({ saveHandlers: [] as unknown[], clearHandlers: [] as unknown[] }));
 
@@ -19,7 +19,7 @@ interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
 		permissions: Permission[];
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
