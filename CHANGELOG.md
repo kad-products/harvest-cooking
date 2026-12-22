@@ -1,3 +1,9 @@
+## [1.75.1](https://github.com/kad-products/harvest-cooking/compare/v1.75.0...v1.75.1) (2026-12-22)
+
+### Bug Fixes
+
+* noop for new workflows ([60ab455](https://github.com/kad-products/harvest-cooking/commit/60ab4553d0ac53ee25d596a4dcd5bdf5cfce5a47))
+
 ## [1.75.0](https://github.com/kad-products/harvest-cooking/compare/v1.74.6...v1.75.0) (2026-12-22)
 
 ### Features
