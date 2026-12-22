@@ -1,3 +1,27 @@
+## [1.75.4](https://github.com/kad-products/harvest-cooking/compare/v1.75.3...v1.75.4) (2026-12-22)
+
+### Bug Fixes
+
+* make secrets explicitly required ([3f2e1c9](https://github.com/kad-products/harvest-cooking/commit/3f2e1c9f4de1bc74df77fbe067075b34073d105c))
+
+## [1.75.3](https://github.com/kad-products/harvest-cooking/compare/v1.75.2...v1.75.3) (2026-12-22)
+
+### Bug Fixes
+
+* use new db for harvest ([0d77f31](https://github.com/kad-products/harvest-cooking/commit/0d77f316bd5111fae17f4e53256c0492de042c6e))
+
+## [1.75.2](https://github.com/kad-products/harvest-cooking/compare/v1.75.1...v1.75.2) (2026-12-22)
+
+### Bug Fixes
+
+* have a deploy command for ci to use ([d563a09](https://github.com/kad-products/harvest-cooking/commit/d563a09a7b0573056e1704276eb5784552f88c5f))
+
+## [1.75.1](https://github.com/kad-products/harvest-cooking/compare/v1.75.0...v1.75.1) (2026-12-22)
+
+### Bug Fixes
+
+* noop for new workflows ([60ab455](https://github.com/kad-products/harvest-cooking/commit/60ab4553d0ac53ee25d596a4dcd5bdf5cfce5a47))
+
 ## [1.75.0](https://github.com/kad-products/harvest-cooking/compare/v1.74.6...v1.75.0) (2026-12-22)
 
 ### Features
