@@ -15,11 +15,11 @@ jobs:
       contents: read
       packages: read
     steps:
-      # Checkout without LFS first so we can detect changed paths before
-      # deciding whether to pull LFS objects.
       - uses: actions/checkout@v7
         with:
           lfs: false
+          fetch-depth: 0
+          persist-credentials: false
 
       - uses: dorny/paths-filter@v4
         id: changes
@@ -51,10 +51,13 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           cache: "pnpm"
+          registry-url: "https://npm.pkg.github.com"
 
       - name: Install dependencies
         if: steps.changes.outputs.design_system == 'true' || steps.changes.outputs.forms == 'true'
         run: pnpm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run Playwright component tests
         if: steps.changes.outputs.design_system == 'true' || steps.changes.outputs.forms == 'true'
