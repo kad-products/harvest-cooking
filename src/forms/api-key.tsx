@@ -50,7 +50,7 @@ export default function ApiKeyForm({
 	return (
 		<>
 			<Form.Root
-				className="rz-form"
+				className="hvst-form"
 				onSubmit={(e: React.FormEvent): void => {
 					e.preventDefault();
 					e.stopPropagation();

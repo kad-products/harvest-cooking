@@ -14,10 +14,10 @@ export default function RzCard({
 	userPermissions: Permission[];
 }): React.ReactNode {
 	return (
-		<div className={styleClasses.rzCard}>
-			<div className={styleClasses.rzCardTitle}>{title}</div>
-			{body && <div className={styleClasses.rzCardBody}>{body}</div>}
-			<div className={styleClasses.rzCardActions}>
+		<div className={styleClasses.hvstCard}>
+			<div className={styleClasses.hvstCardTitle}>{title}</div>
+			{body && <div className={styleClasses.hvstCardBody}>{body}</div>}
+			<div className={styleClasses.hvstCardActions}>
 				{actions.map(a => {
 					return <RzLink key={a.href} userPermissions={userPermissions} {...a} />;
 				})}

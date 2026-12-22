@@ -51,7 +51,7 @@ export default function SeasonForm({
 	return (
 		<>
 			<Form.Root
-				className="rz-form"
+				className="hvst-form"
 				onSubmit={(e: React.FormEvent): void => {
 					e.preventDefault();
 					e.stopPropagation();

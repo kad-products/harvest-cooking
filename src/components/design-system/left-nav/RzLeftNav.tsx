@@ -10,7 +10,7 @@ export default function RzLeftNav({
 	userPermissions: Permission[];
 }): React.ReactNode {
 	return (
-		<nav className={styleClasses.rzLeftNav}>
+		<nav className={styleClasses.hvstLeftNav}>
 			<ul>
 				{navItems.map(item => {
 					return (

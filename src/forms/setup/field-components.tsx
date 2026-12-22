@@ -24,7 +24,7 @@ function FieldComponent({
 }): React.ReactNode {
 	if (controlGroup) {
 		return (
-			<Form.Field className="rz-form-field" name={name} asChild>
+			<Form.Field className="hvst-form-field" name={name} asChild>
 				<fieldset>
 					<FieldLabel label={label} required={required} controlGroup={controlGroup} />
 					<FieldError isValid={meta.isValid} errors={meta.errors} />
@@ -34,7 +34,7 @@ function FieldComponent({
 		);
 	}
 	return (
-		<Form.Field className="rz-form-field" name={name}>
+		<Form.Field className="hvst-form-field" name={name}>
 			<FieldLabel label={label} required={required} controlGroup={controlGroup} />
 			<FieldError isValid={meta.isValid} errors={meta.errors} />
 			<Form.Control asChild>{children}</Form.Control>
@@ -53,18 +53,18 @@ function FieldLabel({
 }): React.ReactNode {
 	if (controlGroup) {
 		return (
-			<Form.Label className="rz-form-label" asChild>
+			<Form.Label className="hvst-form-label" asChild>
 				<legend>
 					{label}
-					{required && <span className="rz-form-input-required">*</span>}
+					{required && <span className="hvst-form-input-required">*</span>}
 				</legend>
 			</Form.Label>
 		);
 	}
 	return (
-		<Form.Label className="rz-form-label">
+		<Form.Label className="hvst-form-label">
 			{label}
-			{required && <span className="rz-form-input-required">*</span>}
+			{required && <span className="hvst-form-input-required">*</span>}
 		</Form.Label>
 	);
 }
@@ -80,9 +80,9 @@ function FieldError({
 		return null;
 	}
 	return (
-		<div className="rz-form-field-error">
+		<div className="hvst-form-field-error">
 			{errors.map(error => (
-				<Form.Message key={error.code} className="rz-form-message" forceMatch={true}>
+				<Form.Message key={error.code} className="hvst-form-message" forceMatch={true}>
 					{error.message}
 				</Form.Message>
 			))}

@@ -25,7 +25,7 @@ export default function UserForm({ user }: { user: UserAdminEditInput }): React.
 
 	return (
 		<Form.Root
-			className="rz-form"
+			className="hvst-form"
 			onSubmit={(e: React.FormEvent): void => {
 				e.preventDefault();
 				e.stopPropagation();

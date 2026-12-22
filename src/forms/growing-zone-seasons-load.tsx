@@ -84,7 +84,7 @@ export default function GrowingZoneSeasonsLoadForm({ growingZoneId }: { growingZ
 	}
 
 	return (
-		<Form.Root className="rz-form" onSubmit={handleSubmit}>
+		<Form.Root className="hvst-form" onSubmit={handleSubmit}>
 			<input ref={inputRef} type="file" onChange={handleChange} />
 
 			{preview && <img src={preview} alt="Preview" style={{ maxWidth: 300, marginTop: 8 }} />}

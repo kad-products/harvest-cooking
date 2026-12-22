@@ -24,7 +24,7 @@ export default function RzPopMenu({
 
 	return (
 		<DropdownMenu.Root>
-			<DropdownMenu.Trigger className={styleClasses.rzPopMenu} asChild>
+			<DropdownMenu.Trigger className={styleClasses.hvstPopMenu} asChild>
 				<button type="button" aria-label="Menu Label">
 					<HamburgerMenuIcon />
 				</button>

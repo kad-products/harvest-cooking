@@ -46,7 +46,7 @@ export default function PermissionsOverrideForm({ currentPermissions }: { curren
 	return (
 		<>
 			<Form.Root
-				className="rz-form"
+				className="hvst-form"
 				onSubmit={(e: React.FormEvent): void => {
 					e.preventDefault();
 					e.stopPropagation();

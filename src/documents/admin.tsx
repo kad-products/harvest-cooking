@@ -11,7 +11,7 @@ const AdminDocument: React.FC<DocumentProps<RequestInfo>> = ({ children }: Docum
 			<link rel="modulepreload" href="/src/client-admin.tsx" />
 			<link rel="stylesheet" href={styles} />
 		</head>
-		<body className="rz-document-admin">
+		<body className="hvst-document-admin">
 			<div id="root">{children}</div>
 			<script>import("/src/client.tsx")</script>
 		</body>

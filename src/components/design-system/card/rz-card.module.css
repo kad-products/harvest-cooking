@@ -1,20 +1,20 @@
-.rz-card {
+.hvst-card {
 	border-radius: 0.25rem;
 	border: 1px solid #666;
 	margin: 1rem;
 }
 
-.rz-card-title {
+.hvst-card-title {
 	background: #ddd;
 	border-radius: 0.25rem 0.25rem 0 0;
 	padding: 0.25rem;
 }
 
-.rz-card-body {
+.hvst-card-body {
 	padding: 0.25rem;
 }
 
-.rz-card-actions {
+.hvst-card-actions {
 	background: #ddd;
 	border-radius: 0 0 0.25rem 0.25rem;
 	padding: 0.25rem;
