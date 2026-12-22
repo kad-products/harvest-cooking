@@ -1,3 +1,11 @@
+## [1.75.5](https://github.com/kad-products/harvest-cooking/compare/v1.75.4...v1.75.5) (2026-12-22)
+
+### Bug Fixes
+
+* include routes for non-prod environments ([eecb827](https://github.com/kad-products/harvest-cooking/commit/eecb8275bbdfc3fcbc77b63ba3488e50375055a5))
+* silence the vite warning about __dirname ([74edefe](https://github.com/kad-products/harvest-cooking/commit/74edefe02f90b4607ab2e6dd3e2dc96f945cd277))
+* stop rwsdk from running dev init ([f8b00b5](https://github.com/kad-products/harvest-cooking/commit/f8b00b5812b40bd614f1b6bc65c78b5bc2ee0bb6))
+
 ## [1.75.4](https://github.com/kad-products/harvest-cooking/compare/v1.75.3...v1.75.4) (2026-12-22)
 
 ### Bug Fixes
