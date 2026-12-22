@@ -89,6 +89,9 @@
 			"class_name": "RecipeScrapeCoverImageRetryWorkflow"
 		}
 	],
+	"secrets": {
+		"required": ["SESSION_SECRET_KEY"]
+	},
 	"env": {
 		"integration": {
 			"d1_databases": [
@@ -163,7 +166,9 @@
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
-			"workers_dev": true
+			"secrets": {
+				"required": ["SESSION_SECRET_KEY"]
+			}
 		},
 		"staging": {
 			"d1_databases": [
@@ -224,7 +229,9 @@
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
-			"workers_dev": true
+			"secrets": {
+				"required": ["SESSION_SECRET_KEY"]
+			}
 		},
 		"production": {
 			"routes": [
@@ -291,7 +298,9 @@
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
-			"workers_dev": false
+			"secrets": {
+				"required": ["SESSION_SECRET_KEY"]
+			}
 		}
 	}
 }
