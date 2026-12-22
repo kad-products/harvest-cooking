@@ -166,6 +166,12 @@
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
+			"routes": [
+				{
+					"pattern": "int.harvest.cooking",
+					"custom_domain": true
+				}
+			],
 			"secrets": {
 				"required": ["SESSION_SECRET_KEY"]
 			}
@@ -229,6 +235,12 @@
 				"LOG_LEVEL": "info",
 				"LOG_LEVEL_TASK_OVERRIDE": ""
 			},
+			"routes": [
+				{
+					"pattern": "stg.harvest.cooking",
+					"custom_domain": true
+				}
+			],
 			"secrets": {
 				"required": ["SESSION_SECRET_KEY"]
 			}
