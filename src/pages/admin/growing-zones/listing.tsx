@@ -1,6 +1,5 @@
-import { Table, type TableColumn } from '@kad-products/sofrito';
+import { Link, Table, type TableColumn } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzLink } from '@/components/design-system';
 import AdminLayout from '@/layouts/admin';
 import { getGrowingZones } from '@/repositories';
 
@@ -34,7 +33,7 @@ export default async function Pages__admin__growing_zones__listing({ ctx }: Requ
 
 	return (
 		<AdminLayout ctx={ctx} currentBasePage="growing-zones" pageTitle="Growing Zones">
-			<RzLink
+			<Link
 				userPermissions={ctx.permissions}
 				requiredPermission="growing-zones:create"
 				label="New Growing Zone"

@@ -1,7 +1,6 @@
-import { Card } from '@kad-products/sofrito';
+import { Card, Link } from '@kad-products/sofrito';
 import { Suspense } from 'react';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzLink } from '@/components/design-system';
 import AppLayout from '@/layouts/app';
 import { getSeasons } from '@/repositories';
 
@@ -10,7 +9,7 @@ export default async function Pages__seasons__listing({ ctx }: RequestInfo): Pro
 	return (
 		<AppLayout currentBasePage="seasons" pageTitle="Seasons" ctx={ctx}>
 			<Suspense fallback={<div>Loading seasons...</div>}>
-				<RzLink userPermissions={ctx.permissions} requiredPermission="seasons:create" label="New Season" href="/seasons/new" />
+				<Link userPermissions={ctx.permissions} requiredPermission="seasons:create" label="New Season" href="/seasons/new" />
 				<div className="seasons-listing">
 					{seasons.map(s => {
 						return (
