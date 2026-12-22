@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
+    permissions:
+      contents: read
+      packages: read
     steps:
       # Checkout without LFS first so we can detect changed paths before
       # deciding whether to pull LFS objects.
