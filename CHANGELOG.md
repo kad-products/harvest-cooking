@@ -1,3 +1,41 @@
+## [1.75.0](https://github.com/kad-products/harvest-cooking/compare/v1.74.6...v1.75.0) (2026-12-22)
+
+### Features
+
+* bring in sofrito and add a hacktastic fix for rwsdk export handling ([573ffed](https://github.com/kad-products/harvest-cooking/commit/573ffedad241758968ffc99e918f7c28e5fde92c))
+* initial d1 migration ([4240daf](https://github.com/kad-products/harvest-cooking/commit/4240daf2ee17c02baf3ab5e4bcde5400af22cc6e))
+* move to drizzle v1 and clean up models ([ca7e5cc](https://github.com/kad-products/harvest-cooking/commit/ca7e5cc72c16337a29688ab82db1ab12973db842))
+* swap rezept for harvest in wrangler file ([e13f346](https://github.com/kad-products/harvest-cooking/commit/e13f3465e3934b62f3e306f4534ef7c1c1ad6b90))
+
+### Bug Fixes
+
+* another biome fix in husky ([db2b91b](https://github.com/kad-products/harvest-cooking/commit/db2b91b8eed49cee7126b4a06f6f1aa6307ba8ca))
+* biome fixes on generated docs files ([0b5b145](https://github.com/kad-products/harvest-cooking/commit/0b5b1455a0bf148ec99beb47744821a712c407ac))
+* change github URLs to harvest-cooking ([e04d0ec](https://github.com/kad-products/harvest-cooking/commit/e04d0ece0db665d5c56fd33314f8b6f9846c5760))
+* get biome, prettier, and knip working more betterer ([c52d4b8](https://github.com/kad-products/harvest-cooking/commit/c52d4b8dcfe31aea2305668d153adc44229a0962))
+* leave pop menu here but use sofrito internally ([06d8069](https://github.com/kad-products/harvest-cooking/commit/06d806939edc9f3d82a06af7a5b6f26ac3880f98))
+* more knip and vitest fixes ([e43e151](https://github.com/kad-products/harvest-cooking/commit/e43e151d857633b2d04d8a8208a5cc0c0a8cff85))
+* more lint staging changes ([b0b7f0e](https://github.com/kad-products/harvest-cooking/commit/b0b7f0e108b6c28656bb8f27e62ab105ea4a0a62))
+* more rezept to harvest renames in typescript findings ([c76ed05](https://github.com/kad-products/harvest-cooking/commit/c76ed0562a43fe05c40a8890ee11e3d365330b8d))
+* more test and knip cleanup items ([5e0fc50](https://github.com/kad-products/harvest-cooking/commit/5e0fc50bf1d59e4c03d61888b9fcaffd669a03aa))
+* remove all remaining non-changelog entries from rezept to harvest ([f110771](https://github.com/kad-products/harvest-cooking/commit/f1107712d05f9f0198bb7eeca3a48b8ac0058fd8))
+* remove all the rezept-core migrations to start fresh ([66a7e09](https://github.com/kad-products/harvest-cooking/commit/66a7e092f2c6f8ab1b52d54e2c51547bde9db7f9))
+* remove dialog component and use sofrito ([cd1e33c](https://github.com/kad-products/harvest-cooking/commit/cd1e33c1791f9a0a2aff2bce16ef838a970336c0))
+* remove form input components and use sofrito ([8a5fbda](https://github.com/kad-products/harvest-cooking/commit/8a5fbda59a4086737f71e3b60ba24e3af42f4600))
+* remove unused button component ([56b22f6](https://github.com/kad-products/harvest-cooking/commit/56b22f6949c187be22a945d024852caf7f5bfb9f))
+* shed can't be local ([8d45b45](https://github.com/kad-products/harvest-cooking/commit/8d45b4535e2b7a586444917d299e5e5a826baede))
+* tell knip about test worker setup ([05e4033](https://github.com/kad-products/harvest-cooking/commit/05e4033e3a79a528cc463fbe14b4133fbd828c0e))
+* update ts settings to allow vite config merging ([a8b3d05](https://github.com/kad-products/harvest-cooking/commit/a8b3d0591be8872ebc8e2e4a22a93763a4afe49d))
+* use new filtering syntax from v1 drizzle ([78d4048](https://github.com/kad-products/harvest-cooking/commit/78d4048c8b7cbb2c303d40fccddc57a154f97e9e))
+* use shed for logging, bot middleware, and headers middleware ([f141250](https://github.com/kad-products/harvest-cooking/commit/f14125040ca3d2431995fb7f9914b9ca04faf8f3))
+* use sofrito for all remaining radix references ([39897b3](https://github.com/kad-products/harvest-cooking/commit/39897b374dcc7b980d0fdc71765554c718b19f19))
+* use sofrito for all the Form component references ([872785d](https://github.com/kad-products/harvest-cooking/commit/872785da4acb3027285ecb7af34a0d2644e6d4fb))
+* wrangler needs the migration pattern ([af35b8e](https://github.com/kad-products/harvest-cooking/commit/af35b8eaac5451d71adaea924f23e2c832f3cd19))
+
+### Code Refactoring
+
+* change all the bindings references to harvest ([876825f](https://github.com/kad-products/harvest-cooking/commit/876825f5333797f8941644f79fd5340d351461f3))
+
 ## [1.74.6](https://github.com/kad-products/harvest-cooking/compare/v1.74.5...v1.74.6) (2026-08-10)
 
 ## [1.74.5](https://github.com/kad-products/harvest-cooking/compare/v1.74.4...v1.74.5) (2026-07-20)
