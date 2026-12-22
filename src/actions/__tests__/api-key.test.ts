@@ -58,7 +58,7 @@ const baseApiKeyData: Pick<ApiKeyFormInput, 'name' | 'userId' | 'permissions' | 
 const mockApiKey = {
 	id: 'mock-api-key-id',
 	...baseApiKeyData,
-	apiKey: 'rz_std_abc123',
+	apiKey: 'hv_std_abc123',
 	createdAt: new Date().toISOString(),
 	updatedAt: null,
 	deletedAt: null,
