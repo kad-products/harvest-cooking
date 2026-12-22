@@ -1,5 +1,6 @@
+import { Card } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzCard, RzLink, RzPagination } from '@/components/design-system';
+import { RzLink, RzPagination } from '@/components/design-system';
 import AppLayout from '@/layouts/app';
 import { countRecipes, getRecipes } from '@/repositories';
 
@@ -18,7 +19,7 @@ export default async function Pages__recipes__listing({ ctx, request }: RequestI
 			<div className="recipes-listing">
 				{recipes.map(r => {
 					return (
-						<RzCard
+						<Card
 							key={r.id}
 							userPermissions={ctx.permissions}
 							title={r.title}
@@ -46,7 +47,9 @@ export default async function Pages__recipes__listing({ ctx, request }: RequestI
 									requiredPermission: 'recipes:favorite',
 								},
 							]}
-						/>
+						>
+							{null}
+						</Card>
 					);
 				})}
 			</div>

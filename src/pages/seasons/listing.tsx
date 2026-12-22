@@ -1,6 +1,7 @@
+import { Card } from '@kad-products/sofrito';
 import { Suspense } from 'react';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzCard, RzLink } from '@/components/design-system';
+import { RzLink } from '@/components/design-system';
 import AppLayout from '@/layouts/app';
 import { getSeasons } from '@/repositories';
 
@@ -13,7 +14,7 @@ export default async function Pages__seasons__listing({ ctx }: RequestInfo): Pro
 				<div className="seasons-listing">
 					{seasons.map(s => {
 						return (
-							<RzCard
+							<Card
 								key={s.id}
 								title={s.name}
 								userPermissions={ctx.permissions}
@@ -24,7 +25,9 @@ export default async function Pages__seasons__listing({ ctx }: RequestInfo): Pro
 										requiredPermission: 'seasons:read',
 									},
 								]}
-							/>
+							>
+								{null}
+							</Card>
 						);
 					})}
 				</div>
