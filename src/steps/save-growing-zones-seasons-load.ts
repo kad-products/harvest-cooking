@@ -1,4 +1,5 @@
-import { RzRepositoryError, RzRepositoryErrorTypes, RzStepError } from '@/classes';
+import { NoRecordFoundError, StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
 import {
 	createIngredientSeason,
 	getIngredientSeasonsByIngredientIds,
@@ -6,13 +7,13 @@ import {
 	normalizeApostrophes,
 	updateIngredientSeason,
 } from '@/repositories';
-import type { IngredientSeasonDBRead, IngredientSeasonLoadRecord, IngredientSeasonWriteInput, RzLogger } from '@/types';
+import type { IngredientSeasonDBRead, IngredientSeasonLoadRecord, IngredientSeasonWriteInput } from '@/types';
 
 export async function saveGrowingZonesSeasonsLoad(
 	records: IngredientSeasonLoadRecord[],
 	growingZoneId: string,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<IngredientSeasonDBRead[]> {
 	logger.debug(`Processing ${records.length} ingredient season load records`);
 
@@ -30,7 +31,7 @@ export async function saveGrowingZonesSeasonsLoad(
 			const ingredientId = record.ingredientId ?? ingredientIdByName.get(normalizeApostrophes(record.ingredientName ?? ''));
 			if (!ingredientId) {
 				const identifier = record.ingredientId ?? record.ingredientName ?? '(unknown)';
-				throw new RzStepError(
+				throw new StepError(
 					422,
 					'Ingredient not found',
 					`Row ${idx + 1}: no ingredient found for identifier "${identifier}"`,
@@ -66,7 +67,7 @@ export async function saveGrowingZonesSeasonsLoad(
 				try {
 					return await updateIngredientSeason(record.id, payload, userId, logger);
 				} catch (err) {
-					if (err instanceof RzRepositoryError && err.type === RzRepositoryErrorTypes.UnexpectedRecordCount) {
+					if (err instanceof NoRecordFoundError) {
 						return createIngredientSeason({ id: record.id, ...payload }, userId, logger);
 					}
 					throw err;
@@ -77,9 +78,9 @@ export async function saveGrowingZonesSeasonsLoad(
 		logger.info(`Saved ${results.length} ingredient seasons from load`);
 		return results;
 	} catch (err) {
-		if (err instanceof RzStepError) throw err;
+		if (err instanceof StepError) throw err;
 		logger.warn(`Error saving ingredient season load: ${err}`);
-		throw new RzStepError(500, 'Failed to save ingredient seasons', `Error saving ingredient season load: ${err}`, false, err);
+		throw new StepError(500, 'Failed to save ingredient seasons', `Error saving ingredient season load: ${err}`, false, err);
 	}
 }
 
@@ -89,7 +90,7 @@ function buildPayload(
 	growingZoneId: string,
 ): IngredientSeasonWriteInput {
 	if (record.startMonth == null || record.endMonth == null) {
-		throw new RzStepError(
+		throw new StepError(
 			422,
 			'Invalid season data',
 			`Record for ingredient "${ingredientId}" is missing startMonth or endMonth`,

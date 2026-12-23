@@ -1,20 +1,21 @@
+import { InvalidUUIDError, NoRecordFoundError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { seasons } from '@/models';
-import type { RzLogger, SeasonDBRead, SeasonWithIngredients, SeasonWriteInput } from '@/types';
-import { validateUuid } from './utils';
+import type { SeasonDBRead, SeasonWithIngredients, SeasonWriteInput } from '@/types';
 
-export async function getSeasons(logger: RzLogger): Promise<SeasonDBRead[]> {
+export async function getSeasons(logger: Logger): Promise<SeasonDBRead[]> {
 	logger.debug('Fetching all seasons');
 	const allSeasons = await db.select().from(seasons).where(isNull(seasons.deletedAt));
 	logger.debug(`Fetched ${allSeasons.length} seasons`);
 	return allSeasons;
 }
 
-export async function getSeasonById(seasonId: string, logger: RzLogger): Promise<SeasonWithIngredients> {
+export async function getSeasonById(seasonId: string, logger: Logger): Promise<SeasonWithIngredients> {
 	if (!validateUuid(seasonId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [seasonId, 'Season']);
+		throw new InvalidUUIDError(seasonId, 'Season');
 	}
 
 	logger.debug(`Fetching season ${seasonId}`);
@@ -31,14 +32,14 @@ export async function getSeasonById(seasonId: string, logger: RzLogger): Promise
 	});
 
 	if (!season) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Season']);
+		throw new NoRecordFoundError('Season');
 	}
 
 	logger.debug(`Fetched season ${seasonId}`);
 	return season;
 }
 
-export async function createSeason(season: SeasonWriteInput, userId: string, logger: RzLogger): Promise<SeasonDBRead> {
+export async function createSeason(season: SeasonWriteInput, userId: string, logger: Logger): Promise<SeasonDBRead> {
 	logger.debug('Creating season');
 
 	const createdSeasons = await db
@@ -54,9 +55,9 @@ export async function createSeason(season: SeasonWriteInput, userId: string, log
 	return result;
 }
 
-export async function deleteSeason(seasonId: string, actingUserId: string, logger: RzLogger): Promise<SeasonDBRead> {
+export async function deleteSeason(seasonId: string, actingUserId: string, logger: Logger): Promise<SeasonDBRead> {
 	if (!validateUuid(seasonId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [seasonId, 'Season']);
+		throw new InvalidUUIDError(seasonId, 'Season');
 	}
 
 	logger.debug(`Deleting season ${seasonId}`);
@@ -67,7 +68,7 @@ export async function deleteSeason(seasonId: string, actingUserId: string, logge
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'Season']);
+		throw new NoRecordFoundError('Season');
 	}
 
 	logger.info(`Deleted season ${seasonId}`);
@@ -78,7 +79,7 @@ export async function updateSeason(
 	seasonId: string,
 	seasonData: SeasonWriteInput,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<SeasonDBRead> {
 	logger.debug(`Updating season ${seasonId}`);
 
@@ -93,7 +94,7 @@ export async function updateSeason(
 		.returning();
 
 	if (updatedSeasons.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedSeasons.length, 1, 'Season']);
+		throw new NoRecordFoundError('Season');
 	}
 	logger.info(`Updated season ${seasonId}`);
 	return updatedSeasons[0];

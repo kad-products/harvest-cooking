@@ -1,18 +1,17 @@
 'use client';
-import { DropdownMenu, HamburgerMenuIcon } from '@kad-products/sofrito';
-import type { Permission, RzLink as RzLinkType } from '@/types';
-import RzLink from '../link/RzLink';
+import { DropdownMenu, HamburgerMenuIcon, Link, type LinkItem } from '@kad-products/sofrito';
+import type { Permission } from '@/types';
 import styleClasses from './rz-pop-menu.module.css';
 
 export default function RzPopMenu({
 	items,
 	userPermissions,
 }: {
-	items: RzLinkType[];
+	items: LinkItem[];
 	userPermissions: Permission[];
 }): React.ReactNode {
 	const permittedItems = items.filter(i => {
-		if (i.requiredPermission && !userPermissions?.includes(i.requiredPermission)) {
+		if (i.requiredPermission && !userPermissions?.includes(i.requiredPermission as Permission)) {
 			return false;
 		}
 		return true;
@@ -24,7 +23,7 @@ export default function RzPopMenu({
 
 	return (
 		<DropdownMenu.Root>
-			<DropdownMenu.Trigger className={styleClasses.rzPopMenu} asChild>
+			<DropdownMenu.Trigger className={styleClasses.hvstPopMenu} asChild>
 				<button type="button" aria-label="Menu Label">
 					<HamburgerMenuIcon />
 				</button>
@@ -36,7 +35,7 @@ export default function RzPopMenu({
 						const { key, ...rest } = i;
 						return (
 							<DropdownMenu.Item key={i.href} asChild>
-								<RzLink userPermissions={userPermissions} {...rest} />
+								<Link userPermissions={userPermissions} {...rest} />
 							</DropdownMenu.Item>
 						);
 					})}

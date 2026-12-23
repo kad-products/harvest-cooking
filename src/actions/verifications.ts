@@ -1,10 +1,12 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { verifyIngredient, verifyIngredientSeason } from '@/repositories';
 import { verificationsSchemas } from '@/schemas';
-import type { ActionState, VerificationDBRead, VerificationFormInput } from '@/types';
-import { errorResponse, successResponse } from './utils';
+import type { VerificationDBRead, VerificationFormInput } from '@/types';
 
 export const saveVerification = serverAction([
 	requireAuthentication,
@@ -29,26 +31,22 @@ export async function _saveVerification(formData: VerificationFormInput): Promis
 	try {
 		const parsed = verificationsSchemas.form.safeParse(formData);
 		if (!parsed.success) {
-			return errorResponse<VerificationDBRead>(parsed.error.flatten().fieldErrors, 400);
+			return actionFailure<VerificationDBRead>(parsed.error, 'Validation failed', false);
 		}
 		if (parsed.data.id) {
 			requestInfo.ctx.logger.error('Updating existing verifications is not implemented yet');
-			return errorResponse<VerificationDBRead>(
-				`Updating existing verifications is not implemented yet`,
-				400,
-				'Request included ID which indicates updating an existing verification which has not been implemented yet',
-			);
+			return actionFailure<VerificationDBRead>([
+				{ severity: 'error', message: 'Updating existing verifications is not implemented yet' },
+			]);
 		} else {
 			if (parsed.data.ingredientSeasonId) {
 				if (!parsed.data.ingredientId) {
 					requestInfo.ctx.logger.error(
 						`Ingredient Season ID ${parsed.data.ingredientSeasonId} provided but no Ingredient ID, both must be present for an ingredient season verification`,
 					);
-					return errorResponse<VerificationDBRead>(
-						`Request to verify season ingredient must also include parent ingredient ID`,
-						400,
-						'Request to verify season ingredient must also include parent ingredient ID',
-					);
+					return actionFailure<VerificationDBRead>([
+						{ severity: 'error', message: 'Request to verify season ingredient must also include parent ingredient ID' },
+					]);
 				}
 				const ingredientSeasonVerification = await verifyIngredientSeason(
 					parsed.data.ingredientSeasonId,
@@ -56,20 +54,18 @@ export async function _saveVerification(formData: VerificationFormInput): Promis
 					userId,
 					requestInfo.ctx.logger,
 				);
-				return successResponse<VerificationDBRead>(ingredientSeasonVerification.verification);
+				return actionSuccess<VerificationDBRead>(ingredientSeasonVerification.verification);
 			} else if (parsed.data.ingredientId) {
 				const ingredientVerification = await verifyIngredient(parsed.data.ingredientId, userId, requestInfo.ctx.logger);
-				return successResponse<VerificationDBRead>(ingredientVerification.verification);
+				return actionSuccess<VerificationDBRead>(ingredientVerification.verification);
 			}
 		}
 		requestInfo.ctx.logger.error('Request did not include ingredientId or ingredientSeasonId');
-		return errorResponse<VerificationDBRead>(
-			`Request must include ingredientId or ingredientSeasonId`,
-			400,
-			'Request did not include ingredientId or ingredientSeasonId',
-		);
+		return actionFailure<VerificationDBRead>([
+			{ severity: 'error', message: 'Request must include ingredientId or ingredientSeasonId' },
+		]);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to save verification', { error });
-		return errorResponse<VerificationDBRead>(error, 500, 'Failed to save verification');
+		return actionFailure<VerificationDBRead>(error, 'Failed to save verification', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

@@ -1,10 +1,12 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
+import type { ActionState } from '@kad-products/shed/response';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
-import { sessions } from '@/durable-objects';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { permissionsOverrideSchemas } from '@/schemas';
-import type { ActionState, Permission } from '@/types';
-import { errorResponse, successResponse } from './utils';
+import type { Permission, Session } from '@/types';
 
 export const savePermissionsOverride = serverAction([
 	requireAuthentication,
@@ -22,7 +24,7 @@ export const clearPermissionsOverride = serverAction([
  * @private - exported for testing only, do not use directly
  */
 export async function _savePermissionsOverride(formData: { permissions: Permission[] }): Promise<ActionState<Permission[]>> {
-	const { ctx, response } = requestInfo;
+	const { ctx, response, request } = requestInfo;
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication in serverAction chain
 	const userId = ctx.user!.id;
 
@@ -31,24 +33,28 @@ export async function _savePermissionsOverride(formData: { permissions: Permissi
 	const parsed = permissionsOverrideSchemas.form.safeParse(formData);
 
 	if (parsed.error) {
-		return errorResponse<Permission[]>(parsed.error.flatten().fieldErrors, 400);
+		return actionFailure<Permission[]>(parsed.error, 'Validation failed', false);
 	}
 
 	try {
-		const currentSessionData = await sessions.load(requestInfo.request);
+		const currentSessionData = await loadSessionFromRequest<Session>(env, request, response.headers);
 		if (!currentSessionData) {
-			return errorResponse('No active session', 400);
+			return actionFailure<Permission[]>([{ severity: 'error', message: 'No active session' }]);
 		}
-		await sessions.save(response.headers, {
+		await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, {
 			...currentSessionData,
 			permissionsOverride: parsed.data.permissions,
 		});
 		requestInfo.ctx.logger.info('Permissions override saved', { userId, permissions: parsed.data });
 
-		return successResponse<Permission[]>(parsed.data.permissions, 200);
+		return actionSuccess<Permission[]>(parsed.data.permissions);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to save permissions override', { error });
-		return errorResponse<Permission[]>(error, 400, 'Failed to save permissions override');
+		return actionFailure<Permission[]>(
+			error,
+			'Failed to save permissions override',
+			env.KAD_PRODUCTS_ENVIRONMENT !== 'production',
+		);
 	}
 }
 
@@ -56,24 +62,28 @@ export async function _savePermissionsOverride(formData: { permissions: Permissi
  * @private - exported for testing only, do not use directly
  */
 export async function _clearPermissionsOverride(): Promise<ActionState<Permission[]>> {
-	const { ctx, response } = requestInfo;
+	const { ctx, response, request } = requestInfo;
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication in serverAction chain
 	const userId = ctx.user!.id;
 
 	try {
-		const currentSessionData = await sessions.load(requestInfo.request);
+		const currentSessionData = await loadSessionFromRequest<Session>(env, request, response.headers);
 		// this really should never be possible since the session middleware will generate a session if one doesn't exist, but we'll check to satisfy TypeScript and just return a 400 if it somehow happens
 		if (!currentSessionData) {
-			return errorResponse('No active session', 400);
+			return actionFailure<Permission[]>([{ severity: 'error', message: 'No active session' }]);
 		}
 		const { permissionsOverride, ...restSessionData } = currentSessionData;
 
-		await sessions.save(response.headers, restSessionData);
+		await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, restSessionData);
 		requestInfo.ctx.logger.info('Permissions override cleared', { userId });
 
-		return successResponse<Permission[]>(ctx.permissions, 200);
+		return actionSuccess<Permission[]>(ctx.permissions);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to clear permissions override', { error });
-		return errorResponse<Permission[]>(error, 400, 'Failed to clear permissions override');
+		return actionFailure<Permission[]>(
+			error,
+			'Failed to clear permissions override',
+			env.KAD_PRODUCTS_ENVIRONMENT !== 'production',
+		);
 	}
 }

@@ -1,6 +1,6 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { describe, expect, it } from 'vitest';
-import { RzStepError } from '@/classes';
 import { transformScrapeToRecipe } from '@/steps';
 import type { RecipeScrapeSource } from '@/types';
 
@@ -194,13 +194,13 @@ describe('transformScrapeToRecipe', () => {
 		expect(result.sections[0].cookingMethods).toEqual([{ name: 'Standard', order: 0, instructions: [] }]);
 	});
 
-	it('throws RzStepError 400 when recipeInstructions is a non-array object', async () => {
+	it('throws StepError 400 when recipeInstructions is a non-array object', async () => {
 		await expect(
 			transformScrapeToRecipe(payload({ ...baseRecipe, recipeInstructions: { type: 'unexpected' } }), logger),
 		).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError 400 when a HowToStep item has no text field', async () => {
+	it('throws StepError 400 when a HowToStep item has no text field', async () => {
 		await expect(
 			transformScrapeToRecipe(payload({ ...baseRecipe, recipeInstructions: [{ '@type': 'HowToStep' }] }), logger),
 		).rejects.toMatchObject({ code: 400 });
@@ -226,31 +226,88 @@ describe('transformScrapeToRecipe', () => {
 		expect(result.prepTime).toBe(expected);
 	});
 
+	it('returns undefined prepTime when duration string is empty', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, prepTime: '' }), logger);
+		expect(result.prepTime).toBeUndefined();
+	});
+
+	it('returns undefined prepTime when duration string does not match ISO 8601 pattern', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, prepTime: 'P1D' }), logger);
+		expect(result.prepTime).toBeUndefined();
+	});
+
+	it('returns undefined prepTime when duration resolves to zero minutes', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, prepTime: 'PT0M' }), logger);
+		expect(result.prepTime).toBeUndefined();
+	});
+
 	it('parses servings from a string with trailing text', async () => {
 		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, recipeYield: '6 servings' }), logger);
 
 		expect(result.servings).toBe(6);
 	});
 
-	it('throws RzStepError 400 when no Recipe node is found in the payload', async () => {
+	it('returns undefined servings when recipeYield is non-numeric text', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, recipeYield: 'serves about six' }), logger);
+
+		expect(result.servings).toBeUndefined();
+	});
+
+	it('throws StepError 400 when an instruction array item is neither a string nor an object', async () => {
+		await expect(transformScrapeToRecipe(payload({ ...baseRecipe, recipeInstructions: [42] }), logger)).rejects.toMatchObject({
+			code: 400,
+		});
+	});
+
+	it('uses Method N fallback when a HowToSection has no string name', async () => {
+		const result = await transformScrapeToRecipe(
+			payload({
+				...baseRecipe,
+				recipeInstructions: [
+					{
+						'@type': 'HowToSection',
+						name: 42,
+						itemListElement: [{ '@type': 'HowToStep', text: 'Do the thing.' }],
+					},
+				],
+			}),
+			logger,
+		);
+
+		expect(result.sections[0].cookingMethods[0].name).toBe('Method 1');
+	});
+
+	it('uses empty instructions when a HowToSection has no itemListElement', async () => {
+		const result = await transformScrapeToRecipe(
+			payload({
+				...baseRecipe,
+				recipeInstructions: [{ '@type': 'HowToSection', name: 'Prep' }],
+			}),
+			logger,
+		);
+
+		expect(result.sections[0].cookingMethods[0].instructions).toEqual([]);
+	});
+
+	it('throws StepError 400 when no Recipe node is found in the payload', async () => {
 		const noRecipePayload: RecipeScrapeSource = {
 			url: 'https://example.com',
 			jsonld: [{ '@type': 'WebPage', name: 'Not a recipe' }],
 		};
 
-		await expect(transformScrapeToRecipe(noRecipePayload, logger)).rejects.toThrow(RzStepError);
+		await expect(transformScrapeToRecipe(noRecipePayload, logger)).rejects.toThrow(StepError);
 		await expect(transformScrapeToRecipe(noRecipePayload, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError 400 when the recipe node has no name', async () => {
+	it('throws StepError 400 when the recipe node has no name', async () => {
 		const { name: _, ...noName } = baseRecipe;
 
-		await expect(transformScrapeToRecipe(payload(noName), logger)).rejects.toThrow(RzStepError);
+		await expect(transformScrapeToRecipe(payload(noName), logger)).rejects.toThrow(StepError);
 		await expect(transformScrapeToRecipe(payload(noName), logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError 400 when the recipe name is not a string', async () => {
-		await expect(transformScrapeToRecipe(payload({ ...baseRecipe, name: 42 }), logger)).rejects.toThrow(RzStepError);
+	it('throws StepError 400 when the recipe name is not a string', async () => {
+		await expect(transformScrapeToRecipe(payload({ ...baseRecipe, name: 42 }), logger)).rejects.toThrow(StepError);
 	});
 
 	describe('cover image extraction', () => {

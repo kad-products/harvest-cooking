@@ -1,5 +1,5 @@
+import { AccessError } from '@kad-products/shed/errors';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzAccessError } from '@/classes';
 
 const mockRequestInfo = {
 	ctx: {
@@ -28,17 +28,17 @@ describe('requireAuthentication', () => {
 		expect(requireAuthentication()).toBeUndefined();
 	});
 
-	it('throws RzAccessError 401 when user is null', () => {
+	it('throws AccessError 401 when user is null', () => {
 		mockRequestInfo.ctx.user = null;
 
-		expect(() => requireAuthentication()).toThrow(RzAccessError);
+		expect(() => requireAuthentication()).toThrow(AccessError);
 		expect(() => requireAuthentication()).toThrow(expect.objectContaining({ code: 401 }));
 	});
 
-	it('throws RzAccessError 401 when user is undefined', () => {
+	it('throws AccessError 401 when user is undefined', () => {
 		mockRequestInfo.ctx.user = undefined as any;
 
-		expect(() => requireAuthentication()).toThrow(RzAccessError);
+		expect(() => requireAuthentication()).toThrow(AccessError);
 		expect(() => requireAuthentication()).toThrow(expect.objectContaining({ code: 401 }));
 	});
 });

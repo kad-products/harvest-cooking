@@ -1,15 +1,16 @@
+import { InvalidUUIDError, NoRecordFoundError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { recipeUploads } from '@/models';
-import type { RecipeUploadDBRead, RecipeUploadWriteInput, RzLogger } from '@/types';
-import { validateUuid } from './utils';
+import type { RecipeUploadDBRead, RecipeUploadWriteInput } from '@/types';
 
 export async function createRecipeUpload(
 	recipeUpload: RecipeUploadWriteInput,
 	userId: string,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeUploadDBRead> {
 	logger.debug('Creating recipe upload');
 
@@ -27,7 +28,7 @@ export async function createRecipeUpload(
 	return result;
 }
 
-export async function getRecipeUploads(userId: string, logger: RzLogger): Promise<RecipeUploadDBRead[]> {
+export async function getRecipeUploads(userId: string, logger: Logger): Promise<RecipeUploadDBRead[]> {
 	logger.debug(`Fetching recipe uploads for user ${userId}`);
 	const results = await db
 		.select()
@@ -37,9 +38,9 @@ export async function getRecipeUploads(userId: string, logger: RzLogger): Promis
 	return results;
 }
 
-export async function getRecipeUploadById(recipeUploadId: string, logger: RzLogger): Promise<RecipeUploadDBRead> {
+export async function getRecipeUploadById(recipeUploadId: string, logger: Logger): Promise<RecipeUploadDBRead> {
 	if (!validateUuid(recipeUploadId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeUploadId, 'RecipeUpload']);
+		throw new InvalidUUIDError(recipeUploadId, 'RecipeUpload');
 	}
 
 	logger.debug(`Fetching recipe upload ${recipeUploadId}`);
@@ -49,7 +50,7 @@ export async function getRecipeUploadById(recipeUploadId: string, logger: RzLogg
 		.where(and(eq(recipeUploads.id, recipeUploadId), isNull(recipeUploads.deletedAt)));
 
 	if (matchedRecipeUploads.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [matchedRecipeUploads.length, 1, 'RecipeUpload']);
+		throw new NoRecordFoundError('RecipeUpload');
 	}
 
 	return matchedRecipeUploads[0];

@@ -104,9 +104,7 @@ describe('ingredients repository', () => {
 		});
 
 		it('throws when ingredient does not exist', async () => {
-			await expect(getIngredientById(crypto.randomUUID(), logger)).rejects.toThrow(
-				'Expected 1 Ingredient record(s), but found 0',
-			);
+			await expect(getIngredientById(crypto.randomUUID(), logger)).rejects.toThrow('Ingredient not found');
 		});
 
 		it('throws when id is not a valid UUID', async () => {
@@ -299,9 +297,7 @@ describe('ingredients repository', () => {
 		});
 
 		it('throws when ingredient does not exist', async () => {
-			await expect(updateIngredient(randomUUID(), { name: 'Ghost' }, testUserId, logger)).rejects.toThrow(
-				'Expected 1 Ingredient record(s), but found 0',
-			);
+			await expect(updateIngredient(randomUUID(), { name: 'Ghost' }, testUserId, logger)).rejects.toThrow('Ingredient not found');
 		});
 
 		it('does not affect other ingredients', async () => {

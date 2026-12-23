@@ -99,7 +99,7 @@ describe('updateRecipeScrapeStatus', () => {
 	it('throws when id does not exist', async () => {
 		const nonExistentId = crypto.randomUUID();
 		await expect(updateRecipeScrapeStatus(nonExistentId, 'TRANSFORMED', 'text', userId, logger)).rejects.toThrow(
-			'Expected 1 RecipeScrape record(s), but found 0',
+			'RecipeScrape not found',
 		);
 	});
 
@@ -170,9 +170,7 @@ describe('linkRecipeScrapeToRecipe', () => {
 
 	it('throws when scrape does not exist', async () => {
 		const nonExistentId = crypto.randomUUID();
-		await expect(linkRecipeScrapeToRecipe(nonExistentId, recipeId, userId, logger)).rejects.toThrow(
-			'Expected 1 RecipeScrape record(s), but found 0',
-		);
+		await expect(linkRecipeScrapeToRecipe(nonExistentId, recipeId, userId, logger)).rejects.toThrow('RecipeScrape not found');
 	});
 });
 
@@ -276,7 +274,7 @@ describe('getRecipeScrapeById', () => {
 
 	it('throws when id does not exist', async () => {
 		const nonExistentId = crypto.randomUUID();
-		await expect(getRecipeScrapeById(nonExistentId, logger)).rejects.toThrow('Expected 1 RecipeScrape record(s), but found 0');
+		await expect(getRecipeScrapeById(nonExistentId, logger)).rejects.toThrow('RecipeScrape not found');
 	});
 });
 

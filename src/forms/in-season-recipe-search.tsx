@@ -1,9 +1,11 @@
 'use client';
+import type { ActionState } from '@kad-products/shed/response';
+import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { submitRecipeSearch } from '@/actions/submit-recipe-search';
 import { inSeasonRecipeSearchSchemas } from '@/schemas';
-import type { ActionState, InSeasonRecipeSearchFormInput, RecipeDBRead } from '@/types';
+import type { InSeasonRecipeSearchFormInput, RecipeDBRead } from '@/types';
 import { useAppForm } from './setup/context';
 import { FormDevtools } from './setup/FormDevtools';
 
@@ -30,16 +32,18 @@ export default function InSeasonRecipeSearchForm({
 		onSubmit: async ({ value }: { value: InSeasonRecipeSearchFormInput }): Promise<void> => {
 			const state = await submitRecipeSearch(value);
 			setFormState(state);
-			if (state.success && state.data) {
+			if ('data' in state) {
 				setResults(state.data);
 			}
 		},
 	});
 
+	const formErrors = formState ? toFormErrors(formState) : undefined;
+
 	return (
 		<>
 			<Form.Root
-				className="rz-form"
+				className="hvst-form"
 				onSubmit={(e: React.FormEvent): void => {
 					e.preventDefault();
 					e.stopPropagation();
@@ -54,8 +58,8 @@ export default function InSeasonRecipeSearchForm({
 					{(field): React.ReactNode => <field.SelectInput label="Month" options={monthOptions} required />}
 				</form.AppField>
 				{/* biome-ignore-end lint/nursery/useExplicitType: TanStack Form field render prop — parameter type is a deep internal generic impractical to annotate */}
-				{formState?.errors?._form && <p className="error">{formState.errors._form[0]}</p>}
-				{formState?.success && <p className="success">Search performed.</p>}
+				{formErrors?.form && <p className="error">{formErrors.form}</p>}
+				{formState && 'data' in formState && <p className="success">Search performed.</p>}
 				<form.AppForm>
 					<form.SubmitButton label="Search recipes" />
 				</form.AppForm>

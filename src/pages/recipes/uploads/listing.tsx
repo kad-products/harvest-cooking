@@ -1,5 +1,5 @@
+import { Link } from '@kad-products/sofrito';
 import type { RequestInfo } from 'rwsdk/worker';
-import { RzLink } from '@/components/design-system';
 import RecipeUploadTable from '@/components/tables/RecipeUploadsTable';
 import AppLayout from '@/layouts/app';
 import { getRecipeUploads } from '@/repositories';
@@ -9,7 +9,7 @@ export default async function Pages__recipes__uploads__listing({ ctx }: RequestI
 	const recipeUploads = userId ? await getRecipeUploads(userId, ctx.logger) : [];
 	return (
 		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx} leftNav="recipes">
-			<RzLink
+			<Link
 				userPermissions={ctx.permissions}
 				requiredPermission="recipes:upload"
 				label="Upload Recipe"

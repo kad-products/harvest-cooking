@@ -352,7 +352,7 @@ describe('ingredient seasons repository', () => {
 					testUserId,
 					logger,
 				),
-			).rejects.toThrow('Expected 1 Ingredient Season record(s), but found 0');
+			).rejects.toThrow('Ingredient Season not found');
 		});
 
 		it('does not affect other seasons', async () => {
@@ -442,7 +442,7 @@ describe('ingredient seasons repository', () => {
 
 		it('throws UnexpectedRecordCount for a valid UUID that does not exist', async () => {
 			await expect(deleteIngredientSeason(crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 Ingredient Season record(s), but found 0',
+				'Ingredient Season not found',
 			);
 		});
 

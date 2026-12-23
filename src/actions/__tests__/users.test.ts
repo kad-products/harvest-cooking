@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
@@ -15,7 +15,7 @@ vi.mock('cloudflare:workers', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -58,30 +58,33 @@ describe('_saveUser', () => {
 			'test-user-id',
 			expect.anything(),
 		);
-		expect(result.success).toBe(true);
+		expect(result).toHaveProperty('data');
 	});
 
 	it('returns field errors when id is invalid', async () => {
 		const result = await _saveUser({ ...validInput, id: 'not-a-uuid' });
 
-		expect(result.success).toBe(false);
-		expect(result.errors?.id).toBeDefined();
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.fields.id).toBeDefined();
 		expect(updateUser).not.toHaveBeenCalled();
 	});
 
 	it('returns field errors when role is invalid', async () => {
 		const result = await _saveUser({ ...validInput, role: 'SUPERUSER' as UserAdminEditInput['role'] });
 
-		expect(result.success).toBe(false);
-		expect(result.errors?.role).toBeDefined();
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.fields.role).toBeDefined();
 		expect(updateUser).not.toHaveBeenCalled();
 	});
 
 	it('returns field errors when username is empty', async () => {
 		const result = await _saveUser({ ...validInput, username: '' });
 
-		expect(result.success).toBe(false);
-		expect(result.errors?.username).toBeDefined();
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.fields.username).toBeDefined();
 		expect(updateUser).not.toHaveBeenCalled();
 	});
 
@@ -90,19 +93,19 @@ describe('_saveUser', () => {
 
 		const result = await _saveUser(validInput);
 
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(400);
-		expect(result.errors?.username?.[0]).toBe('Username is already taken');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.fields.username).toBe('Username is already taken');
 	});
 
-	it('returns 500 error in dev when repository throws unexpectedly', async () => {
+	it('returns error in dev when repository throws unexpectedly', async () => {
 		vi.mocked(updateUser).mockRejectedValue(new Error('DB error'));
 
 		const result = await _saveUser(validInput);
 
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(500);
-		expect(result.errors?._form?.[0]).toContain('DB error');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to save user');
 	});
 
 	it('returns generic message in production when repository throws unexpectedly', async () => {
@@ -111,7 +114,8 @@ describe('_saveUser', () => {
 
 		const result = await _saveUser(validInput);
 
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toBe('Failed to save user');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to save user');
 	});
 });

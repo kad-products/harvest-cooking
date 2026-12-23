@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
-import { RzStepError } from '@/classes';
-import type { RecipeScrapeDBRead, RecipeScrapeDBReadEnriched, RzLogger } from '@/types';
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
+import type { RecipeScrapeDBRead, RecipeScrapeDBReadEnriched } from '@/types';
 
 type R2Structure =
 	| {
@@ -11,7 +12,7 @@ type R2Structure =
 
 export async function enrichScrapeWithFullObj(
 	scrapes: RecipeScrapeDBRead[],
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeScrapeDBReadEnriched[]> {
 	return await Promise.all(
 		scrapes.map(async scrape => {
@@ -19,7 +20,7 @@ export async function enrichScrapeWithFullObj(
 				const object = await env.R2_HARVEST_RECIPE_SCRAPES.get(scrape.id);
 				const source: R2Structure = await object?.json();
 				if (!source) {
-					throw new RzStepError(400, 'No source R2 object found', `R2 object ${scrape.id} is either not found or stored empty`);
+					throw new StepError(400, 'No source R2 object found', `R2 object ${scrape.id} is either not found or stored empty`);
 				}
 				return { ...scrape, source };
 			} catch (deleteErr) {

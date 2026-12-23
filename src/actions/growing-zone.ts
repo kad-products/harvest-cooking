@@ -1,10 +1,12 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createGrowingZone, updateGrowingZone } from '@/repositories';
 import { growingZonesSchemas } from '@/schemas';
-import type { ActionState, GrowingZoneDBRead, GrowingZoneFormInput } from '@/types';
-import { errorResponse, successResponse } from './utils';
+import type { GrowingZoneDBRead, GrowingZoneFormInput } from '@/types';
 
 export const saveGrowingZone = serverAction([
 	requireAuthentication,
@@ -25,16 +27,16 @@ export async function _saveGrowingZone(formData: GrowingZoneFormInput): Promise<
 	try {
 		const parsed = growingZonesSchemas.form.safeParse(formData);
 		if (!parsed.success) {
-			return errorResponse<GrowingZoneDBRead>(parsed.error.flatten().fieldErrors, 400);
+			return actionFailure<GrowingZoneDBRead>(parsed.error, 'Validation failed', false);
 		}
 		if (parsed.data.id) {
 			const updatedGrowingZone = await updateGrowingZone(parsed.data.id, parsed.data, userId, requestInfo.ctx.logger);
-			return successResponse<GrowingZoneDBRead>(updatedGrowingZone);
+			return actionSuccess<GrowingZoneDBRead>(updatedGrowingZone);
 		}
 		const createdGrowingZone = await createGrowingZone(parsed.data, userId, requestInfo.ctx.logger);
-		return successResponse<GrowingZoneDBRead>(createdGrowingZone);
+		return actionSuccess<GrowingZoneDBRead>(createdGrowingZone);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to save growing zone', { error });
-		return errorResponse<GrowingZoneDBRead>(error, 500, 'Failed to save growing zone');
+		return actionFailure<GrowingZoneDBRead>(error, 'Failed to save growing zone', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

@@ -291,9 +291,7 @@ describe('deleteCredential', () => {
 
 	it('throws when credential does not exist', async () => {
 		const randomId = crypto.randomUUID();
-		await expect(deleteCredential(randomId, 'some-user-id', logger)).rejects.toThrow(
-			'Expected 1 Credential record(s), but found 0',
-		);
+		await expect(deleteCredential(randomId, 'some-user-id', logger)).rejects.toThrow('Credential not found');
 	});
 
 	it('throws when id is not a valid uuid', async () => {
@@ -383,9 +381,7 @@ describe('updateCredentialCounter', () => {
 	it('throws when updating non-existent credential', async () => {
 		const nonexistentId = randomUUID();
 
-		await expect(updateCredentialCounter(nonexistentId, 5, 'some-user-id', logger)).rejects.toThrow(
-			'Expected 1 Credential record(s), but found 0',
-		);
+		await expect(updateCredentialCounter(nonexistentId, 5, 'some-user-id', logger)).rejects.toThrow('Credential not found');
 	});
 });
 

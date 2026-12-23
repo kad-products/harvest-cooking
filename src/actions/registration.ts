@@ -1,12 +1,15 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
+import type { ActionState } from '@kad-products/shed/response';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { generateRegistrationOptions, type RegistrationResponseJSON, verifyRegistrationResponse } from '@simplewebauthn/server';
 import { requestInfo } from 'rwsdk/worker';
 import { UAParser as uap } from 'ua-parser-js';
-import { sessions } from '@/durable-objects';
 import { createCredential, createUser } from '@/repositories';
 import { usersSchemas } from '@/schemas';
-import type { ActionState } from '@/types';
-import { errorResponse, getWebAuthnConfig, successResponse } from './utils';
+import type { Session } from '@/types';
+import { getWebAuthnConfig } from './webauthn';
 
 // No serverAction() wrapper — these functions have no meaningful interruptors. See src/actions/readme.md.
 
@@ -15,12 +18,12 @@ export async function startPasskeyRegistration(username: string): Promise<Action
 
 	const parsed = usersSchemas.form.safeParse({ username });
 	if (!parsed.success) {
-		return errorResponse(parsed.error.flatten().fieldErrors, 400);
+		return actionFailure(parsed.error, 'Validation failed', false);
 	}
 
 	try {
 		const { rpName, rpID } = getWebAuthnConfig(requestInfo.request);
-		const { response } = requestInfo;
+		const { ctx, response, request } = requestInfo;
 
 		const options = await generateRegistrationOptions({
 			rpName,
@@ -34,11 +37,13 @@ export async function startPasskeyRegistration(username: string): Promise<Action
 			},
 		});
 
-		await sessions.save(response.headers, { challenge: options.challenge });
+		await saveSession<Session>(env, request.url, ctx.session?.sessionId ?? null, response.headers, {
+			challenge: options.challenge,
+		});
 
-		return successResponse(options);
+		return actionSuccess(options);
 	} catch (err) {
-		return errorResponse(err, 500, 'Failed to start passkey registration');
+		return actionFailure(err, 'Failed to start passkey registration', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }
 
@@ -46,14 +51,14 @@ export async function finishPasskeyRegistration(
 	username: string,
 	registration: RegistrationResponseJSON,
 ): Promise<ActionState<boolean>> {
-	const { request, response } = requestInfo;
+	const { ctx, request, response } = requestInfo;
 	const { origin } = getWebAuthnConfig(requestInfo.request);
 
-	const session = await sessions.load(request);
+	const session = await loadSessionFromRequest<Session>(env, request, response.headers);
 	const challenge = session?.challenge;
 
 	if (!challenge) {
-		return errorResponse('No challenge found in session', 400);
+		return actionFailure([{ severity: 'error', message: 'No challenge found in session' }]);
 	}
 
 	const verification = await verifyRegistrationResponse({
@@ -64,14 +69,14 @@ export async function finishPasskeyRegistration(
 	});
 
 	if (!verification.verified || !verification.registrationInfo) {
-		return errorResponse('Invalid passkey registration', 400);
+		return actionFailure([{ severity: 'error', message: 'Invalid passkey registration' }]);
 	}
 
-	await sessions.save(response.headers, { challenge: null });
+	await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, { challenge: null });
 
 	const userParsed = usersSchemas.form.safeParse({ username });
 	if (!userParsed.success) {
-		return errorResponse(userParsed.error.flatten().fieldErrors, 400);
+		return actionFailure(userParsed.error, 'Validation failed', false);
 	}
 
 	const user = await createUser(userParsed.data.username, null, requestInfo.ctx.logger);
@@ -88,7 +93,7 @@ export async function finishPasskeyRegistration(
 		requestInfo.ctx.logger,
 	);
 
-	return successResponse(true);
+	return actionSuccess(true);
 }
 
 function deviceNameFromUA(uaString: string): string {

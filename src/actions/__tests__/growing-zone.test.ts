@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
@@ -17,7 +17,7 @@ vi.mock('cloudflare:workers', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -90,7 +90,7 @@ describe('saveGrowingZone', () => {
 		it('creates a zone with valid data', async () => {
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createGrowingZone).toHaveBeenCalledTimes(1);
 			expect(createGrowingZone).toHaveBeenCalledWith(
 				expect.objectContaining({ code: 'us_pacific_coast', name: 'US Pacific Coast' }),
@@ -102,7 +102,8 @@ describe('saveGrowingZone', () => {
 		it('returns the created zone', async () => {
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toEqual(MOCK_ZONE);
 		});
 
@@ -117,7 +118,7 @@ describe('saveGrowingZone', () => {
 			const zoneId = randomUUID();
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, id: zoneId });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(updateGrowingZone).toHaveBeenCalledTimes(1);
 			expect(updateGrowingZone).toHaveBeenCalledWith(
 				zoneId,
@@ -138,67 +139,69 @@ describe('saveGrowingZone', () => {
 			const { code: _omit, ...data } = VALID_FORM_DATA;
 			const result = await _saveGrowingZone(data as never);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.code).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.code).toBeDefined();
 			expect(createGrowingZone).not.toHaveBeenCalled();
 		});
 
 		it('returns error when code contains uppercase letters', async () => {
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, code: 'US_Pacific' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.code).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.code).toBeDefined();
 			expect(createGrowingZone).not.toHaveBeenCalled();
 		});
 
 		it('returns error when code contains digits', async () => {
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, code: 'zone1' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.code).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.code).toBeDefined();
 		});
 
 		it('returns error when code contains hyphens', async () => {
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, code: 'us-west' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.code).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.code).toBeDefined();
 		});
 
 		it('returns error when code is empty', async () => {
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, code: '' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.code).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.code).toBeDefined();
 		});
 
 		it('returns error when name is missing', async () => {
 			const { name: _omit, ...data } = VALID_FORM_DATA;
 			const result = await _saveGrowingZone(data as never);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.name).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.name).toBeDefined();
 			expect(createGrowingZone).not.toHaveBeenCalled();
 		});
 
 		it('returns error when name is empty', async () => {
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, name: '' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.name).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.name).toBeDefined();
 		});
 
 		it('returns error when provided id is not a valid UUID', async () => {
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, id: 'not-a-uuid' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.id).toBeDefined();
-		});
-
-		it('returns 400 code on validation error', async () => {
-			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, code: '' });
-
-			expect(result.code).toBe(400);
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.id).toBeDefined();
 		});
 	});
 
@@ -208,8 +211,9 @@ describe('saveGrowingZone', () => {
 
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('returns error response when updateGrowingZone throws', async () => {
@@ -217,25 +221,19 @@ describe('saveGrowingZone', () => {
 
 			const result = await _saveGrowingZone({ ...VALID_FORM_DATA, id: randomUUID() });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
-		it('returns 500 code when repository throws', async () => {
-			vi.mocked(createGrowingZone).mockRejectedValueOnce(new Error('DB error'));
-
-			const result = await _saveGrowingZone(VALID_FORM_DATA);
-
-			expect(result.code).toBe(500);
-		});
-
-		it('surfaces the raw error message in dev mode', async () => {
+		it('returns the static message when repository throws in dev mode', async () => {
 			vi.mocked(createGrowingZone).mockRejectedValueOnce(new Error('DB error'));
 			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 
-			expect(result.errors?._form?.[0]).toBe('DB error');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save growing zone');
 		});
 
 		it('returns only the static message in production (no internal detail)', async () => {
@@ -244,8 +242,9 @@ describe('saveGrowingZone', () => {
 
 			const result = await _saveGrowingZone(VALID_FORM_DATA);
 
-			expect(result.errors?._form?.[0]).toBe('Failed to save growing zone');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save growing zone');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 	});
 });

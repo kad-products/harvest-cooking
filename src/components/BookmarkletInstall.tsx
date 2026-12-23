@@ -59,7 +59,7 @@ export default function BookmarkletInstall({
 				permissions: [SCRAPE_PERMISSION],
 				revokeAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
 			});
-			if (result?.success && result.data) {
+			if (result && 'data' in result) {
 				setSelectedKey(result.data as unknown as ApiKeyDBRead);
 			} else {
 				setError('Failed to create API key. Please try again.');

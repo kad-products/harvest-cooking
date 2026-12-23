@@ -1,6 +1,6 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzStepError } from '@/classes';
 
 const mockScrapesBucket = vi.hoisted(() => ({
 	put: vi.fn(),
@@ -51,44 +51,44 @@ describe('initializeScrape', () => {
 		expect(r2Key).toBe(scrapeId);
 	});
 
-	it('throws RzStepError without calling createRecipeScrape when R2 write fails', async () => {
+	it('throws StepError without calling createRecipeScrape when R2 write fails', async () => {
 		mockScrapesBucket.put.mockRejectedValueOnce(new Error('R2 unavailable'));
 
-		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(StepError);
 		expect(createRecipeScrape).not.toHaveBeenCalled();
 	});
 
 	it('deletes the R2 object when createRecipeScrape fails', async () => {
 		vi.mocked(createRecipeScrape).mockRejectedValueOnce(new Error('DB connection error'));
 
-		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(StepError);
 
 		const r2Key = mockScrapesBucket.put.mock.calls[0][0];
 		expect(mockScrapesBucket.delete).toHaveBeenCalledWith(r2Key);
 	});
 
-	it('still throws RzStepError when createRecipeScrape fails even if R2 cleanup also fails', async () => {
+	it('still throws StepError when createRecipeScrape fails even if R2 cleanup also fails', async () => {
 		vi.mocked(createRecipeScrape).mockRejectedValueOnce(new Error('DB error'));
 		mockScrapesBucket.delete.mockRejectedValueOnce(new Error('R2 delete failed'));
 
 		await expect(initializeScrape({}, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError with code 400 on failure', async () => {
+	it('throws StepError with code 400 on failure', async () => {
 		vi.mocked(createRecipeScrape).mockRejectedValueOnce(new Error('DB error'));
 
 		await expect(initializeScrape({}, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError when R2 put throws a non-Error value', async () => {
+	it('throws StepError when R2 put throws a non-Error value', async () => {
 		mockScrapesBucket.put.mockRejectedValueOnce('R2 string error');
 
-		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(StepError);
 	});
 
-	it('throws RzStepError when createRecipeScrape throws a non-Error value', async () => {
+	it('throws StepError when createRecipeScrape throws a non-Error value', async () => {
 		vi.mocked(createRecipeScrape).mockRejectedValueOnce('DB string error');
 
-		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(initializeScrape({}, userId, logger)).rejects.toThrow(StepError);
 	});
 });

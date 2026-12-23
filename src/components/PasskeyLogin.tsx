@@ -1,4 +1,5 @@
 'use client';
+import { toFormErrors } from '@kad-products/shed/response';
 import { type PublicKeyCredentialRequestOptionsJSON, startAuthentication } from '@simplewebauthn/browser';
 import { useState, useTransition } from 'react';
 import { navigate } from 'rwsdk/client';
@@ -12,8 +13,8 @@ export default function PasskeyLogin(): React.ReactNode {
 		try {
 			// 1. Get a challenge from the worker
 			const startResult = await startPasskeyLogin();
-			if (!startResult.success || !startResult.data) {
-				setResult(startResult.errors?._form?.[0] ?? 'Failed to start login');
+			if (!('data' in startResult)) {
+				setResult(toFormErrors(startResult)?.form ?? 'Failed to start login');
 				return;
 			}
 
@@ -25,8 +26,8 @@ export default function PasskeyLogin(): React.ReactNode {
 			// 3. Give the signed challenge to the worker to finish the login process
 			const finishResult = await finishPasskeyLogin(login);
 
-			if (!finishResult.success) {
-				setResult(finishResult.errors?._form?.[0] ?? 'Login failed');
+			if (!('data' in finishResult)) {
+				setResult(toFormErrors(finishResult)?.form ?? 'Login failed');
 			} else {
 				setResult('Login successful!');
 				navigate('/profile', { history: 'replace' });

@@ -1,6 +1,6 @@
+import { InvalidUUIDError, NoRecordFoundError, StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzRepositoryError, RzRepositoryErrorTypes, RzStepError } from '@/classes';
 
 vi.mock('@/repositories', () => ({
 	getIngredientsByNames: vi.fn(),
@@ -107,7 +107,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			expect(getIngredientsByNames).toHaveBeenCalledWith(['tomato'], logger);
 		});
 
-		it('throws RzStepError(422) when ingredient is not found by name', async () => {
+		it('throws StepError(422) when ingredient is not found by name', async () => {
 			vi.mocked(getIngredientsByNames).mockResolvedValue([]);
 
 			await expect(
@@ -115,7 +115,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			).rejects.toMatchObject({ code: 422 });
 		});
 
-		it('throws RzStepError(422) when neither ingredientId nor ingredientName is provided', async () => {
+		it('throws StepError(422) when neither ingredientId nor ingredientName is provided', async () => {
 			await expect(
 				saveGrowingZonesSeasonsLoad([{ startMonth: 6, endMonth: 9 }], growingZoneId, userId, logger),
 			).rejects.toMatchObject({ code: 422 });
@@ -123,13 +123,13 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 	});
 
 	describe('season month validation', () => {
-		it('throws RzStepError(422) when startMonth is missing', async () => {
+		it('throws StepError(422) when startMonth is missing', async () => {
 			await expect(
 				saveGrowingZonesSeasonsLoad([{ ingredientId, endMonth: 9 }], growingZoneId, userId, logger),
 			).rejects.toMatchObject({ code: 422 });
 		});
 
-		it('throws RzStepError(422) when endMonth is missing', async () => {
+		it('throws StepError(422) when endMonth is missing', async () => {
 			await expect(
 				saveGrowingZonesSeasonsLoad([{ ingredientId, startMonth: 6 }], growingZoneId, userId, logger),
 			).rejects.toMatchObject({ code: 422 });
@@ -193,6 +193,12 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			const [payload] = vi.mocked(createIngredientSeason).mock.calls[0];
 			expect(payload).not.toHaveProperty('notes');
 		});
+
+		it('converts empty string notes to null', async () => {
+			await saveGrowingZonesSeasonsLoad([{ ingredientId, startMonth: 6, endMonth: 9, notes: '' }], growingZoneId, userId, logger);
+
+			expect(createIngredientSeason).toHaveBeenCalledWith(expect.objectContaining({ notes: null }), userId, logger);
+		});
 	});
 
 	describe('records with a season ID (direct upsert by ID)', () => {
@@ -214,9 +220,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 		});
 
 		it('falls back to create with the given season ID when update finds no record', async () => {
-			vi.mocked(updateIngredientSeason).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Ingredient Season']),
-			);
+			vi.mocked(updateIngredientSeason).mockRejectedValue(new NoRecordFoundError('Ingredient Season'));
 
 			await saveGrowingZonesSeasonsLoad(
 				[{ id: seasonId, ingredientId, startMonth: 6, endMonth: 9 }],
@@ -243,14 +247,12 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			expect(getIngredientSeasonsByIngredientIds).not.toHaveBeenCalled();
 		});
 
-		it('rethrows non-UnexpectedRecordCount errors from update as RzStepError', async () => {
-			vi.mocked(updateIngredientSeason).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, ['bad-id', 'Ingredient Season']),
-			);
+		it('rethrows non-UnexpectedRecordCount errors from update as StepError', async () => {
+			vi.mocked(updateIngredientSeason).mockRejectedValue(new InvalidUUIDError('bad-id', 'Ingredient Season'));
 
 			await expect(
 				saveGrowingZonesSeasonsLoad([{ id: seasonId, ingredientId, startMonth: 6, endMonth: 9 }], growingZoneId, userId, logger),
-			).rejects.toBeInstanceOf(RzStepError);
+			).rejects.toBeInstanceOf(StepError);
 		});
 	});
 
@@ -287,7 +289,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			expect(result).toHaveLength(2);
 		});
 
-		it('throws RzStepError(500) when getIngredientsByNames rejects', async () => {
+		it('throws StepError(500) when getIngredientsByNames rejects', async () => {
 			vi.mocked(getIngredientsByNames).mockRejectedValue(new Error('DB error'));
 
 			await expect(
@@ -295,7 +297,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			).rejects.toMatchObject({ code: 500 });
 		});
 
-		it('throws RzStepError(500) when createIngredientSeason rejects', async () => {
+		it('throws StepError(500) when createIngredientSeason rejects', async () => {
 			vi.mocked(createIngredientSeason).mockRejectedValue(new Error('constraint violation'));
 
 			await expect(

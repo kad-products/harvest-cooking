@@ -1,8 +1,9 @@
-import { RzStepError } from '@/classes';
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
 import { createRecipe, updateRecipe } from '@/repositories';
-import type { RecipeDBRead, RecipeWriteInput, RzLogger } from '@/types';
+import type { RecipeDBRead, RecipeWriteInput } from '@/types';
 
-export async function saveRecipe(recipeData: RecipeWriteInput, userId: string, logger: RzLogger): Promise<RecipeDBRead> {
+export async function saveRecipe(recipeData: RecipeWriteInput, userId: string, logger: Logger): Promise<RecipeDBRead> {
 	let recipe: RecipeDBRead;
 	try {
 		if (recipeData.id) {
@@ -13,7 +14,7 @@ export async function saveRecipe(recipeData: RecipeWriteInput, userId: string, l
 		logger.info(`Recipe ${recipe.id} saved`);
 	} catch (error) {
 		logger.warn(`Error saving recipe: ${error}`);
-		throw new RzStepError(400, 'Failed to save recipe', `Error saving recipe: ${error}`, false, error);
+		throw new StepError(400, 'Failed to save recipe', `Error saving recipe: ${error}`, false, error);
 	}
 	return recipe;
 }

@@ -24,7 +24,7 @@ export default defineConfig({
 				branches: 30,
 				lines: 30, // using this to make sure we don't miss something big or have dead code
 				'src/actions/**': {
-					branches: 92,
+					branches: 100,
 				},
 				'src/api/**': {
 					branches: 100,
@@ -48,7 +48,7 @@ export default defineConfig({
 					branches: 100,
 				},
 				'src/steps/**': {
-					branches: 89,
+					branches: 100,
 				},
 			},
 		},
@@ -56,6 +56,13 @@ export default defineConfig({
 			'cloudflare:workers': path.resolve(import.meta.dirname, 'tests/mocks/cloudflare-workers.ts'),
 			'rwsdk/auth': path.resolve(import.meta.dirname, 'tests/mocks/rwsdk-auth.ts'),
 			'@': path.resolve(import.meta.dirname, './src'),
+		},
+		server: {
+			deps: {
+				// Inline Shed so Vitest's module resolver (and aliases) apply to its imports,
+				// otherwise cloudflare:workers inside shed/middleware bypasses the mock alias.
+				inline: ['@kad-products/shed'],
+			},
 		},
 	},
 	resolve: {

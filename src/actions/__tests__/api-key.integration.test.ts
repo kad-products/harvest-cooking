@@ -1,14 +1,14 @@
 /// <reference types="@cloudflare/vitest-pool-workers/types" />
 
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createUser, getApiKeyById, getApiKeysByUserId } from '@/repositories';
-import type { ApiKeyFormInput, RzLogger } from '@/types';
+import type { ApiKeyFormInput } from '@/types';
 
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -48,10 +48,11 @@ describe('saveApiKey integration', () => {
 		it('creates api key and persists to database', async () => {
 			const result = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBeDefined();
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBeDefined();
 
-			if (result.data?.id) {
+			if (result.data.id) {
 				const apiKey = await getApiKeyById(result.data.id, mockRequestInfo.ctx.logger);
 				expect(apiKey).toBeDefined();
 				expect(apiKey.name).toBe('Test API Key');
@@ -63,15 +64,15 @@ describe('saveApiKey integration', () => {
 		it('generates a properly formatted api key', async () => {
 			const result = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
-			expect(result.success).toBe(true);
-			expect(result.data?.apiKey).toMatch(/^hv_std_[0-9a-f]{64}$/);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.apiKey).toMatch(/^hv_std_[0-9a-f]{64}$/);
 		});
 
 		it('validates data before saving', async () => {
 			const result = await _saveApiKey({} as any);
 
-			expect(result.success).toBe(false);
-			expect(result.data).toBeUndefined();
+			expect(result).not.toHaveProperty('data');
 
 			const keys = await getApiKeysByUserId(testUserId, mockRequestInfo.ctx.logger);
 			expect(keys).toHaveLength(0);
@@ -80,10 +81,11 @@ describe('saveApiKey integration', () => {
 		it('sets audit fields correctly', async () => {
 			const result = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBeDefined();
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBeDefined();
 
-			if (result.data?.id) {
+			if (result.data.id) {
 				const apiKey = await getApiKeyById(result.data.id, mockRequestInfo.ctx.logger);
 				expect(apiKey.createdBy).toBe(testUserId);
 				expect(apiKey.createdAt).toBeDefined();
@@ -96,10 +98,11 @@ describe('saveApiKey integration', () => {
 			const revokeAt = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 			const result = await _saveApiKey({ ...baseApiKeyData, userId: testUserId, revokeAt });
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBeDefined();
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBeDefined();
 
-			if (result.data?.id) {
+			if (result.data.id) {
 				const apiKey = await getApiKeyById(result.data.id, mockRequestInfo.ctx.logger);
 				expect(apiKey.revokeAt).toBeDefined();
 			}
@@ -123,9 +126,9 @@ describe('saveApiKey integration', () => {
 
 			const results = await Promise.all(promises);
 
-			expect(results.every(r => r.success)).toBe(true);
+			expect(results.every(r => 'data' in r)).toBe(true);
 
-			const apiKeys = results.map(r => r.data?.apiKey).filter(Boolean);
+			const apiKeys = results.map(r => ('data' in r ? r.data.apiKey : undefined)).filter(Boolean);
 			const uniqueKeys = new Set(apiKeys);
 			expect(uniqueKeys.size).toBe(5);
 		});
@@ -135,10 +138,11 @@ describe('saveApiKey integration', () => {
 		it('updates existing api key in database', async () => {
 			const createResult = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
-			expect(createResult.success).toBe(true);
-			expect(createResult.data?.id).toBeDefined();
+			expect(createResult).toHaveProperty('data');
+			if (!('data' in createResult)) return;
+			expect(createResult.data.id).toBeDefined();
 
-			if (createResult.data?.id) {
+			if (createResult.data.id) {
 				const apiKeyId = createResult.data.id;
 
 				const updateResult = await _saveApiKey({
@@ -149,8 +153,9 @@ describe('saveApiKey integration', () => {
 					permissions: ['recipes:upload', 'recipes:read'],
 				});
 
-				expect(updateResult.success).toBe(true);
-				expect(updateResult.data?.id).toBe(apiKeyId);
+				expect(updateResult).toHaveProperty('data');
+				if (!('data' in updateResult)) return;
+				expect(updateResult.data.id).toBe(apiKeyId);
 
 				const apiKey = await getApiKeyById(apiKeyId, mockRequestInfo.ctx.logger);
 				expect(apiKey.name).toBe('Updated Name');
@@ -161,10 +166,11 @@ describe('saveApiKey integration', () => {
 		it('sets audit fields on update', async () => {
 			const createResult = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
-			expect(createResult.success).toBe(true);
-			expect(createResult.data?.id).toBeDefined();
+			expect(createResult).toHaveProperty('data');
+			if (!('data' in createResult)) return;
+			expect(createResult.data.id).toBeDefined();
 
-			if (createResult.data?.id) {
+			if (createResult.data.id) {
 				const apiKeyId = createResult.data.id;
 
 				await new Promise(resolve => setTimeout(resolve, 10));
@@ -186,10 +192,11 @@ describe('saveApiKey integration', () => {
 		it('does not change the api key value on update', async () => {
 			const createResult = await _saveApiKey({ ...baseApiKeyData, userId: testUserId });
 
-			expect(createResult.success).toBe(true);
-			expect(createResult.data?.id).toBeDefined();
+			expect(createResult).toHaveProperty('data');
+			if (!('data' in createResult)) return;
+			expect(createResult.data.id).toBeDefined();
 
-			if (createResult.data?.id) {
+			if (createResult.data.id) {
 				const apiKeyId = createResult.data.id;
 				const originalKey = createResult.data.apiKey;
 

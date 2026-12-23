@@ -1,6 +1,6 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzStepError } from '@/classes';
 import { saveRecipeCookingMethods } from '@/steps';
 import type { RecipeCookingMethodDBRead, RecipeSectionCookingMethodsInput } from '@/types';
 
@@ -72,7 +72,7 @@ describe('saveRecipeCookingMethods', () => {
 		expect(updateRecipeInstructions).toHaveBeenCalledTimes(2);
 	});
 
-	it('throws RzStepError 400 when updateRecipeCookingMethods fails', async () => {
+	it('throws StepError 400 when updateRecipeCookingMethods fails', async () => {
 		vi.mocked(updateRecipeCookingMethods).mockRejectedValueOnce(new Error('DB error'));
 		const sectionsData: RecipeSectionCookingMethodsInput[] = [
 			{ sectionId, cookingMethods: [{ name: 'Standard', order: 0, instructions: [] }] },
@@ -81,7 +81,7 @@ describe('saveRecipeCookingMethods', () => {
 		await expect(saveRecipeCookingMethods(recipeId, sectionsData, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError 400 when updateRecipeInstructions fails', async () => {
+	it('throws StepError 400 when updateRecipeInstructions fails', async () => {
 		vi.mocked(updateRecipeInstructions).mockRejectedValueOnce(new Error('DB error'));
 		const sectionsData: RecipeSectionCookingMethodsInput[] = [
 			{ sectionId, cookingMethods: [{ name: 'Standard', order: 0, instructions: [] }] },
@@ -90,12 +90,12 @@ describe('saveRecipeCookingMethods', () => {
 		await expect(saveRecipeCookingMethods(recipeId, sectionsData, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError when updateRecipeCookingMethods throws a non-Error value', async () => {
+	it('throws StepError when updateRecipeCookingMethods throws a non-Error value', async () => {
 		vi.mocked(updateRecipeCookingMethods).mockRejectedValueOnce('string error');
 		const sectionsData: RecipeSectionCookingMethodsInput[] = [
 			{ sectionId, cookingMethods: [{ name: 'Standard', order: 0, instructions: [] }] },
 		];
 
-		await expect(saveRecipeCookingMethods(recipeId, sectionsData, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(saveRecipeCookingMethods(recipeId, sectionsData, userId, logger)).rejects.toThrow(StepError);
 	});
 });

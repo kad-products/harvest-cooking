@@ -1,6 +1,5 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({
 	KAD_PRODUCTS_ENVIRONMENT: 'development' as string,
@@ -50,7 +49,7 @@ const mockUpload = {
 };
 
 describe('_postHandler', () => {
-	let ctx: { user: { id: string } | null; logger: RzLogger };
+	let ctx: { user: { id: string } | null; logger: Logger };
 
 	beforeEach(() => {
 		vi.clearAllMocks();

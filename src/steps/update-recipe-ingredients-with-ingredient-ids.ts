@@ -1,12 +1,13 @@
+import type { Logger } from '@kad-products/shed/logger';
 import { updateRecipeIngredient } from '@/repositories';
-import type { IngredientDBRead, RecipeIngredientDBRead, RzLogger } from '@/types';
+import type { IngredientDBRead, RecipeIngredientDBRead } from '@/types';
 import { parseRawIngredient } from './parse-raw-ingredient';
 
 export async function updateRecipeIngredientsWithIngredientIds(
 	allRecipeIngredients: RecipeIngredientDBRead[],
 	verifiedIngredients: IngredientDBRead[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeIngredientDBRead[]> {
 	// build a map of recipeIngredientId to ingredientId
 	const ingredientsMap = new Map<string, string>();

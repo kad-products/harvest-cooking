@@ -1,9 +1,8 @@
 'use client';
+import { Link } from '@kad-products/sofrito';
 import { useState } from 'react';
-
 import InSeasonRecipeSearchForm from '@/forms/in-season-recipe-search';
 import type { Permission, RecipeDBRead } from '@/types';
-import { RzLink } from './design-system';
 
 export default function RecipeSearch({
 	growingZoneOptions,
@@ -27,7 +26,7 @@ export default function RecipeSearch({
 					{results.map(r => {
 						return (
 							<div key={r.id}>
-								<RzLink
+								<Link
 									label={r.title}
 									href={`/recipes/${r.id}`}
 									userPermissions={userPermissions}

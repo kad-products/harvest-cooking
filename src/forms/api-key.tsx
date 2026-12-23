@@ -1,10 +1,12 @@
 'use client';
+import type { ActionState } from '@kad-products/shed/response';
+import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveApiKey } from '@/actions/api-keys';
 import permissions from '@/data/permissions';
 import { apiKeysSchemas } from '@/schemas';
-import type { ActionState, ApiKeyDBRead, ApiKeyFormInput } from '@/types';
+import type { ApiKeyDBRead, ApiKeyFormInput } from '@/types';
 import { useAppForm } from './setup/context';
 import { FormDevtools } from './setup/FormDevtools';
 
@@ -46,11 +48,12 @@ export default function ApiKeyForm({
 	}
 
 	const buttonText = apiKey ? 'Save API Key' : 'Create API Key';
+	const formErrors = formState ? toFormErrors(formState) : undefined;
 
 	return (
 		<>
 			<Form.Root
-				className="rz-form"
+				className="hvst-form"
 				onSubmit={(e: React.FormEvent): void => {
 					e.preventDefault();
 					e.stopPropagation();
@@ -66,8 +69,8 @@ export default function ApiKeyForm({
 					{(field): React.ReactNode => <field.CheckboxGroupInput label="Permissions" required options={permissionsOptions} />}
 				</form.AppField>
 				{/* biome-ignore-end lint/nursery/useExplicitType: TanStack Form field render prop — parameter type is a deep internal generic impractical to annotate */}
-				{formState?.errors?._form && <p className="error">{formState.errors._form[0]}</p>}
-				{formState?.success && <p className="success">API Key saved!</p>}
+				{formErrors?.form && <p className="error">{formErrors.form}</p>}
+				{formState && 'data' in formState && <p className="success">API Key saved!</p>}
 				<form.AppForm>
 					<form.SubmitButton label={buttonText} />
 				</form.AppForm>

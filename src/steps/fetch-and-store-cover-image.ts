@@ -1,12 +1,13 @@
 import { env } from 'cloudflare:workers';
-import { RzStepError } from '@/classes';
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
 import { createImage, getImageTypeByName } from '@/repositories';
-import type { ImageDBRead, ParsedRecipeScrapeImage, RzLogger } from '@/types';
+import type { ImageDBRead, ParsedRecipeScrapeImage } from '@/types';
 
 export async function fetchAndStoreCoverImage(
 	coverImage: ParsedRecipeScrapeImage,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<ImageDBRead> {
 	let buffer: ArrayBuffer;
 	let mimeType: string;
@@ -17,7 +18,7 @@ export async function fetchAndStoreCoverImage(
 		response = await fetch(coverImage.url);
 	} catch (err) {
 		logger.warn(`Cover image fetch error for ${coverImage.url}: ${err}`);
-		throw new RzStepError(
+		throw new StepError(
 			500,
 			`Failed to fetch cover image: ${err}`,
 			`Error occurred while fetching cover image from ${coverImage.url}`,
@@ -28,7 +29,7 @@ export async function fetchAndStoreCoverImage(
 
 	if (!response.ok) {
 		logger.warn(`Cover image fetch failed: HTTP ${response.status} for ${coverImage.url}`);
-		throw new RzStepError(
+		throw new StepError(
 			response.status,
 			`Failed to fetch cover image: HTTP ${response.status}`,
 			`HTTP error ${response.status} while fetching cover image from ${coverImage.url}`,
@@ -60,7 +61,7 @@ export async function fetchAndStoreCoverImage(
 		);
 	} catch (err) {
 		logger.warn(`Failed to create cover image DB record: ${err}`);
-		throw new RzStepError(
+		throw new StepError(
 			500,
 			`Failed to process cover image: ${err}`,
 			`Error occurred while creating DB record for cover image from ${coverImage.url}`,
@@ -74,7 +75,7 @@ export async function fetchAndStoreCoverImage(
 		logger.info(`Cover image stored: ${image.id}`);
 	} catch (err) {
 		logger.warn(`Cover image DB record ${image.id} created but R2 store failed: ${err}`);
-		throw new RzStepError(
+		throw new StepError(
 			500,
 			`Failed to store cover image: ${err}`,
 			`Error occurred while storing cover image ${image.id}`,

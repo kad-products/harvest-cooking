@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
@@ -17,7 +17,7 @@ vi.mock('cloudflare:workers', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -107,7 +107,7 @@ describe('saveVerification', () => {
 		it('creates an ingredient verification when ingredientId is provided', async () => {
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(verifyIngredient).toHaveBeenCalledTimes(1);
 			expect(verifyIngredient).toHaveBeenCalledWith(VALID_INGREDIENT_ID, 'test-user-id', expect.anything());
 		});
@@ -115,7 +115,8 @@ describe('saveVerification', () => {
 		it('returns the verification record on success', async () => {
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toEqual({ ...MOCK_VERIFICATION, ingredientId: VALID_INGREDIENT_ID });
 		});
 
@@ -129,7 +130,7 @@ describe('saveVerification', () => {
 		it('creates a season verification when ingredientSeasonId is provided', async () => {
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID, ingredientSeasonId: VALID_SEASON_ID });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(verifyIngredientSeason).toHaveBeenCalledTimes(1);
 			expect(verifyIngredientSeason).toHaveBeenCalledWith(
 				VALID_SEASON_ID,
@@ -142,7 +143,8 @@ describe('saveVerification', () => {
 		it('returns the verification record on success', async () => {
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID, ingredientSeasonId: VALID_SEASON_ID });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toEqual({
 				...MOCK_VERIFICATION,
 				ingredientId: VALID_INGREDIENT_ID,
@@ -160,52 +162,43 @@ describe('saveVerification', () => {
 		it('returns error when id is provided (update not implemented)', async () => {
 			const result = await _saveVerification({ id: randomUUID(), ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 			expect(verifyIngredient).not.toHaveBeenCalled();
 			expect(verifyIngredientSeason).not.toHaveBeenCalled();
-		});
-
-		it('returns 400 code when id is provided', async () => {
-			const result = await _saveVerification({ id: randomUUID(), ingredientId: VALID_INGREDIENT_ID });
-
-			expect(result.code).toBe(400);
 		});
 
 		it('returns error when neither ingredientId nor ingredientSeasonId is provided', async () => {
 			const result = await _saveVerification({});
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 			expect(verifyIngredient).not.toHaveBeenCalled();
 			expect(verifyIngredientSeason).not.toHaveBeenCalled();
-		});
-
-		it('returns 400 code when neither id field is provided', async () => {
-			const result = await _saveVerification({});
-
-			expect(result.code).toBe(400);
 		});
 
 		it('returns error when ingredientId is not a valid UUID', async () => {
 			const result = await _saveVerification({ ingredientId: 'not-a-uuid' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.ingredientId).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.ingredientId).toBeDefined();
 			expect(verifyIngredient).not.toHaveBeenCalled();
 		});
 
 		it('returns error when ingredientSeasonId is not a valid UUID', async () => {
 			const result = await _saveVerification({ ingredientSeasonId: 'not-a-uuid' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.ingredientSeasonId).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.ingredientSeasonId).toBeDefined();
 			expect(verifyIngredientSeason).not.toHaveBeenCalled();
 		});
 
 		it('returns error when provided id is not a valid UUID', async () => {
 			const result = await _saveVerification({ id: 'not-a-uuid', ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.id).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.id).toBeDefined();
 		});
 
 		it('accepts null ingredientId (treated as absent)', async () => {
@@ -223,7 +216,7 @@ describe('saveVerification', () => {
 				ingredientSeasonId: VALID_SEASON_ID,
 			});
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(verifyIngredientSeason).toHaveBeenCalledTimes(1);
 			expect(verifyIngredient).not.toHaveBeenCalled();
 		});
@@ -235,8 +228,9 @@ describe('saveVerification', () => {
 
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('returns error response when verifyIngredientSeason throws', async () => {
@@ -244,25 +238,19 @@ describe('saveVerification', () => {
 
 			const result = await _saveVerification({ ingredientSeasonId: VALID_SEASON_ID });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
-		it('returns 500 code when repository throws', async () => {
-			vi.mocked(verifyIngredient).mockRejectedValueOnce(new Error('DB error'));
-
-			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
-
-			expect(result.code).toBe(500);
-		});
-
-		it('surfaces the raw error message in dev mode', async () => {
+		it('returns the static message when repository throws in dev mode', async () => {
 			vi.mocked(verifyIngredient).mockRejectedValueOnce(new Error('DB error'));
 			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.errors?._form?.[0]).toBe('DB error');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save verification');
 		});
 
 		it('returns only the static message in production (no internal detail)', async () => {
@@ -271,8 +259,9 @@ describe('saveVerification', () => {
 
 			const result = await _saveVerification({ ingredientId: VALID_INGREDIENT_ID });
 
-			expect(result.errors?._form?.[0]).toBe('Failed to save verification');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save verification');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 	});
 });

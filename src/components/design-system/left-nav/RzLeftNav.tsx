@@ -1,21 +1,22 @@
-import type { Permission, RzLink as RzLinkType } from '@/types';
-import RzLink from '../link/RzLink';
+import { Link, type LinkItem } from '@kad-products/sofrito';
+import type { Permission } from '@/types';
 import styleClasses from './rz-left-nav.module.css';
 
 export default function RzLeftNav({
 	navItems,
 	userPermissions,
 }: {
-	navItems: RzLinkType[];
+	navItems: LinkItem[];
 	userPermissions: Permission[];
 }): React.ReactNode {
 	return (
-		<nav className={styleClasses.rzLeftNav}>
+		<nav className={styleClasses.hvstLeftNav}>
 			<ul>
 				{navItems.map(item => {
+					const { key, ...other } = item;
 					return (
 						<li key={item.href}>
-							<RzLink userPermissions={userPermissions} key={item.href} {...item} />
+							<Link userPermissions={userPermissions} {...other} />
 						</li>
 					);
 				})}

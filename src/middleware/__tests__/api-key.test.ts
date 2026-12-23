@@ -1,6 +1,5 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 vi.mock('@/analytics', () => ({
 	trackApiKeyUsed: vi.fn(),
@@ -13,7 +12,7 @@ vi.mock('@/repositories', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 

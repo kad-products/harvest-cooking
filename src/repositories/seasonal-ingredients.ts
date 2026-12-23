@@ -1,13 +1,13 @@
+import type { Logger } from '@kad-products/shed/logger';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { seasonalIngredients } from '@/models';
-import type { RzLogger } from '@/types';
 
 export async function updateSeasonalIngredientsForSeason(
 	seasonId: string,
 	ingredientIds: string[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<void> {
 	// find existing ones (excluding soft-deleted)
 	const existingIngredientIds = await db

@@ -1,6 +1,6 @@
+import { InvalidUUIDError, NoRecordFoundError, StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzRepositoryError, RzRepositoryErrorTypes, RzStepError } from '@/classes';
 
 vi.mock('@/repositories', () => ({
 	getIngredientsByNames: vi.fn(),
@@ -134,9 +134,7 @@ describe('saveIngredientLoad', () => {
 
 		it('falls back to create with the given id when update finds no record', async () => {
 			const created = makeIngredient({ id: existingId });
-			vi.mocked(updateIngredient).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Ingredient']),
-			);
+			vi.mocked(updateIngredient).mockRejectedValue(new NoRecordFoundError('Ingredient'));
 			vi.mocked(createIngredient).mockResolvedValue(created);
 
 			await saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger);
@@ -153,32 +151,40 @@ describe('saveIngredientLoad', () => {
 		});
 
 		it('rethrows non-UnexpectedRecordCount repo errors from update', async () => {
-			vi.mocked(updateIngredient).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, ['bad-id', 'Ingredient']),
-			);
+			vi.mocked(updateIngredient).mockRejectedValue(new InvalidUUIDError('bad-id', 'Ingredient'));
 
-			await expect(saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger)).rejects.toThrow(RzStepError);
+			await expect(saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger)).rejects.toThrow(StepError);
 		});
 	});
 
 	describe('error handling', () => {
-		it('throws RzStepError(500) when getIngredientsByNames rejects', async () => {
+		it('throws StepError(500) when getIngredientsByNames rejects', async () => {
 			vi.mocked(getIngredientsByNames).mockRejectedValue(new Error('DB error'));
 
 			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toMatchObject({ code: 500 });
 		});
 
-		it('throws RzStepError(500) when createIngredient rejects', async () => {
+		it('throws StepError(500) when createIngredient rejects', async () => {
 			vi.mocked(getIngredientsByNames).mockResolvedValue([]);
 			vi.mocked(createIngredient).mockRejectedValue(new Error('constraint violation'));
 
 			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toMatchObject({ code: 500 });
 		});
 
-		it('throws RzStepError when any repo call fails', async () => {
+		it('throws StepError when any repo call fails', async () => {
 			vi.mocked(getIngredientsByNames).mockRejectedValue(new Error('DB error'));
 
-			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toBeInstanceOf(RzStepError);
+			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toBeInstanceOf(StepError);
+		});
+
+		it('re-throws StepError from inner operations without wrapping', async () => {
+			const inner = new StepError(422, 'Ingredient name too long', 'name exceeds limit', false);
+			vi.mocked(getIngredientsByNames).mockResolvedValue([]);
+			vi.mocked(createIngredient).mockRejectedValue(inner);
+
+			const err = await saveIngredientLoad([{ name: 'tomato' }], userId, logger).catch(e => e);
+			expect(err).toBe(inner);
+			expect(err.code).toBe(422);
 		});
 
 		it('returns results for all records when no errors occur', async () => {

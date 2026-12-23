@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
@@ -17,7 +17,7 @@ vi.mock('cloudflare:workers', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -72,7 +72,7 @@ describe('saveIngredientSeason', () => {
 		it('creates a season with valid data', async () => {
 			const result = await _saveIngredientSeason(VALID_FORM_DATA);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createIngredientSeason).toHaveBeenCalledTimes(1);
 			expect(createIngredientSeason).toHaveBeenCalledWith(
 				expect.objectContaining({
@@ -93,7 +93,7 @@ describe('saveIngredientSeason', () => {
 				endMonth: '8' as unknown as number,
 			});
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createIngredientSeason).toHaveBeenCalledWith(
 				expect.objectContaining({ startMonth: 6, endMonth: 8 }),
 				'test-user-id',
@@ -122,7 +122,7 @@ describe('saveIngredientSeason', () => {
 			const seasonId = randomUUID();
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, id: seasonId });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(updateIngredientSeason).toHaveBeenCalledTimes(1);
 			expect(updateIngredientSeason).toHaveBeenCalledWith(
 				seasonId,
@@ -143,16 +143,18 @@ describe('saveIngredientSeason', () => {
 			const { ingredientId: _omit, ...data } = VALID_FORM_DATA;
 			const result = await _saveIngredientSeason(data as never);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.ingredientId).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.ingredientId).toBeDefined();
 			expect(createIngredientSeason).not.toHaveBeenCalled();
 		});
 
 		it('returns error when ingredientId is not a valid UUID', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, ingredientId: 'not-a-uuid' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.ingredientId).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.ingredientId).toBeDefined();
 			expect(createIngredientSeason).not.toHaveBeenCalled();
 		});
 
@@ -160,70 +162,78 @@ describe('saveIngredientSeason', () => {
 			const { growingZoneId: _omit, ...data } = VALID_FORM_DATA;
 			const result = await _saveIngredientSeason(data as never);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.growingZoneId).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.growingZoneId).toBeDefined();
 		});
 
 		it('returns error when startMonth is below 1', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, startMonth: 0 });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.startMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.startMonth).toBeDefined();
 		});
 
 		it('returns error when startMonth is above 12', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, startMonth: 13 });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.startMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.startMonth).toBeDefined();
 		});
 
 		it('returns error when endMonth is below 1', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, endMonth: 0 });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.endMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.endMonth).toBeDefined();
 		});
 
 		it('returns error when endMonth is above 12', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, endMonth: 13 });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.endMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.endMonth).toBeDefined();
 		});
 
 		it('returns error when startMonth is missing', async () => {
 			const { startMonth: _omit, ...data } = VALID_FORM_DATA;
 			const result = await _saveIngredientSeason(data as never);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.startMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.startMonth).toBeDefined();
 		});
 
 		it('returns error when endMonth is missing', async () => {
 			const { endMonth: _omit, ...data } = VALID_FORM_DATA;
 			const result = await _saveIngredientSeason(data as never);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.endMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.endMonth).toBeDefined();
 		});
 
 		it('accepts boundary months 1 and 12', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, startMonth: 1, endMonth: 12 });
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 		});
 
 		it('accepts wrap-around range where startMonth is greater than endMonth', async () => {
 			// e.g. Nov–Feb spans year boundary — schema allows it, query logic handles the wrap
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, startMonth: 11, endMonth: 2 });
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 		});
 
 		it('returns error when provided id is not a valid UUID', async () => {
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, id: 'not-a-uuid' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.id).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.id).toBeDefined();
 		});
 	});
 
@@ -233,8 +243,9 @@ describe('saveIngredientSeason', () => {
 
 			const result = await _saveIngredientSeason(VALID_FORM_DATA);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('returns error response when updateIngredientSeason throws', async () => {
@@ -242,17 +253,19 @@ describe('saveIngredientSeason', () => {
 
 			const result = await _saveIngredientSeason({ ...VALID_FORM_DATA, id: randomUUID() });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
-		it('surfaces the raw error message in dev mode', async () => {
+		it('returns the static message when repository throws in dev mode', async () => {
 			vi.mocked(createIngredientSeason).mockRejectedValueOnce(new Error('DB error'));
 			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 
 			const result = await _saveIngredientSeason(VALID_FORM_DATA);
 
-			expect(result.errors?._form?.[0]).toBe('DB error');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save ingredient season');
 		});
 
 		it('returns only the static message in production (no internal detail)', async () => {
@@ -263,8 +276,9 @@ describe('saveIngredientSeason', () => {
 
 			const result = await _saveIngredientSeason(VALID_FORM_DATA);
 
-			expect(result.errors?._form?.[0]).toBe('Failed to save ingredient season');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save ingredient season');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 	});
 });

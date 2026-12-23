@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { StepError } from '@kad-products/shed/errors';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({
 	KAD_PRODUCTS_ENVIRONMENT: 'development' as string,
@@ -47,7 +47,6 @@ vi.mock('@/interrupters', () => ({
 }));
 
 import { trackScrapeAttempt } from '@/analytics';
-import { RzStepError } from '@/classes';
 import { requireAuthentication } from '@/interrupters';
 import { createRecipeScrapeAttempt, linkRecipeScrapeToRecipe, updateRecipeScrapeStatus } from '@/repositories';
 import {
@@ -97,7 +96,7 @@ const mockImage = { id: 'image-001' };
 const mockSavedSections = [{ id: 'section-id' }];
 
 describe('_postHandler', () => {
-	let ctx: { user: { id: string }; logger: RzLogger };
+	let ctx: { user: { id: string }; logger: Logger };
 
 	beforeEach(() => {
 		vi.clearAllMocks();
@@ -195,7 +194,7 @@ describe('_postHandler', () => {
 
 	describe('error handling', () => {
 		it('does not update scrape status to FAILED when parseBodyJson fails (scrape not yet created)', async () => {
-			vi.mocked(parseBodyJson).mockRejectedValue(new RzStepError(400, 'Invalid JSON', 'Invalid JSON'));
+			vi.mocked(parseBodyJson).mockRejectedValue(new StepError(400, 'Invalid JSON', 'Invalid JSON'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).not.toHaveBeenCalledWith(
 				expect.anything(),
@@ -209,7 +208,7 @@ describe('_postHandler', () => {
 		});
 
 		it('does not update scrape status to FAILED when initializeScrape fails (scrape not yet created)', async () => {
-			vi.mocked(initializeScrape).mockRejectedValue(new RzStepError(500, 'DB error', 'DB error'));
+			vi.mocked(initializeScrape).mockRejectedValue(new StepError(500, 'DB error', 'DB error'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).not.toHaveBeenCalledWith(
 				expect.anything(),
@@ -223,7 +222,7 @@ describe('_postHandler', () => {
 		});
 
 		it('marks scrape as FAILED when transformScrapeToRecipe fails', async () => {
-			vi.mocked(transformScrapeToRecipe).mockRejectedValue(new RzStepError(422, 'Transform failed', 'Transform failed'));
+			vi.mocked(transformScrapeToRecipe).mockRejectedValue(new StepError(422, 'Transform failed', 'Transform failed'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).toHaveBeenCalledWith(
 				'scrape-id',
@@ -246,7 +245,7 @@ describe('_postHandler', () => {
 		});
 
 		it('marks scrape as FAILED when validateAsRecipe fails', async () => {
-			vi.mocked(validateAsRecipe).mockRejectedValue(new RzStepError(422, 'Validation failed', 'Validation failed'));
+			vi.mocked(validateAsRecipe).mockRejectedValue(new StepError(422, 'Validation failed', 'Validation failed'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).toHaveBeenCalledWith(
 				'scrape-id',
@@ -269,7 +268,7 @@ describe('_postHandler', () => {
 		});
 
 		it('marks scrape as FAILED when saveRecipe fails', async () => {
-			vi.mocked(saveRecipe).mockRejectedValue(new RzStepError(500, 'Save failed', 'Save failed'));
+			vi.mocked(saveRecipe).mockRejectedValue(new StepError(500, 'Save failed', 'Save failed'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).toHaveBeenCalledWith('scrape-id', 'FAILED', 'Save failed', 'user-id', expect.anything());
 			expect(createRecipeScrapeAttempt).toHaveBeenCalledWith(
@@ -286,7 +285,7 @@ describe('_postHandler', () => {
 		});
 
 		it('marks scrape as FAILED when saveRecipeSections fails', async () => {
-			vi.mocked(saveRecipeSections).mockRejectedValue(new RzStepError(500, 'Sections failed', 'Sections failed'));
+			vi.mocked(saveRecipeSections).mockRejectedValue(new StepError(500, 'Sections failed', 'Sections failed'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).toHaveBeenCalledWith(
 				'scrape-id',
@@ -310,7 +309,7 @@ describe('_postHandler', () => {
 
 		it('marks scrape as FAILED when saveRecipeCookingMethods fails', async () => {
 			vi.mocked(saveRecipeCookingMethods).mockRejectedValue(
-				new RzStepError(500, 'Cooking methods failed', 'Cooking methods failed'),
+				new StepError(500, 'Cooking methods failed', 'Cooking methods failed'),
 			);
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).toHaveBeenCalledWith(
@@ -334,7 +333,7 @@ describe('_postHandler', () => {
 		});
 
 		it('marks scrape as FAILED when saveRecipeIngredients fails', async () => {
-			vi.mocked(saveRecipeIngredients).mockRejectedValue(new RzStepError(500, 'Ingredients failed', 'Ingredients failed'));
+			vi.mocked(saveRecipeIngredients).mockRejectedValue(new StepError(500, 'Ingredients failed', 'Ingredients failed'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(updateRecipeScrapeStatus).toHaveBeenCalledWith(
 				'scrape-id',
@@ -357,7 +356,7 @@ describe('_postHandler', () => {
 		});
 
 		it('returns the step error status code', async () => {
-			vi.mocked(transformScrapeToRecipe).mockRejectedValue(new RzStepError(403, 'Forbidden', 'Forbidden'));
+			vi.mocked(transformScrapeToRecipe).mockRejectedValue(new StepError(403, 'Forbidden', 'Forbidden'));
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 			expect(response.status).toBe(403);
 			const body = (await response.json()) as any;
@@ -395,7 +394,7 @@ describe('_postHandler', () => {
 
 		it('creates retry workflow when fetchAndStoreCoverImage throws a retryable error', async () => {
 			vi.mocked(transformScrapeToRecipe).mockResolvedValue(mockTransformedRecipeWithImage as any);
-			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new RzStepError(503, 'Server error', 'Server error', true));
+			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new StepError(503, 'Server error', 'Server error', true));
 
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 
@@ -412,7 +411,7 @@ describe('_postHandler', () => {
 
 		it('does not create retry workflow for non-retryable errors', async () => {
 			vi.mocked(transformScrapeToRecipe).mockResolvedValue(mockTransformedRecipeWithImage as any);
-			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new RzStepError(403, 'Forbidden', 'Forbidden', false));
+			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new StepError(403, 'Forbidden', 'Forbidden', false));
 
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 
@@ -422,7 +421,7 @@ describe('_postHandler', () => {
 
 		it('does not create retry workflow when one already exists for the scrape', async () => {
 			vi.mocked(transformScrapeToRecipe).mockResolvedValue(mockTransformedRecipeWithImage as any);
-			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new RzStepError(503, 'Server error', 'Server error', true));
+			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new StepError(503, 'Server error', 'Server error', true));
 			mockEnv.RECIPE_SCRAPE_COVER_IMAGE_RETRY_WORKFLOW.get.mockResolvedValue({ id: 'scrape-id' });
 
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
@@ -434,7 +433,7 @@ describe('_postHandler', () => {
 
 		it('cover image error does not fail the scrape', async () => {
 			vi.mocked(transformScrapeToRecipe).mockResolvedValue(mockTransformedRecipeWithImage as any);
-			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new RzStepError(503, 'Server error', 'Server error', true));
+			vi.mocked(fetchAndStoreCoverImage).mockRejectedValue(new StepError(503, 'Server error', 'Server error', true));
 
 			const response = await _postHandler({ request: makeRequest(), ctx } as any);
 
@@ -452,7 +451,7 @@ describe('_postHandler', () => {
 });
 
 describe('analytics tracking', () => {
-	let ctx: { user: { id: string }; logger: RzLogger };
+	let ctx: { user: { id: string }; logger: Logger };
 
 	beforeEach(() => {
 		vi.clearAllMocks();
@@ -486,7 +485,7 @@ describe('analytics tracking', () => {
 	});
 
 	it('tracks a failed scrape with success: false', async () => {
-		vi.mocked(transformScrapeToRecipe).mockRejectedValue(new RzStepError(422, 'Failed', 'Failed'));
+		vi.mocked(transformScrapeToRecipe).mockRejectedValue(new StepError(422, 'Failed', 'Failed'));
 
 		await _postHandler({ request: makeRequest(), ctx } as any);
 
@@ -501,7 +500,7 @@ describe('analytics tracking', () => {
 
 	it('falls back to "unknown" when the parsed body has no URL', async () => {
 		vi.mocked(parseBodyJson).mockResolvedValue({} as any);
-		vi.mocked(transformScrapeToRecipe).mockRejectedValue(new RzStepError(422, 'Failed', 'Failed'));
+		vi.mocked(transformScrapeToRecipe).mockRejectedValue(new StepError(422, 'Failed', 'Failed'));
 
 		await _postHandler({ request: makeRequest(), ctx } as any);
 
@@ -528,7 +527,7 @@ describe('analytics tracking', () => {
 	});
 
 	it('tracks exactly once per request on failure', async () => {
-		vi.mocked(transformScrapeToRecipe).mockRejectedValue(new RzStepError(422, 'Failed', 'Failed'));
+		vi.mocked(transformScrapeToRecipe).mockRejectedValue(new StepError(422, 'Failed', 'Failed'));
 
 		await _postHandler({ request: makeRequest(), ctx } as any);
 

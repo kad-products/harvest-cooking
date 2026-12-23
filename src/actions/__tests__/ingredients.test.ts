@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 const capturedChain = vi.hoisted(() => ({ handlers: [] as unknown[] }));
@@ -18,7 +18,7 @@ vi.mock('cloudflare:workers', () => ({
 interface MockRequestInfo {
 	ctx: {
 		user: { id: string } | null;
-		logger: RzLogger;
+		logger: Logger;
 	};
 }
 
@@ -76,21 +76,16 @@ describe('_saveIngredient', () => {
 		it('creates ingredient with a valid name', async () => {
 			const result = await _saveIngredient({ name: 'Tomato' });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createIngredient).toHaveBeenCalledTimes(1);
 			expect(createIngredient).toHaveBeenCalledWith({ name: 'Tomato' }, 'test-user-id', expect.anything());
-		});
-
-		it('returns 201 status on create', async () => {
-			const result = await _saveIngredient({ name: 'Tomato' });
-
-			expect(result.code).toBe(201);
 		});
 
 		it('returns the created ingredient', async () => {
 			const result = await _saveIngredient({ name: 'Tomato' });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toMatchObject({ id: 'mock-ingredient-id', name: 'Tomato' });
 		});
 
@@ -103,16 +98,18 @@ describe('_saveIngredient', () => {
 		it('returns a validation error when name is empty', async () => {
 			const result = await _saveIngredient({ name: '' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.name).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.name).toBeDefined();
 			expect(createIngredient).not.toHaveBeenCalled();
 		});
 
 		it('returns a validation error when name is missing', async () => {
 			const result = await _saveIngredient({} as any);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.name).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.name).toBeDefined();
 			expect(createIngredient).not.toHaveBeenCalled();
 		});
 
@@ -121,8 +118,9 @@ describe('_saveIngredient', () => {
 
 			const result = await _saveIngredient({ name: 'Tomato' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('hides error details in production', async () => {
@@ -131,9 +129,10 @@ describe('_saveIngredient', () => {
 
 			const result = await _saveIngredient({ name: 'Tomato' });
 
-			expect(result.errors?._form?.[0]).toBe('Failed to add ingredient');
-			expect(result.errors?._form?.[0]).not.toContain('postgres://');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to add ingredient');
+			expect(toFormErrors(result)?.form).not.toContain('postgres://');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 	});
 
@@ -143,7 +142,7 @@ describe('_saveIngredient', () => {
 
 			const result = await _saveIngredient({ id: ingredientId, name: 'Updated Tomato' });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(updateIngredient).toHaveBeenCalledTimes(1);
 			expect(updateIngredient).toHaveBeenCalledWith(
 				ingredientId,
@@ -153,16 +152,11 @@ describe('_saveIngredient', () => {
 			);
 		});
 
-		it('returns 200 status on update', async () => {
-			const result = await _saveIngredient({ id: randomUUID(), name: 'Updated Tomato' });
-
-			expect(result.code).toBe(200);
-		});
-
 		it('returns the updated ingredient', async () => {
 			const result = await _saveIngredient({ id: randomUUID(), name: 'Updated Tomato' });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toMatchObject({ id: 'mock-ingredient-id' });
 		});
 
@@ -190,15 +184,17 @@ describe('_saveIngredient', () => {
 
 			const result = await _saveIngredient({ id: randomUUID(), name: 'Updated Tomato' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('returns a validation error when id is not a valid UUID', async () => {
 			const result = await _saveIngredient({ id: 'not-a-uuid', name: 'Tomato' });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.id).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.id).toBeDefined();
 			expect(updateIngredient).not.toHaveBeenCalled();
 		});
 	});

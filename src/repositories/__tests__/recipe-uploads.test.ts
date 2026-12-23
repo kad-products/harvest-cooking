@@ -113,9 +113,7 @@ describe('recipe-uploads repository', () => {
 		});
 
 		it('throws when upload does not exist', async () => {
-			await expect(getRecipeUploadById(crypto.randomUUID(), logger)).rejects.toThrow(
-				'Expected 1 RecipeUpload record(s), but found 0',
-			);
+			await expect(getRecipeUploadById(crypto.randomUUID(), logger)).rejects.toThrow('RecipeUpload not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {

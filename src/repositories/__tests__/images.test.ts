@@ -75,7 +75,7 @@ describe('images repository', () => {
 		});
 
 		it('throws when image does not exist', async () => {
-			await expect(getImageById(crypto.randomUUID(), logger)).rejects.toThrow('Expected 1 Image record(s), but found 0');
+			await expect(getImageById(crypto.randomUUID(), logger)).rejects.toThrow('Image not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -176,9 +176,7 @@ describe('images repository', () => {
 		});
 
 		it('throws when image does not exist', async () => {
-			await expect(updateImage(crypto.randomUUID(), baseImageData, testUserId, logger)).rejects.toThrow(
-				'Expected 1 Image record(s), but found 0',
-			);
+			await expect(updateImage(crypto.randomUUID(), baseImageData, testUserId, logger)).rejects.toThrow('Image not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -208,9 +206,7 @@ describe('images repository', () => {
 		});
 
 		it('throws when image does not exist', async () => {
-			await expect(deleteImage(crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 Image record(s), but found 0',
-			);
+			await expect(deleteImage(crypto.randomUUID(), testUserId, logger)).rejects.toThrow('Image not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {

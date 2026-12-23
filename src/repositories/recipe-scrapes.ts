@@ -1,21 +1,16 @@
+import { InvalidUUIDError, NoRecordFoundError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { recipeScrapeAttempts, recipeScrapes } from '@/models';
-import type {
-	RecipeScrapeAttemptDBRead,
-	RecipeScrapeAttemptSource,
-	RecipeScrapeDBRead,
-	RecipeScrapeStatus,
-	RzLogger,
-} from '@/types';
-import { validateUuid } from './utils';
+import type { RecipeScrapeAttemptDBRead, RecipeScrapeAttemptSource, RecipeScrapeDBRead, RecipeScrapeStatus } from '@/types';
 
 export async function createRecipeScrape(
 	id: string,
 	bodySize: number,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeScrapeDBRead> {
 	logger.debug(`Creating recipe scrape with body size ${bodySize}`);
 
@@ -34,14 +29,14 @@ export async function createRecipeScrape(
 	return result;
 }
 
-export async function getRecipeScrapes(logger: RzLogger): Promise<RecipeScrapeDBRead[]> {
+export async function getRecipeScrapes(logger: Logger): Promise<RecipeScrapeDBRead[]> {
 	logger.debug(`Fetching all recipe scrapes`);
 	const results = await db.select().from(recipeScrapes).where(isNull(recipeScrapes.deletedAt));
 	logger.debug(`Fetched ${results.length} recipe scrapes`);
 	return results;
 }
 
-export async function getRecipeScrapesByUserId(userId: string, logger: RzLogger): Promise<RecipeScrapeDBRead[]> {
+export async function getRecipeScrapesByUserId(userId: string, logger: Logger): Promise<RecipeScrapeDBRead[]> {
 	logger.debug(`Fetching recipe scrapes for user ${userId}`);
 	const results = await db
 		.select()
@@ -59,10 +54,10 @@ export async function createRecipeScrapeAttempt(
 	statusText: string | null,
 	appVersion: string | null,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeScrapeAttemptDBRead> {
 	if (!validateUuid(recipeScrapeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeScrapeId, 'RecipeScrape']);
+		throw new InvalidUUIDError(recipeScrapeId, 'RecipeScrape');
 	}
 
 	logger.debug(`Creating scrape attempt for ${recipeScrapeId}: ${status}`);
@@ -89,10 +84,10 @@ export async function updateRecipeScrapeStatus(
 	status: RecipeScrapeStatus,
 	statusText: string | null,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeScrapeDBRead> {
 	if (!validateUuid(recipeScrapeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeScrapeId, 'RecipeScrape']);
+		throw new InvalidUUIDError(recipeScrapeId, 'RecipeScrape');
 	}
 
 	logger.debug(`Updating scrape ${recipeScrapeId} status to ${status}`);
@@ -109,7 +104,7 @@ export async function updateRecipeScrapeStatus(
 		.returning();
 
 	if (updatedScrapes.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedScrapes.length, 1, 'RecipeScrape']);
+		throw new NoRecordFoundError('RecipeScrape');
 	}
 
 	logger.info(`Updated scrape ${recipeScrapeId} status to ${status}`);
@@ -120,13 +115,13 @@ export async function linkRecipeScrapeToRecipe(
 	recipeScrapeId: string,
 	recipeId: string,
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeScrapeDBRead> {
 	if (!validateUuid(recipeScrapeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeScrapeId, 'RecipeScrape']);
+		throw new InvalidUUIDError(recipeScrapeId, 'RecipeScrape');
 	}
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Linking scrape ${recipeScrapeId} to recipe ${recipeId}`);
@@ -142,14 +137,14 @@ export async function linkRecipeScrapeToRecipe(
 		.returning();
 
 	if (updated.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updated.length, 1, 'RecipeScrape']);
+		throw new NoRecordFoundError('RecipeScrape');
 	}
 
 	logger.info(`Linked scrape ${recipeScrapeId} to recipe ${recipeId}`);
 	return updated[0];
 }
 
-export async function getRecipeScrapesByStatus(status: RecipeScrapeStatus[], logger: RzLogger): Promise<RecipeScrapeDBRead[]> {
+export async function getRecipeScrapesByStatus(status: RecipeScrapeStatus[], logger: Logger): Promise<RecipeScrapeDBRead[]> {
 	logger.debug(`Fetching scrapes with status in ${status.join(', ')}`);
 
 	const scrapes = await db
@@ -162,9 +157,9 @@ export async function getRecipeScrapesByStatus(status: RecipeScrapeStatus[], log
 	return scrapes;
 }
 
-export async function getRecipeScrapeById(recipeScrapeId: string, logger: RzLogger): Promise<RecipeScrapeDBRead> {
+export async function getRecipeScrapeById(recipeScrapeId: string, logger: Logger): Promise<RecipeScrapeDBRead> {
 	if (!validateUuid(recipeScrapeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeScrapeId, 'RecipeScrape']);
+		throw new InvalidUUIDError(recipeScrapeId, 'RecipeScrape');
 	}
 
 	logger.debug(`Fetching scrape with ID ${recipeScrapeId}`);
@@ -172,16 +167,16 @@ export async function getRecipeScrapeById(recipeScrapeId: string, logger: RzLogg
 	const scrapes = await db.select().from(recipeScrapes).where(eq(recipeScrapes.id, recipeScrapeId));
 
 	if (scrapes.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [scrapes.length, 1, 'RecipeScrape']);
+		throw new NoRecordFoundError('RecipeScrape');
 	}
 
 	logger.info(`Fetched scrape with ID ${recipeScrapeId}`);
 	return scrapes[0];
 }
 
-export async function getRecipeScrapeAttempts(recipeScrapeId: string, logger: RzLogger): Promise<RecipeScrapeAttemptDBRead[]> {
+export async function getRecipeScrapeAttempts(recipeScrapeId: string, logger: Logger): Promise<RecipeScrapeAttemptDBRead[]> {
 	if (!validateUuid(recipeScrapeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeScrapeId, 'RecipeScrape']);
+		throw new InvalidUUIDError(recipeScrapeId, 'RecipeScrape');
 	}
 
 	logger.debug(`Fetching attempts for scrape ${recipeScrapeId}`);

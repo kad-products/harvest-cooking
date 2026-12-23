@@ -1,4 +1,4 @@
-import type { RzLogger } from '@/types';
+import type { Logger } from '@kad-products/shed/logger';
 import type { ApiKeyDBRead } from './api-keys';
 import type { Permission } from './permissions';
 import type { Session } from './sessions';
@@ -8,6 +8,6 @@ export interface AppContext {
 	user?: UserDBRead | undefined;
 	session?: Session | null;
 	permissions: Permission[];
-	logger: RzLogger;
+	logger: Logger;
 	apiKey?: ApiKeyDBRead;
 }

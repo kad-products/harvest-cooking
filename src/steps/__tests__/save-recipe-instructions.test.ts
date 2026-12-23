@@ -1,6 +1,6 @@
+import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzStepError } from '@/classes';
 import { saveRecipeInstructions } from '@/steps';
 import type { RecipeCookingMethodInstructionsInput, RecipeInstructionDBRead } from '@/types';
 
@@ -48,18 +48,18 @@ describe('saveRecipeInstructions', () => {
 		expect(result).toHaveProperty(cookingMethodId2);
 	});
 
-	it('throws RzStepError 400 when updateRecipeInstructions fails', async () => {
+	it('throws StepError 400 when updateRecipeInstructions fails', async () => {
 		vi.mocked(updateRecipeInstructions).mockRejectedValue(new Error('DB connection error'));
 		const instructionsData: RecipeCookingMethodInstructionsInput[] = [{ cookingMethodId, instructions: [] }];
 
-		await expect(saveRecipeInstructions(recipeId, instructionsData, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(saveRecipeInstructions(recipeId, instructionsData, userId, logger)).rejects.toThrow(StepError);
 		await expect(saveRecipeInstructions(recipeId, instructionsData, userId, logger)).rejects.toMatchObject({ code: 400 });
 	});
 
-	it('throws RzStepError when updateRecipeInstructions throws a non-Error value', async () => {
+	it('throws StepError when updateRecipeInstructions throws a non-Error value', async () => {
 		vi.mocked(updateRecipeInstructions).mockRejectedValueOnce('string error');
 		const instructionsData: RecipeCookingMethodInstructionsInput[] = [{ cookingMethodId, instructions: [] }];
 
-		await expect(saveRecipeInstructions(recipeId, instructionsData, userId, logger)).rejects.toThrow(RzStepError);
+		await expect(saveRecipeInstructions(recipeId, instructionsData, userId, logger)).rejects.toThrow(StepError);
 	});
 });

@@ -69,7 +69,7 @@ describe('api-keys repository', () => {
 		});
 
 		it('throws when api key does not exist', async () => {
-			await expect(getApiKeyById(crypto.randomUUID(), logger)).rejects.toThrow('Expected 1 ApiKey record(s), but found 0');
+			await expect(getApiKeyById(crypto.randomUUID(), logger)).rejects.toThrow('ApiKey not found');
 		});
 
 		it('returns correct key when multiple exist', async () => {
@@ -173,7 +173,7 @@ describe('api-keys repository', () => {
 		});
 
 		it('throws when key does not exist', async () => {
-			await expect(getApiKeyByKey('hv_std_nonexistent', logger)).rejects.toThrow('Expected 1 ApiKey record(s), but found 0');
+			await expect(getApiKeyByKey('hv_std_nonexistent', logger)).rejects.toThrow('ApiKey not found');
 		});
 
 		it('searches by apiKey value not internal id', async () => {
@@ -184,7 +184,7 @@ describe('api-keys repository', () => {
 			expect(found).toBeDefined();
 
 			// Looking up by internal id should not find it
-			await expect(getApiKeyByKey(created.id, logger)).rejects.toThrow('Expected 1 ApiKey record(s), but found 0');
+			await expect(getApiKeyByKey(created.id, logger)).rejects.toThrow('ApiKey not found');
 		});
 	});
 
@@ -208,9 +208,7 @@ describe('api-keys repository', () => {
 		});
 
 		it('throws when key does not exist', async () => {
-			await expect(deleteApiKey(crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 ApiKey record(s), but found 0',
-			);
+			await expect(deleteApiKey(crypto.randomUUID(), testUserId, logger)).rejects.toThrow('ApiKey not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -267,7 +265,7 @@ describe('api-keys repository', () => {
 		it('throws for non-existent api key', async () => {
 			await expect(
 				updateApiKey(crypto.randomUUID(), { ...baseApiKeyData, userId: testUserId }, testUserId, logger),
-			).rejects.toThrow('Expected 1 ApiKey record(s), but found 0');
+			).rejects.toThrow('ApiKey not found');
 		});
 
 		it('does not affect other api keys', async () => {

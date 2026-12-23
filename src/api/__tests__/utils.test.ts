@@ -1,9 +1,9 @@
+import { AccessError, StepError } from '@kad-products/shed/errors';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 vi.mock('cloudflare:workers', () => ({ env: mockEnv }));
 
-import { RzAccessError, RzStepError } from '@/classes';
 import { apiErrorResponse } from '../utils';
 
 describe('apiErrorResponse', () => {
@@ -11,9 +11,9 @@ describe('apiErrorResponse', () => {
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 	});
 
-	describe('RzAccessError', () => {
+	describe('AccessError', () => {
 		it('returns the error message and status code', async () => {
-			const err = new RzAccessError(403, 'Forbidden');
+			const err = new AccessError(403, 'Forbidden');
 			const response = apiErrorResponse(err);
 			const body = await response.json();
 
@@ -22,9 +22,9 @@ describe('apiErrorResponse', () => {
 		});
 	});
 
-	describe('RzStepError', () => {
+	describe('StepError', () => {
 		it('returns devMessage and status code in development', async () => {
-			const err = new RzStepError(400, 'Something went wrong', 'Detailed dev error');
+			const err = new StepError(400, 'Something went wrong', 'Detailed dev error');
 			const response = apiErrorResponse(err);
 			const body = await response.json();
 
@@ -34,7 +34,7 @@ describe('apiErrorResponse', () => {
 
 		it('includes cause in development when the error has one', async () => {
 			const cause = { code: 'DB_TIMEOUT', detail: 'connection timed out' };
-			const err = new RzStepError(500, 'Something went wrong', 'DB error', false, cause);
+			const err = new StepError(500, 'Something went wrong', 'DB error', false, cause);
 			const response = apiErrorResponse(err);
 			const body = (await response.json()) as Record<string, unknown>;
 
@@ -44,7 +44,7 @@ describe('apiErrorResponse', () => {
 
 		it('returns publicMessage in production', async () => {
 			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
-			const err = new RzStepError(400, 'Something went wrong', 'Detailed dev error');
+			const err = new StepError(400, 'Something went wrong', 'Detailed dev error');
 			const response = apiErrorResponse(err);
 			const body = await response.json();
 
@@ -53,7 +53,7 @@ describe('apiErrorResponse', () => {
 		});
 
 		it('serializes Error cause as name + message in development', async () => {
-			const err = new RzStepError(500, 'Something went wrong', 'DB error', false, new Error('connection refused'));
+			const err = new StepError(500, 'Something went wrong', 'DB error', false, new Error('connection refused'));
 			const response = apiErrorResponse(err);
 			const body = (await response.json()) as Record<string, unknown>;
 
@@ -63,7 +63,7 @@ describe('apiErrorResponse', () => {
 		it('recursively serializes nested error causes', async () => {
 			const rootCause = new Error('UNIQUE constraint failed: recipes.source');
 			const wrappedCause = new Error('Failed query: insert into ...', { cause: rootCause });
-			const err = new RzStepError(500, 'Something went wrong', 'DB error', false, wrappedCause);
+			const err = new StepError(500, 'Something went wrong', 'DB error', false, wrappedCause);
 			const response = apiErrorResponse(err);
 			const body = (await response.json()) as Record<string, unknown>;
 
@@ -76,7 +76,7 @@ describe('apiErrorResponse', () => {
 
 		it('does not include cause in production even when the error has one', async () => {
 			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
-			const err = new RzStepError(500, 'Something went wrong', 'DB error', false, new Error('original'));
+			const err = new StepError(500, 'Something went wrong', 'DB error', false, new Error('original'));
 			const response = apiErrorResponse(err);
 			const body = (await response.json()) as Record<string, unknown>;
 

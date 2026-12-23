@@ -1,9 +1,11 @@
 'use client';
+import type { ActionState } from '@kad-products/shed/response';
+import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveGrowingZone } from '@/actions/growing-zone';
 import { growingZonesSchemas } from '@/schemas';
-import type { ActionState, GrowingZoneDBRead, GrowingZoneFormInput } from '@/types';
+import type { GrowingZoneDBRead, GrowingZoneFormInput } from '@/types';
 import { useAppForm } from './setup/context';
 import { FormDevtools } from './setup/FormDevtools';
 
@@ -21,10 +23,12 @@ export default function GrowingZoneForm({ growingZone }: { growingZone: GrowingZ
 		},
 	});
 
+	const formErrors = formState ? toFormErrors(formState) : undefined;
+
 	return (
 		<>
 			<Form.Root
-				className="rz-form"
+				className="hvst-form"
 				onSubmit={(e: React.FormEvent): void => {
 					e.preventDefault();
 					e.stopPropagation();
@@ -35,8 +39,8 @@ export default function GrowingZoneForm({ growingZone }: { growingZone: GrowingZ
 				<form.AppField name="name">{(field): React.ReactNode => <field.TextInput label="Name" required />}</form.AppField>
 				<form.AppField name="code">{(field): React.ReactNode => <field.TextInput label="Code" required />}</form.AppField>
 				{/* biome-ignore-end lint/nursery/useExplicitType: TanStack Form field render prop — parameter type is a deep internal generic impractical to annotate */}
-				{formState?.errors?._form && <p className="error">{formState.errors._form[0]}</p>}
-				{formState?.success && <p className="success">Growing Zone saved.</p>}
+				{formErrors?.form && <p className="error">{formErrors.form}</p>}
+				{formState && 'data' in formState && <p className="success">Growing Zone saved.</p>}
 				<form.AppForm>
 					<form.SubmitButton label="Save Growing Zone" />
 				</form.AppForm>

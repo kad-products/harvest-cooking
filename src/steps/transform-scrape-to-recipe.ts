@@ -1,18 +1,18 @@
-import { RzStepError } from '@/classes';
+import { StepError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
 import type {
 	ParsedRecipeScrape,
 	ParsedRecipeScrapeCookingMethod,
 	ParsedRecipeScrapeImage,
 	RecipeScrapeJsonLdNode,
 	RecipeScrapeSource,
-	RzLogger,
 } from '@/types';
 import { findRecipeNode } from '@/utils';
 
-export async function transformScrapeToRecipe(source: RecipeScrapeSource, logger: RzLogger): Promise<ParsedRecipeScrape> {
+export async function transformScrapeToRecipe(source: RecipeScrapeSource, logger: Logger): Promise<ParsedRecipeScrape> {
 	const recipe = findRecipeNode(source.jsonld);
 	if (!recipe) {
-		throw new RzStepError(400, 'No Recipe schema found in payload', 'No recipe found in payload');
+		throw new StepError(400, 'No Recipe schema found in payload', 'No recipe found in payload');
 	}
 	logger.info('Found recipe');
 
@@ -55,7 +55,7 @@ export async function transformScrapeToRecipe(source: RecipeScrapeSource, logger
 		return result;
 	} catch (err) {
 		logger.warn('Error transforming JSON-LD payload to recipe', { error: err });
-		throw new RzStepError(
+		throw new StepError(
 			400,
 			'Could not extract a recipe from the page content',
 			`Error transforming JSON-LD payload to recipe: ${err}`,

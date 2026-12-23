@@ -1,13 +1,14 @@
+import type { Logger } from '@kad-products/shed/logger';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { recipeCookingMethods } from '@/models';
-import type { RecipeCookingMethodDBRead, RecipeCookingMethodWriteInput, RzLogger } from '@/types';
+import type { RecipeCookingMethodDBRead, RecipeCookingMethodWriteInput } from '@/types';
 
 export async function updateRecipeCookingMethods(
 	sectionId: string,
 	cookingMethodsData: RecipeCookingMethodWriteInput[],
 	userId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeCookingMethodDBRead[]> {
 	logger.debug(`Updating cooking methods for section ${sectionId}`);
 

@@ -1,6 +1,6 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { IngredientDBRead, RzLogger } from '@/types';
+import type { IngredientDBRead } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({
 	R2_HARVEST_ADMIN_OPERATIONS: {
@@ -65,7 +65,7 @@ function makeFormDataRequest(file: File | null): Request {
 }
 
 describe('_postHandler', () => {
-	let ctx: { user: { id: string }; logger: RzLogger };
+	let ctx: { user: { id: string }; logger: Logger };
 
 	beforeEach(() => {
 		vi.clearAllMocks();

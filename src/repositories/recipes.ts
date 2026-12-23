@@ -1,9 +1,10 @@
+import { InvalidUUIDError, NoRecordFoundError } from '@kad-products/shed/errors';
+import type { Logger } from '@kad-products/shed/logger';
+import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, gt, gte, inArray, isNull, like, lte, or, type SQL, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { ingredientSeasons, ingredients, recipeIngredients, recipeSections, recipes } from '@/models';
-import type { RecipeDBRead, RecipeFilters, RecipeWithSections, RecipeWriteInput, RzLogger } from '@/types';
-import { validateUuid } from './utils';
+import type { RecipeDBRead, RecipeFilters, RecipeWithSections, RecipeWriteInput } from '@/types';
 
 function buildRecipeWhere(filters: RecipeFilters): SQL<unknown> | undefined {
 	return and(
@@ -13,28 +14,23 @@ function buildRecipeWhere(filters: RecipeFilters): SQL<unknown> | undefined {
 	);
 }
 
-export async function countRecipes(filters: RecipeFilters, logger: RzLogger): Promise<number> {
+export async function countRecipes(filters: RecipeFilters, logger: Logger): Promise<number> {
 	logger.debug('Counting recipes');
 	const result = await db.select({ total: sql<number>`count(*)` }).from(recipes).where(buildRecipeWhere(filters));
 	logger.debug('Counted recipes');
 	return result[0].total;
 }
 
-export async function getRecipes(
-	filters: RecipeFilters,
-	limit: number,
-	offset: number,
-	logger: RzLogger,
-): Promise<RecipeDBRead[]> {
+export async function getRecipes(filters: RecipeFilters, limit: number, offset: number, logger: Logger): Promise<RecipeDBRead[]> {
 	logger.debug('Fetching recipes');
 	const rows = await db.select().from(recipes).where(buildRecipeWhere(filters)).limit(limit).offset(offset);
 	logger.debug(`Fetched ${rows.length} recipes`);
 	return rows;
 }
 
-export async function getRecipeById(recipeId: string, logger: RzLogger): Promise<RecipeWithSections> {
+export async function getRecipeById(recipeId: string, logger: Logger): Promise<RecipeWithSections> {
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Fetching recipe ${recipeId}`);
@@ -69,7 +65,7 @@ export async function getRecipeById(recipeId: string, logger: RzLogger): Promise
 	});
 
 	if (!recipe) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	logger.debug(`Fetched recipe ${recipeId}`);
@@ -81,7 +77,7 @@ function normalizeSource(source: string | null | undefined): string | null | und
 	return source.replace(/^https?:\/\//, '').replace(/\/+$/, '');
 }
 
-export async function createRecipe(recipe: RecipeWriteInput, actingUserId: string, logger: RzLogger): Promise<RecipeDBRead> {
+export async function createRecipe(recipe: RecipeWriteInput, actingUserId: string, logger: Logger): Promise<RecipeDBRead> {
 	logger.debug('Creating recipe');
 
 	const insertedRecipes = await db
@@ -98,9 +94,9 @@ export async function createRecipe(recipe: RecipeWriteInput, actingUserId: strin
 	return result;
 }
 
-export async function deleteRecipe(recipeId: string, actingUserId: string, logger: RzLogger): Promise<RecipeDBRead> {
+export async function deleteRecipe(recipeId: string, actingUserId: string, logger: Logger): Promise<RecipeDBRead> {
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Deleting recipe ${recipeId}`);
@@ -111,7 +107,7 @@ export async function deleteRecipe(recipeId: string, actingUserId: string, logge
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	logger.info(`Deleted recipe ${recipeId}`);
@@ -122,10 +118,10 @@ export async function updateRecipeCoverImage(
 	recipeId: string,
 	coverImageId: string,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeDBRead> {
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Setting cover image for recipe ${recipeId}`);
@@ -141,7 +137,7 @@ export async function updateRecipeCoverImage(
 		.returning();
 
 	if (updated.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updated.length, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	logger.info(`Set cover image ${coverImageId} on recipe ${recipeId}`);
@@ -152,7 +148,7 @@ export async function updateRecipe(
 	recipeId: string,
 	recipeData: RecipeWriteInput,
 	actingUserId: string,
-	logger: RzLogger,
+	logger: Logger,
 ): Promise<RecipeDBRead> {
 	logger.debug(`Updating recipe ${recipeId}`);
 
@@ -168,7 +164,7 @@ export async function updateRecipe(
 		.returning();
 
 	if (updatedRecipes.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedRecipes.length, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	const result = updatedRecipes[0];
@@ -198,7 +194,7 @@ function isInSeason(month: number): SQL {
 	) as SQL;
 }
 
-export async function searchRecipes(searchOptions: RecipeSearchOptions, logger: RzLogger): Promise<RecipeDBRead[]> {
+export async function searchRecipes(searchOptions: RecipeSearchOptions, logger: Logger): Promise<RecipeDBRead[]> {
 	const { growingZoneId, term: searchTerm, month: searchMonth } = searchOptions;
 
 	logger.debug(`Searching recipes for growingZoneId ${growingZoneId}, search term ${searchTerm}, and month ${searchMonth}`);

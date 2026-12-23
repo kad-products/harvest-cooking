@@ -1,21 +1,19 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
-vi.mock('cloudflare:workers', () => ({ env: mockEnv }));
+vi.mock('cloudflare:workers', () => ({ env: mockEnv, DurableObject: class {} }));
+
+vi.mock('@kad-products/shed/browser-sessions', () => ({
+	loadSessionFromRequest: vi.fn(),
+	saveSession: vi.fn(),
+}));
 
 vi.mock('@simplewebauthn/server', () => ({
 	generateRegistrationOptions: vi.fn(),
 	verifyRegistrationResponse: vi.fn(),
-}));
-
-vi.mock('@/durable-objects', () => ({
-	sessions: {
-		save: vi.fn(),
-		load: vi.fn(),
-	},
 }));
 
 vi.mock('@/repositories', () => ({
@@ -52,7 +50,7 @@ vi.mock('ua-parser-js', () => ({
 interface MockRequestInfo {
 	request: Request;
 	response: { headers: Headers };
-	ctx: { logger: RzLogger };
+	ctx: { logger: Logger };
 }
 
 const mockRequestInfo: MockRequestInfo = {
@@ -73,8 +71,8 @@ vi.mock('rwsdk/worker', () => ({
 	},
 }));
 
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
 import { generateRegistrationOptions, verifyRegistrationResponse } from '@simplewebauthn/server';
-import { sessions } from '@/durable-objects';
 import { createCredential, createUser } from '@/repositories';
 import { finishPasskeyRegistration, startPasskeyRegistration } from '../registration';
 
@@ -123,12 +121,13 @@ describe('startPasskeyRegistration', () => {
 		vi.clearAllMocks();
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(generateRegistrationOptions).mockResolvedValue(mockOptions as any);
-		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+		vi.mocked(saveSession).mockResolvedValue(undefined as any);
 	});
 
 	it('returns registration options on success', async () => {
 		const result = await startPasskeyRegistration('testuser');
-		expect(result.success).toBe(true);
+		expect(result).toHaveProperty('data');
+		if (!('data' in result)) return;
 		expect(result.data).toEqual(mockOptions);
 	});
 
@@ -142,30 +141,35 @@ describe('startPasskeyRegistration', () => {
 	// came from this server's ceremony and not a replay of a previous one.
 	it('saves the challenge to the session', async () => {
 		await startPasskeyRegistration('testuser');
-		expect(sessions.save).toHaveBeenCalledWith(expect.anything(), { challenge: mockOptions.challenge });
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), expect.anything(), null, expect.anything(), {
+			challenge: mockOptions.challenge,
+		});
 	});
 
 	it('returns a validation error for an invalid username', async () => {
 		const result = await startPasskeyRegistration('');
-		expect(result.success).toBe(false);
-		expect(result.errors?.username).toBeDefined();
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.fields.username).toBeDefined();
 		expect(generateRegistrationOptions).not.toHaveBeenCalled();
 	});
 
 	it('returns an error when generateRegistrationOptions throws', async () => {
 		vi.mocked(generateRegistrationOptions).mockRejectedValue(new Error('WebAuthn unavailable'));
 		const result = await startPasskeyRegistration('testuser');
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toBe('WebAuthn unavailable');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to start passkey registration');
 	});
 
 	it('hides error details in production', async () => {
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(generateRegistrationOptions).mockRejectedValue(new Error('Internal config error'));
 		const result = await startPasskeyRegistration('testuser');
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toBe('Failed to start passkey registration');
-		expect(result.errors?._form?.[0]).not.toContain('Internal config error');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to start passkey registration');
+		expect(toFormErrors(result)?.form).not.toContain('Internal config error');
 	});
 });
 
@@ -182,8 +186,8 @@ describe('finishPasskeyRegistration', () => {
 		mockUAGetDevice.mockReturnValue({ vendor: 'Apple', model: 'MacBook', type: undefined });
 		mockUAGetOS.mockReturnValue({ name: 'macOS', version: '14.0' });
 		mockUAGetBrowser.mockReturnValue({ name: 'Chrome', version: '120.0' });
-		vi.mocked(sessions.load).mockResolvedValue({ challenge: 'stored-challenge' } as any);
-		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: 'stored-challenge' } as any);
+		vi.mocked(saveSession).mockResolvedValue(undefined as any);
 		vi.mocked(verifyRegistrationResponse).mockResolvedValue(mockVerification as any);
 		vi.mocked(createUser).mockResolvedValue(mockUser as any);
 		vi.mocked(createCredential).mockResolvedValue({} as any);
@@ -192,16 +196,17 @@ describe('finishPasskeyRegistration', () => {
 	// The challenge links Phase 1 (start) to Phase 2 (finish). If it's missing from the
 	// session the user either skipped Phase 1 or the session expired — the ceremony cannot proceed.
 	it('returns an error when no challenge is in the session', async () => {
-		vi.mocked(sessions.load).mockResolvedValue(null as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue(null as any);
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toContain('challenge');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toContain('challenge');
 	});
 
 	it('returns an error when the session challenge has been cleared', async () => {
-		vi.mocked(sessions.load).mockResolvedValue({ challenge: null } as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: null } as any);
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(result.success).toBe(false);
+		expect(result).not.toHaveProperty('data');
 	});
 
 	// verifyRegistrationResponse checks the cryptographic attestation from the authenticator:
@@ -210,21 +215,22 @@ describe('finishPasskeyRegistration', () => {
 	it('returns an error when verification fails', async () => {
 		vi.mocked(verifyRegistrationResponse).mockResolvedValue({ verified: false } as any);
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toContain('Invalid');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toContain('Invalid');
 	});
 
 	it('returns an error when verification succeeds but registrationInfo is missing', async () => {
 		vi.mocked(verifyRegistrationResponse).mockResolvedValue({ verified: true, registrationInfo: undefined } as any);
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(result.success).toBe(false);
+		expect(result).not.toHaveProperty('data');
 	});
 
 	// The challenge is single-use. After a successful ceremony it must be cleared so the same
 	// authenticator response can't be replayed to register again.
 	it('clears the challenge from the session after successful verification', async () => {
 		await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(sessions.save).toHaveBeenCalledWith(expect.anything(), { challenge: null });
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), expect.anything(), null, expect.anything(), { challenge: null });
 	});
 
 	it('creates a new user with the provided username', async () => {
@@ -291,16 +297,34 @@ describe('finishPasskeyRegistration', () => {
 		expect(credentialData.name).toContain('HeadlessChrome');
 	});
 
+	it('uses empty string for device name when no User-Agent header is present', async () => {
+		mockRequestInfo.request = new Request('https://example.com/');
+		mockUAGetDevice.mockReturnValueOnce({});
+		mockUAGetOS.mockReturnValueOnce({});
+		mockUAGetBrowser.mockReturnValueOnce({});
+
+		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
+
+		expect(result).toHaveProperty('data');
+		expect(createCredential).toHaveBeenCalledWith(
+			expect.objectContaining({ name: 'Unknown Device' }),
+			'user-id',
+			expect.anything(),
+		);
+	});
+
 	it('returns a validation error for an invalid username', async () => {
 		const result = await finishPasskeyRegistration('', mockRegistration as any);
-		expect(result.success).toBe(false);
-		expect(result.errors?.username).toBeDefined();
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.fields.username).toBeDefined();
 		expect(createUser).not.toHaveBeenCalled();
 	});
 
 	it('returns success when all steps complete', async () => {
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(result.success).toBe(true);
+		expect(result).toHaveProperty('data');
+		if (!('data' in result)) return;
 		expect(result.data).toBe(true);
 	});
 });

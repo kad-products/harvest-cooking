@@ -1,10 +1,15 @@
-import { createNoopLogger } from '@kad-products/shed/logger';
+import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RzLogger } from '@/types';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
 
-vi.mock('cloudflare:workers', () => ({ env: mockEnv }));
+vi.mock('cloudflare:workers', () => ({ env: mockEnv, DurableObject: class {} }));
+
+vi.mock('@kad-products/shed/browser-sessions', () => ({
+	loadSessionFromRequest: vi.fn(),
+	saveSession: vi.fn(),
+}));
 
 vi.mock('@/analytics', () => ({
 	trackLoginAttempt: vi.fn(),
@@ -13,13 +18,6 @@ vi.mock('@/analytics', () => ({
 vi.mock('@simplewebauthn/server', () => ({
 	generateAuthenticationOptions: vi.fn(),
 	verifyAuthenticationResponse: vi.fn(),
-}));
-
-vi.mock('@/durable-objects', () => ({
-	sessions: {
-		save: vi.fn(),
-		load: vi.fn(),
-	},
 }));
 
 vi.mock('@/repositories', () => ({
@@ -39,7 +37,7 @@ vi.mock('../webauthn', () => ({
 interface MockRequestInfo {
 	request: Request;
 	response: { headers: Headers };
-	ctx: { logger: RzLogger };
+	ctx: { logger: Logger };
 }
 
 const mockRequestInfo: MockRequestInfo = {
@@ -54,9 +52,9 @@ vi.mock('rwsdk/worker', () => ({
 	},
 }));
 
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
 import { generateAuthenticationOptions, verifyAuthenticationResponse } from '@simplewebauthn/server';
 import { trackLoginAttempt } from '@/analytics';
-import { sessions } from '@/durable-objects';
 import { getCredentialById, getUserById, updateCredentialCounter } from '@/repositories';
 import { finishPasskeyLogin, startPasskeyLogin } from '../auth';
 
@@ -103,12 +101,13 @@ describe('startPasskeyLogin', () => {
 		vi.clearAllMocks();
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(generateAuthenticationOptions).mockResolvedValue(mockOptions as any);
-		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+		vi.mocked(saveSession).mockResolvedValue(undefined as any);
 	});
 
 	it('returns authentication options on success', async () => {
 		const result = await startPasskeyLogin();
-		expect(result.success).toBe(true);
+		expect(result).toHaveProperty('data');
+		if (!('data' in result)) return;
 		expect(result.data).toEqual(mockOptions);
 	});
 
@@ -117,7 +116,9 @@ describe('startPasskeyLogin', () => {
 	// came from this server's ceremony and not from a replay of a captured response.
 	it('saves the challenge to the session', async () => {
 		await startPasskeyLogin();
-		expect(sessions.save).toHaveBeenCalledWith(expect.anything(), { challenge: mockOptions.challenge });
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), expect.anything(), null, expect.anything(), {
+			challenge: mockOptions.challenge,
+		});
 	});
 
 	// allowCredentials: [] means "any resident key on this device is allowed."
@@ -131,17 +132,19 @@ describe('startPasskeyLogin', () => {
 	it('returns an error when generateAuthenticationOptions throws', async () => {
 		vi.mocked(generateAuthenticationOptions).mockRejectedValue(new Error('WebAuthn config error'));
 		const result = await startPasskeyLogin();
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toBe('WebAuthn config error');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to start passkey login');
 	});
 
 	it('hides error details in production', async () => {
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(generateAuthenticationOptions).mockRejectedValue(new Error('Internal details'));
 		const result = await startPasskeyLogin();
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toBe('Failed to start passkey login');
-		expect(result.errors?._form?.[0]).not.toContain('Internal details');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to start passkey login');
+		expect(toFormErrors(result)?.form).not.toContain('Internal details');
 	});
 });
 
@@ -149,8 +152,8 @@ describe('finishPasskeyLogin', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
-		vi.mocked(sessions.load).mockResolvedValue({ challenge: 'stored-challenge' } as any);
-		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: 'stored-challenge' } as any);
+		vi.mocked(saveSession).mockResolvedValue(undefined as any);
 		vi.mocked(getCredentialById).mockResolvedValue(mockCredential as any);
 		vi.mocked(verifyAuthenticationResponse).mockResolvedValue(mockVerification as any);
 		vi.mocked(updateCredentialCounter).mockResolvedValue(undefined as any);
@@ -160,16 +163,17 @@ describe('finishPasskeyLogin', () => {
 	// The challenge links Phase 1 (start) to Phase 2 (finish). Without it the server has no
 	// way to confirm that the signed response belongs to this ceremony rather than being replayed.
 	it('returns an error when no challenge is in the session', async () => {
-		vi.mocked(sessions.load).mockResolvedValue(null as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue(null as any);
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
-		expect(result.errors?._form?.[0]).toContain('challenge');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toContain('challenge');
 	});
 
 	it('returns an error when the session challenge has been cleared', async () => {
-		vi.mocked(sessions.load).mockResolvedValue({ challenge: null } as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: null } as any);
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
+		expect(result).not.toHaveProperty('data');
 	});
 
 	// login.id is the credential ID chosen by the authenticator. The server looks up its
@@ -177,21 +181,21 @@ describe('finishPasskeyLogin', () => {
 	// was never registered on this server.
 	// getCredentialById throws (never returns null) so this is handled by an inner try/catch
 	// that returns a 400, distinguishing it from unexpected 500 errors from the outer catch.
-	it('returns a 400 error when getCredentialById throws', async () => {
+	it('returns an error when getCredentialById throws', async () => {
 		vi.mocked(getCredentialById).mockRejectedValue(new Error('getCredentialById: matchedCredentials length is 0'));
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(400);
-		expect(result.errors?._form?.[0]).toContain('matchedCredentials');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Credential not found');
 	});
 
 	it('hides credential lookup error details in production', async () => {
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(getCredentialById).mockRejectedValue(new Error('getCredentialById: matchedCredentials length is 0'));
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(400);
-		expect(result.errors?._form?.[0]).toBe('Credential not found');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Credential not found');
 	});
 
 	// verifyAuthenticationResponse cryptographically verifies the authenticator's signature
@@ -200,19 +204,19 @@ describe('finishPasskeyLogin', () => {
 	it('returns an error when verification fails', async () => {
 		vi.mocked(verifyAuthenticationResponse).mockRejectedValue(new Error('Signature check failed'));
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(400);
-		expect(result.errors?._form?.[0]).toContain('Signature check failed');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to verify authentication response');
 	});
 
 	it('hides verification error details in production', async () => {
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 		vi.mocked(verifyAuthenticationResponse).mockRejectedValue(new Error('Signature check failed'));
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(400);
-		expect(result.errors?._form?.[0]).toBe('Failed to verify authentication response');
-		expect(result.errors?._form?.[0]).not.toContain('Signature check failed');
+		expect(result).not.toHaveProperty('data');
+		if ('data' in result) return;
+		expect(toFormErrors(result)?.form).toBe('Failed to verify authentication response');
+		expect(toFormErrors(result)?.form).not.toContain('Signature check failed');
 	});
 
 	it('passes the stored public key and counter to verifyAuthenticationResponse', async () => {
@@ -240,24 +244,27 @@ describe('finishPasskeyLogin', () => {
 	});
 
 	// getUserById throws (never returns null), caught by the outer try/catch.
-	// Unlike getCredentialById it does not have its own inner catch, so it returns 500.
-	it('returns a 500 error when getUserById throws', async () => {
+	// Unlike getCredentialById it does not have its own inner catch, so it returns a generic error.
+	it('returns an error when getUserById throws', async () => {
 		vi.mocked(getUserById).mockRejectedValue(new Error('getUserById: matchedUsers length is 0'));
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(false);
-		expect(result.code).toBe(500);
+		expect(result).not.toHaveProperty('data');
 	});
 
 	// Saving userId establishes the session — subsequent requests will see ctx.user set.
 	// Clearing challenge simultaneously makes it single-use.
 	it('saves the userId to the session and clears the challenge on success', async () => {
 		await finishPasskeyLogin(mockLogin as any);
-		expect(sessions.save).toHaveBeenCalledWith(expect.anything(), { userId: 'user-id', challenge: null });
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), expect.anything(), null, expect.anything(), {
+			userId: 'user-id',
+			challenge: null,
+		});
 	});
 
 	it('returns success when all steps complete', async () => {
 		const result = await finishPasskeyLogin(mockLogin as any);
-		expect(result.success).toBe(true);
+		expect(result).toHaveProperty('data');
+		if (!('data' in result)) return;
 		expect(result.data).toBe(true);
 	});
 });
@@ -271,7 +278,7 @@ describe('analytics tracking', () => {
 	describe('startPasskeyLogin', () => {
 		beforeEach(() => {
 			vi.mocked(generateAuthenticationOptions).mockResolvedValue(mockOptions as any);
-			vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+			vi.mocked(saveSession).mockResolvedValue(undefined as any);
 		});
 
 		it('tracks a successful start attempt', async () => {
@@ -291,8 +298,8 @@ describe('analytics tracking', () => {
 
 	describe('finishPasskeyLogin', () => {
 		beforeEach(() => {
-			vi.mocked(sessions.load).mockResolvedValue({ challenge: 'stored-challenge' } as any);
-			vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+			vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: 'stored-challenge' } as any);
+			vi.mocked(saveSession).mockResolvedValue(undefined as any);
 			vi.mocked(getCredentialById).mockResolvedValue(mockCredential as any);
 			vi.mocked(verifyAuthenticationResponse).mockResolvedValue(mockVerification as any);
 			vi.mocked(updateCredentialCounter).mockResolvedValue(undefined as any);
@@ -300,7 +307,7 @@ describe('analytics tracking', () => {
 		});
 
 		it('tracks a failed attempt when no challenge is in the session', async () => {
-			vi.mocked(sessions.load).mockResolvedValue(null as any);
+			vi.mocked(loadSessionFromRequest).mockResolvedValue(null as any);
 
 			await finishPasskeyLogin(mockLogin as any);
 
