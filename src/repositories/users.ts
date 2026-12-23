@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { users } from '@/models';
 import type { UserDBRead, UserWriteInput } from '@/types';
@@ -21,7 +21,7 @@ export async function updateUser(
 	logger: Logger,
 ): Promise<UserDBRead> {
 	if (!validateUuid(id)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [id, 'User']);
+		throw new InvalidUUIDError(id, 'User');
 	}
 
 	logger.debug(`Updating user ${id}`);
@@ -32,7 +32,7 @@ export async function updateUser(
 		.returning();
 
 	if (updated.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updated.length, 1, 'User']);
+		throw new NoRecordFoundError('User');
 	}
 
 	logger.info(`Updated user ${id}`);
@@ -54,7 +54,7 @@ export async function createUser(username: string, actingUserId: string | null, 
 
 export async function deleteUser(id: string, actingUserId: string | null, logger: Logger): Promise<UserDBRead> {
 	if (!validateUuid(id)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [id, 'User']);
+		throw new InvalidUUIDError(id, 'User');
 	}
 
 	logger.debug(`Deleting user ${id}`);
@@ -65,7 +65,7 @@ export async function deleteUser(id: string, actingUserId: string | null, logger
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'User']);
+		throw new NoRecordFoundError('User');
 	}
 
 	logger.info(`Deleted user ${id}`);
@@ -74,7 +74,7 @@ export async function deleteUser(id: string, actingUserId: string | null, logger
 
 export async function getUserById(id: string, logger: Logger): Promise<UserDBRead> {
 	if (!validateUuid(id)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [id, 'User']);
+		throw new InvalidUUIDError(id, 'User');
 	}
 
 	logger.debug(`Fetching user ${id}`);
@@ -84,7 +84,7 @@ export async function getUserById(id: string, logger: Logger): Promise<UserDBRea
 		.where(and(eq(users.id, id), isNull(users.deletedAt)));
 
 	if (matchedUsers.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [matchedUsers.length, 1, 'User']);
+		throw new NoRecordFoundError('User');
 	}
 
 	return matchedUsers[0];

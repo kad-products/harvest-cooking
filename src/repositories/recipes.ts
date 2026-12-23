@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, gt, gte, inArray, isNull, like, lte, or, type SQL, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { ingredientSeasons, ingredients, recipeIngredients, recipeSections, recipes } from '@/models';
 import type { RecipeDBRead, RecipeFilters, RecipeWithSections, RecipeWriteInput } from '@/types';
@@ -30,7 +30,7 @@ export async function getRecipes(filters: RecipeFilters, limit: number, offset: 
 
 export async function getRecipeById(recipeId: string, logger: Logger): Promise<RecipeWithSections> {
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Fetching recipe ${recipeId}`);
@@ -65,7 +65,7 @@ export async function getRecipeById(recipeId: string, logger: Logger): Promise<R
 	});
 
 	if (!recipe) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	logger.debug(`Fetched recipe ${recipeId}`);
@@ -96,7 +96,7 @@ export async function createRecipe(recipe: RecipeWriteInput, actingUserId: strin
 
 export async function deleteRecipe(recipeId: string, actingUserId: string, logger: Logger): Promise<RecipeDBRead> {
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Deleting recipe ${recipeId}`);
@@ -107,7 +107,7 @@ export async function deleteRecipe(recipeId: string, actingUserId: string, logge
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	logger.info(`Deleted recipe ${recipeId}`);
@@ -121,7 +121,7 @@ export async function updateRecipeCoverImage(
 	logger: Logger,
 ): Promise<RecipeDBRead> {
 	if (!validateUuid(recipeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeId, 'Recipe']);
+		throw new InvalidUUIDError(recipeId, 'Recipe');
 	}
 
 	logger.debug(`Setting cover image for recipe ${recipeId}`);
@@ -137,7 +137,7 @@ export async function updateRecipeCoverImage(
 		.returning();
 
 	if (updated.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updated.length, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	logger.info(`Set cover image ${coverImageId} on recipe ${recipeId}`);
@@ -164,7 +164,7 @@ export async function updateRecipe(
 		.returning();
 
 	if (updatedRecipes.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedRecipes.length, 1, 'Recipe']);
+		throw new NoRecordFoundError('Recipe');
 	}
 
 	const result = updatedRecipes[0];

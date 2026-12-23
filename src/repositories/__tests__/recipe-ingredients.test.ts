@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { RepositoryError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RzRepositoryError } from '@/classes';
 import db from '@/db';
 import { createIngredient, createUser } from '@/repositories';
 import { resetDb } from '../../../tests/mocks/db';
@@ -246,11 +246,11 @@ describe('recipe-ingredients repository', () => {
 		});
 
 		it('throws RzRepositoryError for an invalid UUID', async () => {
-			await expect(updateRecipeIngredient('not-a-uuid', { raw: 'x' }, testUserId, logger)).rejects.toThrow(RzRepositoryError);
+			await expect(updateRecipeIngredient('not-a-uuid', { raw: 'x' }, testUserId, logger)).rejects.toThrow(RepositoryError);
 		});
 
 		it('throws RzRepositoryError when the record does not exist', async () => {
-			await expect(updateRecipeIngredient(randomUUID(), { raw: 'x' }, testUserId, logger)).rejects.toThrow(RzRepositoryError);
+			await expect(updateRecipeIngredient(randomUUID(), { raw: 'x' }, testUserId, logger)).rejects.toThrow(RepositoryError);
 		});
 	});
 });

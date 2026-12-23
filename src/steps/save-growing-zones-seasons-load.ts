@@ -1,6 +1,5 @@
-import { StepError } from '@kad-products/shed/errors';
+import { NoRecordFoundError, RepositoryError, StepError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import {
 	createIngredientSeason,
 	getIngredientSeasonsByIngredientIds,
@@ -68,7 +67,7 @@ export async function saveGrowingZonesSeasonsLoad(
 				try {
 					return await updateIngredientSeason(record.id, payload, userId, logger);
 				} catch (err) {
-					if (err instanceof RzRepositoryError && err.type === RzRepositoryErrorTypes.UnexpectedRecordCount) {
+					if (err instanceof NoRecordFoundError) {
 						return createIngredientSeason({ id: record.id, ...payload }, userId, logger);
 					}
 					throw err;

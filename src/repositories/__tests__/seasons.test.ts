@@ -61,7 +61,7 @@ describe('seasons repository', () => {
 		});
 
 		it('throws when season does not exist', async () => {
-			await expect(getSeasonById(crypto.randomUUID(), logger)).rejects.toThrow('Expected 1 Season record(s), but found 0');
+			await expect(getSeasonById(crypto.randomUUID(), logger)).rejects.toThrow('Season not found');
 		});
 
 		it('returns correct season when multiple exist', async () => {
@@ -157,9 +157,7 @@ describe('seasons repository', () => {
 		});
 
 		it('throws when season does not exist', async () => {
-			await expect(deleteSeason(crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 Season record(s), but found 0',
-			);
+			await expect(deleteSeason(crypto.randomUUID(), testUserId, logger)).rejects.toThrow('Season not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -220,9 +218,7 @@ describe('seasons repository', () => {
 		});
 
 		it('throws when season does not exist', async () => {
-			await expect(updateSeason(crypto.randomUUID(), baseSeasonData, testUserId, logger)).rejects.toThrow(
-				'Expected 1 Season record(s), but found 0',
-			);
+			await expect(updateSeason(crypto.randomUUID(), baseSeasonData, testUserId, logger)).rejects.toThrow('Season not found');
 		});
 
 		it('does not affect other seasons', async () => {

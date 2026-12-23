@@ -1,7 +1,6 @@
-import { StepError } from '@kad-products/shed/errors';
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError, StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 
 vi.mock('@/repositories', () => ({
 	getIngredientsByNames: vi.fn(),
@@ -135,9 +134,7 @@ describe('saveIngredientLoad', () => {
 
 		it('falls back to create with the given id when update finds no record', async () => {
 			const created = makeIngredient({ id: existingId });
-			vi.mocked(updateIngredient).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Ingredient']),
-			);
+			vi.mocked(updateIngredient).mockRejectedValue(new NoRecordFoundError('Ingredient'));
 			vi.mocked(createIngredient).mockResolvedValue(created);
 
 			await saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger);
@@ -154,9 +151,7 @@ describe('saveIngredientLoad', () => {
 		});
 
 		it('rethrows non-UnexpectedRecordCount repo errors from update', async () => {
-			vi.mocked(updateIngredient).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, ['bad-id', 'Ingredient']),
-			);
+			vi.mocked(updateIngredient).mockRejectedValue(new InvalidUUIDError('bad-id', 'Ingredient'));
 
 			await expect(saveIngredientLoad([{ id: existingId, name: 'bacon' }], userId, logger)).rejects.toThrow(StepError);
 		});

@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { imageTypes } from '@/models';
 import type { ImageTypeDBRead, ImageTypeWriteInput } from '@/types';
@@ -15,7 +15,7 @@ export async function getImageTypes(logger: Logger): Promise<ImageTypeDBRead[]> 
 
 export async function getImageTypeById(imageTypeId: string, logger: Logger): Promise<ImageTypeDBRead> {
 	if (!validateUuid(imageTypeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageTypeId, 'ImageType']);
+		throw new InvalidUUIDError(imageTypeId, 'ImageType');
 	}
 
 	logger.debug(`Fetching image type ${imageTypeId}`);
@@ -25,7 +25,7 @@ export async function getImageTypeById(imageTypeId: string, logger: Logger): Pro
 		.where(and(eq(imageTypes.id, imageTypeId), isNull(imageTypes.deletedAt)));
 
 	if (results.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [results.length, 1, 'ImageType']);
+		throw new NoRecordFoundError('ImageType');
 	}
 
 	return results[0];
@@ -39,7 +39,7 @@ export async function getImageTypeByName(name: string, logger: Logger): Promise<
 		.where(and(eq(imageTypes.name, name), isNull(imageTypes.deletedAt)));
 
 	if (results.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [results.length, 1, 'ImageType']);
+		throw new NoRecordFoundError('ImageType');
 	}
 
 	return results[0];
@@ -69,7 +69,7 @@ export async function updateImageType(
 	logger: Logger,
 ): Promise<ImageTypeDBRead> {
 	if (!validateUuid(imageTypeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageTypeId, 'ImageType']);
+		throw new InvalidUUIDError(imageTypeId, 'ImageType');
 	}
 
 	logger.debug(`Updating image type ${imageTypeId}`);
@@ -81,7 +81,7 @@ export async function updateImageType(
 		.returning();
 
 	if (updated.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updated.length, 1, 'ImageType']);
+		throw new NoRecordFoundError('ImageType');
 	}
 
 	logger.info(`Updated image type ${updated[0].id}`);
@@ -90,7 +90,7 @@ export async function updateImageType(
 
 export async function deleteImageType(imageTypeId: string, actingUserId: string, logger: Logger): Promise<ImageTypeDBRead> {
 	if (!validateUuid(imageTypeId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [imageTypeId, 'ImageType']);
+		throw new InvalidUUIDError(imageTypeId, 'ImageType');
 	}
 
 	logger.debug(`Deleting image type ${imageTypeId}`);
@@ -102,7 +102,7 @@ export async function deleteImageType(imageTypeId: string, actingUserId: string,
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'ImageType']);
+		throw new NoRecordFoundError('ImageType');
 	}
 
 	logger.info(`Deleted image type ${deleted[0].id}`);

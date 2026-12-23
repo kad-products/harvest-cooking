@@ -54,7 +54,7 @@ describe('image-types repository', () => {
 		});
 
 		it('throws when image type does not exist', async () => {
-			await expect(getImageTypeById(crypto.randomUUID(), logger)).rejects.toThrow('Expected 1 ImageType record(s), but found 0');
+			await expect(getImageTypeById(crypto.randomUUID(), logger)).rejects.toThrow('ImageType not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -82,14 +82,14 @@ describe('image-types repository', () => {
 		});
 
 		it('throws when name does not exist', async () => {
-			await expect(getImageTypeByName('NONEXISTENT', logger)).rejects.toThrow('Expected 1 ImageType record(s), but found 0');
+			await expect(getImageTypeByName('NONEXISTENT', logger)).rejects.toThrow('ImageType not found');
 		});
 
 		it('throws after the named type is deleted', async () => {
 			const created = await createImageType({ name: 'TEMP_TYPE' }, testUserId, logger);
 			await deleteImageType(created.id, testUserId, logger);
 
-			await expect(getImageTypeByName('TEMP_TYPE', logger)).rejects.toThrow('Expected 1 ImageType record(s), but found 0');
+			await expect(getImageTypeByName('TEMP_TYPE', logger)).rejects.toThrow('ImageType not found');
 		});
 	});
 
@@ -152,7 +152,7 @@ describe('image-types repository', () => {
 
 		it('throws when image type does not exist', async () => {
 			await expect(updateImageType(crypto.randomUUID(), { name: 'ANY' }, testUserId, logger)).rejects.toThrow(
-				'Expected 1 ImageType record(s), but found 0',
+				'ImageType not found',
 			);
 		});
 
@@ -183,9 +183,7 @@ describe('image-types repository', () => {
 		});
 
 		it('throws when image type does not exist', async () => {
-			await expect(deleteImageType(crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 ImageType record(s), but found 0',
-			);
+			await expect(deleteImageType(crypto.randomUUID(), testUserId, logger)).rejects.toThrow('ImageType not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {

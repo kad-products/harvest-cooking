@@ -62,7 +62,7 @@ describe('growing zones repository', () => {
 		});
 
 		it('throws when zone does not exist', async () => {
-			await expect(getGrowingZoneById(randomUUID(), logger)).rejects.toThrow('Expected 1 Growing Zone record(s), but found 0');
+			await expect(getGrowingZoneById(randomUUID(), logger)).rejects.toThrow('Growing Zone not found');
 		});
 
 		it('throws when id is not a valid UUID', async () => {
@@ -88,7 +88,7 @@ describe('growing zones repository', () => {
 			const zone = await createGrowingZone(VALID_ZONE, testUserId, logger);
 			await deleteGrowingZone(zone.id, testUserId, logger);
 
-			await expect(getGrowingZoneById(zone.id, logger)).rejects.toThrow('Expected 1 Growing Zone record(s), but found 0');
+			await expect(getGrowingZoneById(zone.id, logger)).rejects.toThrow('Growing Zone not found');
 		});
 	});
 

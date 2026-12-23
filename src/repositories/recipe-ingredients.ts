@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { recipeIngredients } from '@/models';
 import type { RecipeIngredientDBRead, RecipeIngredientWriteInput } from '@/types';
@@ -110,7 +110,7 @@ export async function updateRecipeIngredient(
 	logger: Logger,
 ): Promise<RecipeIngredientDBRead> {
 	if (!validateUuid(recipeIngredientId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [recipeIngredientId, 'Recipe Ingredient']);
+		throw new InvalidUUIDError(recipeIngredientId, 'Recipe Ingredient');
 	}
 	logger.debug(`Updating recipe ingredient ${recipeIngredientId}`);
 	const [updatedRecipeIngredient] = await db
@@ -123,7 +123,7 @@ export async function updateRecipeIngredient(
 		.where(eq(recipeIngredients.id, recipeIngredientId))
 		.returning();
 	if (!updatedRecipeIngredient) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Recipe Ingredient']);
+		throw new NoRecordFoundError('Recipe Ingredient');
 	}
 
 	logger.info(`Updated ingredient ${recipeIngredientId}`);

@@ -256,7 +256,7 @@ describe('recipes repository', () => {
 		});
 
 		it('throws when recipe does not exist', async () => {
-			await expect(getRecipeById(crypto.randomUUID(), logger)).rejects.toThrow('Expected 1 Recipe record(s), but found 0');
+			await expect(getRecipeById(crypto.randomUUID(), logger)).rejects.toThrow('Recipe not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -401,9 +401,7 @@ describe('recipes repository', () => {
 		});
 
 		it('throws when recipe does not exist', async () => {
-			await expect(deleteRecipe(crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 Recipe record(s), but found 0',
-			);
+			await expect(deleteRecipe(crypto.randomUUID(), testUserId, logger)).rejects.toThrow('Recipe not found');
 		});
 
 		it('throws when id is not a valid uuid', async () => {
@@ -479,7 +477,7 @@ describe('recipes repository', () => {
 
 		it('throws when recipe does not exist', async () => {
 			await expect(updateRecipeCoverImage(crypto.randomUUID(), crypto.randomUUID(), testUserId, logger)).rejects.toThrow(
-				'Expected 1 Recipe record(s), but found 0',
+				'Recipe not found',
 			);
 		});
 
@@ -556,9 +554,7 @@ describe('recipes repository', () => {
 		});
 
 		it('throws when recipe does not exist', async () => {
-			await expect(updateRecipe(crypto.randomUUID(), baseRecipeData, testUserId, logger)).rejects.toThrow(
-				'Expected 1 Recipe record(s), but found 0',
-			);
+			await expect(updateRecipe(crypto.randomUUID(), baseRecipeData, testUserId, logger)).rejects.toThrow('Recipe not found');
 		});
 
 		it('creates recipe without coverImageId when not provided', async () => {

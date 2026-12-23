@@ -1,6 +1,5 @@
-import { StepError } from '@kad-products/shed/errors';
+import { NoRecordFoundError, RepositoryError, StepError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import { createIngredient, getIngredientsByNames, updateIngredient } from '@/repositories';
 import type { IngredientDBRead, IngredientFormInput, IngredientLoadRecord } from '@/types';
 
@@ -35,7 +34,7 @@ export async function saveIngredientLoad(
 				try {
 					return await updateIngredient(record.id, payload, userId, logger);
 				} catch (err) {
-					if (err instanceof RzRepositoryError && err.type === RzRepositoryErrorTypes.UnexpectedRecordCount) {
+					if (err instanceof NoRecordFoundError) {
 						return createIngredient({ id: record.id, ...payload }, userId, logger);
 					}
 					throw err;

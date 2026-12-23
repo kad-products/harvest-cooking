@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { growingZones } from '@/models';
 import type { GrowingZoneDBRead, GrowingZoneFormInput, GrowingZoneWithSeasons } from '@/types';
@@ -15,7 +15,7 @@ export async function getGrowingZones(logger: Logger): Promise<GrowingZoneDBRead
 
 export async function getGrowingZoneById(growingZoneId: string, logger: Logger): Promise<GrowingZoneWithSeasons> {
 	if (!validateUuid(growingZoneId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [growingZoneId, 'Growing Zone']);
+		throw new InvalidUUIDError(growingZoneId, 'Growing Zone');
 	}
 
 	logger.debug(`Fetching growing zone ${growingZoneId}`);
@@ -31,7 +31,7 @@ export async function getGrowingZoneById(growingZoneId: string, logger: Logger):
 	});
 
 	if (!growingZone) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Growing Zone']);
+		throw new NoRecordFoundError('Growing Zone');
 	}
 
 	return growingZone;
@@ -59,7 +59,7 @@ export async function createGrowingZone(
 
 export async function deleteGrowingZone(growingZoneId: string, userId: string, logger: Logger): Promise<GrowingZoneDBRead> {
 	if (!validateUuid(growingZoneId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [growingZoneId, 'Growing Zone']);
+		throw new InvalidUUIDError(growingZoneId, 'Growing Zone');
 	}
 	logger.debug(`Deleting growing zone ${growingZoneId}`);
 
@@ -70,7 +70,7 @@ export async function deleteGrowingZone(growingZoneId: string, userId: string, l
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'Growing Zone']);
+		throw new NoRecordFoundError('Growing Zone');
 	}
 
 	logger.info(`Deleted growing zone ${growingZoneId}`);
@@ -84,7 +84,7 @@ export async function updateGrowingZone(
 	logger: Logger,
 ): Promise<GrowingZoneDBRead> {
 	if (!validateUuid(growingZoneId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [growingZoneId, 'Growing Zone']);
+		throw new InvalidUUIDError(growingZoneId, 'Growing Zone');
 	}
 	logger.debug(`Updating growing zone ${growingZoneId}`);
 
@@ -99,7 +99,7 @@ export async function updateGrowingZone(
 		.returning();
 
 	if (updatedGrowingZones.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedGrowingZones.length, 1, 'Growing Zone']);
+		throw new NoRecordFoundError('Growing Zone');
 	}
 	logger.info(`Updated growing zone ${growingZoneId}`);
 	return updatedGrowingZones[0];

@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { apiKeys } from '@/models';
 import type { ApiKeyDBRead, ApiKeyFormInput } from '@/types';
@@ -18,7 +18,7 @@ export async function getApiKeysByUserId(userId: string, logger: Logger): Promis
 
 export async function getApiKeyById(apiKeyId: string, logger: Logger): Promise<ApiKeyDBRead> {
 	if (!validateUuid(apiKeyId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [apiKeyId, 'ApiKey']);
+		throw new InvalidUUIDError(apiKeyId, 'ApiKey');
 	}
 
 	logger.debug(`Fetching API key ${apiKeyId}`);
@@ -28,7 +28,7 @@ export async function getApiKeyById(apiKeyId: string, logger: Logger): Promise<A
 		.where(and(eq(apiKeys.id, apiKeyId), isNull(apiKeys.deletedAt)));
 
 	if (matchedApiKeys.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [matchedApiKeys.length, 1, 'ApiKey']);
+		throw new NoRecordFoundError('ApiKey');
 	}
 
 	return matchedApiKeys[0];
@@ -42,7 +42,7 @@ export async function getApiKeyByKey(key: string, logger: Logger): Promise<ApiKe
 		.where(and(eq(apiKeys.apiKey, key), isNull(apiKeys.deletedAt)));
 
 	if (matchedApiKeys.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [matchedApiKeys.length, 1, 'ApiKey']);
+		throw new NoRecordFoundError('ApiKey');
 	}
 
 	return matchedApiKeys[0];
@@ -66,7 +66,7 @@ export async function createApiKey(apiKey: ApiKeyFormInput, actingUserId: string
 
 export async function deleteApiKey(apiKeyId: string, actingUserId: string, logger: Logger): Promise<ApiKeyDBRead> {
 	if (!validateUuid(apiKeyId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [apiKeyId, 'ApiKey']);
+		throw new InvalidUUIDError(apiKeyId, 'ApiKey');
 	}
 
 	logger.debug(`Deleting API key ${apiKeyId}`);
@@ -77,7 +77,7 @@ export async function deleteApiKey(apiKeyId: string, actingUserId: string, logge
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'ApiKey']);
+		throw new NoRecordFoundError('ApiKey');
 	}
 
 	logger.info(`Deleted API key ${apiKeyId}`);
@@ -103,7 +103,7 @@ export async function updateApiKey(
 		.returning();
 
 	if (updatedApiKeys.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedApiKeys.length, 1, 'ApiKey']);
+		throw new NoRecordFoundError('ApiKey');
 	}
 
 	logger.info(`Updated API key ${apiKeyId}`);

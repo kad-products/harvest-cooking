@@ -128,7 +128,7 @@ describe('getUserById', () => {
 	it('throws with descriptive error message when user not found', async () => {
 		const nonexistentId = crypto.randomUUID();
 
-		await expect(getUserById(nonexistentId, logger)).rejects.toThrow('Expected 1 User record(s), but found 0');
+		await expect(getUserById(nonexistentId, logger)).rejects.toThrow('User not found');
 	});
 
 	it('throws when id is not a valid uuid', async () => {
@@ -207,7 +207,7 @@ describe('deleteUser', () => {
 	});
 
 	it('throws when user does not exist', async () => {
-		await expect(deleteUser(crypto.randomUUID(), null, logger)).rejects.toThrow('Expected 1 User record(s), but found 0');
+		await expect(deleteUser(crypto.randomUUID(), null, logger)).rejects.toThrow('User not found');
 	});
 
 	it('throws when id is not a valid uuid', async () => {
@@ -239,9 +239,7 @@ describe('updateUser', () => {
 	});
 
 	it('throws when user does not exist', async () => {
-		await expect(updateUser(crypto.randomUUID(), { role: 'ADMIN' }, 'actor-id', logger)).rejects.toThrow(
-			'Expected 1 User record(s), but found 0',
-		);
+		await expect(updateUser(crypto.randomUUID(), { role: 'ADMIN' }, 'actor-id', logger)).rejects.toThrow('User not found');
 	});
 
 	it('throws when id is not a valid uuid', async () => {
@@ -255,9 +253,7 @@ describe('updateUser', () => {
 		const target = await createUser('target', null, logger);
 		await deleteUser(target.id, actor.id, logger);
 
-		await expect(updateUser(target.id, { role: 'ADMIN' }, actor.id, logger)).rejects.toThrow(
-			'Expected 1 User record(s), but found 0',
-		);
+		await expect(updateUser(target.id, { role: 'ADMIN' }, actor.id, logger)).rejects.toThrow('User not found');
 	});
 });
 

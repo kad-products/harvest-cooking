@@ -1,7 +1,6 @@
-import { StepError } from '@kad-products/shed/errors';
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError, StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 
 vi.mock('@/repositories', () => ({
 	getIngredientsByNames: vi.fn(),
@@ -215,9 +214,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 		});
 
 		it('falls back to create with the given season ID when update finds no record', async () => {
-			vi.mocked(updateIngredientSeason).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Ingredient Season']),
-			);
+			vi.mocked(updateIngredientSeason).mockRejectedValue(new NoRecordFoundError('Ingredient Season'));
 
 			await saveGrowingZonesSeasonsLoad(
 				[{ id: seasonId, ingredientId, startMonth: 6, endMonth: 9 }],
@@ -245,9 +242,7 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 		});
 
 		it('rethrows non-UnexpectedRecordCount errors from update as StepError', async () => {
-			vi.mocked(updateIngredientSeason).mockRejectedValue(
-				new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, ['bad-id', 'Ingredient Season']),
-			);
+			vi.mocked(updateIngredientSeason).mockRejectedValue(new InvalidUUIDError('bad-id', 'Ingredient Season'));
 
 			await expect(
 				saveGrowingZonesSeasonsLoad([{ id: seasonId, ingredientId, startMonth: 6, endMonth: 9 }], growingZoneId, userId, logger),

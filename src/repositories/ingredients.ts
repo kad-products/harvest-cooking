@@ -1,14 +1,14 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { ingredients, verifications } from '@/models';
 import type { IngredientDBRead, IngredientFormInput, IngredientWithSeasons, VerificationDBRead } from '@/types';
 
 export async function getIngredientById(ingredientId: string, logger: Logger): Promise<IngredientWithSeasons> {
 	if (!validateUuid(ingredientId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);
+		throw new InvalidUUIDError(ingredientId, 'Ingredient');
 	}
 
 	logger.debug(`Fetching ingredient ${ingredientId}`);
@@ -25,7 +25,7 @@ export async function getIngredientById(ingredientId: string, logger: Logger): P
 	});
 
 	if (!ingredient) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Ingredient']);
+		throw new NoRecordFoundError('Ingredient');
 	}
 
 	return ingredient;
@@ -72,7 +72,7 @@ export async function updateIngredient(
 	logger: Logger,
 ): Promise<IngredientDBRead> {
 	if (!validateUuid(ingredientId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);
+		throw new InvalidUUIDError(ingredientId, 'Ingredient');
 	}
 
 	ingredient.name = normalizeApostrophes(ingredient.name);
@@ -85,7 +85,7 @@ export async function updateIngredient(
 		.returning();
 
 	if (!updatedIngredient) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [0, 1, 'Ingredient']);
+		throw new NoRecordFoundError('Ingredient');
 	}
 
 	logger.info(`Updated ingredient ${updatedIngredient.id}`);
@@ -197,7 +197,7 @@ export async function verifyIngredient(
 	logger: Logger,
 ): Promise<{ ingredient: IngredientDBRead; verification: VerificationDBRead }> {
 	if (!validateUuid(ingredientId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);
+		throw new InvalidUUIDError(ingredientId, 'Ingredient');
 	}
 	logger.debug(`Verifying ingredient ${ingredientId}`);
 

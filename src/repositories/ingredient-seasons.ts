@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { ingredientSeasons, verifications } from '@/models';
 import type { IngredientSeasonDBRead, IngredientSeasonWriteInput, VerificationDBRead } from '@/types';
@@ -56,11 +56,11 @@ export async function createIngredientSeason(
 ): Promise<IngredientSeasonDBRead> {
 	logger.debug('Creating ingredient season');
 	if (ingredientSeason.id && !validateUuid(ingredientSeason.id)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientSeason.id, 'Ingredient Season']);
+		throw new InvalidUUIDError(ingredientSeason.id, 'Ingredient Season');
 	}
 
 	if (!validateUuid(ingredientSeason.ingredientId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientSeason.ingredientId, 'Ingredient']);
+		throw new InvalidUUIDError(ingredientSeason.ingredientId, 'Ingredient');
 	}
 
 	const createdIngredientSeason = await db
@@ -84,7 +84,7 @@ export async function updateIngredientSeason(
 ): Promise<IngredientSeasonDBRead> {
 	logger.debug(`Updating ingredient season ${ingredientSeasonId}`);
 	if (!validateUuid(ingredientSeasonId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientSeasonId, 'Ingredient Season']);
+		throw new InvalidUUIDError(ingredientSeasonId, 'Ingredient Season');
 	}
 
 	const updatedSeasons = await db
@@ -98,7 +98,7 @@ export async function updateIngredientSeason(
 		.returning();
 
 	if (updatedSeasons.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updatedSeasons.length, 1, 'Ingredient Season']);
+		throw new NoRecordFoundError('Ingredient Season');
 	}
 	logger.info(`Updated ingredient season ${ingredientSeasonId}`);
 	return updatedSeasons[0];
@@ -110,7 +110,7 @@ export async function deleteIngredientSeason(
 	logger: Logger,
 ): Promise<IngredientSeasonDBRead> {
 	if (!validateUuid(ingredientSeasonId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientSeasonId, 'Ingredient Season']);
+		throw new InvalidUUIDError(ingredientSeasonId, 'Ingredient Season');
 	}
 
 	logger.debug(`Deleting ingredient season ${ingredientSeasonId}`);
@@ -121,7 +121,7 @@ export async function deleteIngredientSeason(
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'Ingredient Season']);
+		throw new NoRecordFoundError('Ingredient Season');
 	}
 
 	logger.info(`Deleted season ${ingredientSeasonId}`);
@@ -135,10 +135,10 @@ export async function verifyIngredientSeason(
 	logger: Logger,
 ): Promise<{ ingredientSeason: IngredientSeasonDBRead; verification: VerificationDBRead }> {
 	if (!validateUuid(ingredientSeasonId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientSeasonId, 'Ingredient Season']);
+		throw new InvalidUUIDError(ingredientSeasonId, 'Ingredient Season');
 	}
 	if (!validateUuid(ingredientId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [ingredientId, 'Ingredient']);
+		throw new InvalidUUIDError(ingredientId, 'Ingredient');
 	}
 	logger.debug(`Verifying ingredient season ${ingredientSeasonId}`);
 

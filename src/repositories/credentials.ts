@@ -1,7 +1,7 @@
+import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { RzRepositoryError, RzRepositoryErrorTypes } from '@/classes';
 import db from '@/db';
 import { credentials } from '@/models';
 import type { CredentialDBRead, CredentialWriteInput } from '@/types';
@@ -23,7 +23,7 @@ export async function createCredential(
 
 export async function deleteCredential(credentialId: string, actingUserId: string, logger: Logger): Promise<CredentialDBRead> {
 	if (!validateUuid(credentialId)) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.InvalidUUID, [credentialId, 'Credential']);
+		throw new InvalidUUIDError(credentialId, 'Credential');
 	}
 
 	logger.debug(`Deleting credential ${credentialId}`);
@@ -34,7 +34,7 @@ export async function deleteCredential(credentialId: string, actingUserId: strin
 		.returning();
 
 	if (deleted.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [deleted.length, 1, 'Credential']);
+		throw new NoRecordFoundError('Credential');
 	}
 
 	logger.info(`Deleted credential ${credentialId}`);
@@ -60,7 +60,7 @@ export async function getCredentialById(credentialId: string, logger: Logger): P
 		.where(and(eq(credentials.credentialId, credentialId), isNull(credentials.deletedAt)));
 
 	if (matchedCredentials.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [matchedCredentials.length, 1, 'Credential']);
+		throw new NoRecordFoundError('Credential');
 	}
 
 	return matchedCredentials[0];
@@ -80,7 +80,7 @@ export async function updateCredentialCounter(
 		.returning();
 
 	if (updated.length !== 1) {
-		throw new RzRepositoryError(RzRepositoryErrorTypes.UnexpectedRecordCount, [updated.length, 1, 'Credential']);
+		throw new NoRecordFoundError('Credential');
 	}
 
 	logger.info(`Updated credential counter for ${credentialId} to ${counter}`);
