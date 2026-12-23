@@ -1,4 +1,4 @@
-import { NoRecordFoundError, RepositoryError, StepError } from '@kad-products/shed/errors';
+import { NoRecordFoundError, StepError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import {
 	createIngredientSeason,

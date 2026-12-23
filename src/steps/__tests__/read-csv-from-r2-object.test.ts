@@ -152,7 +152,7 @@ describe('readCsvFromR2Object', () => {
 				data: [],
 				errors: [{ type: 'Quotes', code: 'MissingQuotes', message: 'Closing quote is missing', row: 0 }],
 				meta: {} as any,
-			});
+			} as any);
 			const bucket = makeBucket(makeR2Object('name,value'));
 
 			await expect(readCsvFromR2Object(bucket, 'test-key', logger)).rejects.toMatchObject({ code: 500 });

@@ -1,4 +1,4 @@
-import { InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@kad-products/shed/errors';
+import { InvalidUUIDError, NoRecordFoundError } from '@kad-products/shed/errors';
 import type { Logger } from '@kad-products/shed/logger';
 import { validateUuid } from '@kad-products/shed/utils';
 import { and, eq, gt, gte, inArray, isNull, like, lte, or, type SQL, sql } from 'drizzle-orm';

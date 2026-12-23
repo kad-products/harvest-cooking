@@ -1,4 +1,4 @@
-import { InvalidUUIDError, NoRecordFoundError, RepositoryError, StepError } from '@kad-products/shed/errors';
+import { InvalidUUIDError, NoRecordFoundError, StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
