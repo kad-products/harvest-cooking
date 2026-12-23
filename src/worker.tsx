@@ -1,4 +1,5 @@
 import { botMiddleware, createLoggerMiddleware, headersMiddleware } from '@kad-products/shed/middleware';
+import { handlePageError } from '@kad-products/shed/worker-error';
 import { except, prefix, render, route } from 'rwsdk/router';
 import { type DefaultAppContext, defineApp, type RequestInfo } from 'rwsdk/worker';
 import apiRoutes from '@/api/routes';
@@ -18,7 +19,6 @@ import recipeRoutes from '@/pages/recipes/routes';
 import Pages__root from '@/pages/root';
 import seasonRoutes from '@/pages/seasons/routes';
 import testBridgeRoutes from '@/test-bridge';
-import { handlePageError } from '@/worker-error';
 
 export { SessionDurableObject } from '@/durable-objects';
 export * from '@/workflows';

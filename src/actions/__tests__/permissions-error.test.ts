@@ -9,9 +9,9 @@
 
 import { AccessError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
+import { handlePageError } from '@kad-products/shed/worker-error';
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
 import { describe, expect, it } from 'vitest';
-import { handlePageError } from '../../worker-error';
 
 function makeReqInfo(url: string): RequestInfo<DefaultAppContext> {
 	return {
