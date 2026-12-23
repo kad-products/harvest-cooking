@@ -1,3 +1,9 @@
+## [1.76.1](https://github.com/kad-products/harvest-cooking/compare/v1.76.0...v1.76.1) (2026-12-23)
+
+### Bug Fixes
+
+* remove old do class ([c6ce863](https://github.com/kad-products/harvest-cooking/commit/c6ce8632763fe9d0a06390d47440beb3a91f07ec))
+
 ## [1.76.0](https://github.com/kad-products/harvest-cooking/compare/v1.75.6...v1.76.0) (2026-12-23)
 
 ### Features
