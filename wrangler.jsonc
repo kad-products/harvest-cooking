@@ -100,14 +100,6 @@
 					"migrations_pattern": "drizzle/*/migration.sql"
 				}
 			],
-			"durable_objects": {
-				"bindings": [
-					{
-						"class_name": "SessionDurableObject",
-						"name": "SESSION_DURABLE_OBJECT"
-					}
-				]
-			},
 			"r2_buckets": [
 				{
 					"binding": "R2_HARVEST_RECIPE_UPLOADS",
@@ -185,14 +177,6 @@
 					"migrations_pattern": "drizzle/*/migration.sql"
 				}
 			],
-			"durable_objects": {
-				"bindings": [
-					{
-						"class_name": "SessionDurableObject",
-						"name": "SESSION_DURABLE_OBJECT"
-					}
-				]
-			},
 			"r2_buckets": [
 				{
 					"binding": "R2_HARVEST_RECIPE_UPLOADS",
@@ -262,14 +246,6 @@
 					"migrations_pattern": "drizzle/*/migration.sql"
 				}
 			],
-			"durable_objects": {
-				"bindings": [
-					{
-						"class_name": "SessionDurableObject",
-						"name": "SESSION_DURABLE_OBJECT"
-					}
-				]
-			},
 			"r2_buckets": [
 				{
 					"binding": "R2_HARVEST_RECIPE_UPLOADS",
