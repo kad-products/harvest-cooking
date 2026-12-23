@@ -1,11 +1,12 @@
 'use client';
+import type { ActionState } from '@kad-products/shed/response';
 import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { clearPermissionsOverride, savePermissionsOverride } from '@/actions/permissions';
 import permissions from '@/data/permissions';
 import { permissionsOverrideSchemas } from '@/schemas';
-import type { ActionState, Permission } from '@/types';
+import type { Permission } from '@/types';
 import { useAppForm } from './setup/context';
 import { FormDevtools } from './setup/FormDevtools';
 

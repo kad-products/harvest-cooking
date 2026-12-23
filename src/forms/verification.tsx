@@ -1,10 +1,11 @@
 'use client';
+import type { ActionState } from '@kad-products/shed/response';
 import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveVerification } from '@/actions/verifications';
 import { verificationsSchemas } from '@/schemas';
-import type { ActionState, VerificationDBRead, VerificationFormInput } from '@/types';
+import type { VerificationDBRead, VerificationFormInput } from '@/types';
 import { useAppForm } from './setup/context';
 import { FormDevtools } from './setup/FormDevtools';
 

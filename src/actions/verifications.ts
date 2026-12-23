@@ -1,11 +1,12 @@
 'use server';
 import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { verifyIngredient, verifyIngredientSeason } from '@/repositories';
 import { verificationsSchemas } from '@/schemas';
-import type { ActionState, VerificationDBRead, VerificationFormInput } from '@/types';
+import type { VerificationDBRead, VerificationFormInput } from '@/types';
 
 export const saveVerification = serverAction([
 	requireAuthentication,

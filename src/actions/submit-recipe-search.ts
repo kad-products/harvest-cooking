@@ -1,10 +1,11 @@
 'use server';
 import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requirePermissions } from '@/interrupters';
 import { searchRecipes } from '@/repositories';
-import type { ActionState, InSeasonRecipeSearchFormInput, RecipeDBRead } from '@/types';
+import type { InSeasonRecipeSearchFormInput, RecipeDBRead } from '@/types';
 
 export const submitRecipeSearch = serverAction([requirePermissions('recipes:read'), _submitRecipeSearch]);
 

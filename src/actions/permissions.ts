@@ -1,11 +1,12 @@
 'use server';
 import { env } from 'cloudflare:workers';
 import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { permissionsOverrideSchemas } from '@/schemas';
-import type { ActionState, Permission, Session } from '@/types';
+import type { Permission, Session } from '@/types';
 
 export const savePermissionsOverride = serverAction([
 	requireAuthentication,

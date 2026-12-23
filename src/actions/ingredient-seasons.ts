@@ -1,11 +1,12 @@
 'use server';
 import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createIngredientSeason, updateIngredientSeason } from '@/repositories';
 import { ingredientSeasonsSchemas } from '@/schemas';
-import type { ActionState, IngredientSeasonDBRead, IngredientSeasonFormInput } from '@/types';
+import type { IngredientSeasonDBRead, IngredientSeasonFormInput } from '@/types';
 
 export const saveIngredientSeason = serverAction([
 	requireAuthentication,

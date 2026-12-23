@@ -1,12 +1,13 @@
 'use server';
 
 import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createApiKey, updateApiKey } from '@/repositories';
 import { apiKeysSchemas } from '@/schemas';
-import type { ActionState, ApiKeyDBRead, ApiKeyFormInput } from '@/types';
+import type { ApiKeyDBRead, ApiKeyFormInput } from '@/types';
 
 export const saveApiKey = serverAction([
 	requireAuthentication,

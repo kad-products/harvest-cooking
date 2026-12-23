@@ -1,13 +1,14 @@
 'use server';
 import { env } from 'cloudflare:workers';
 import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { generateRegistrationOptions, type RegistrationResponseJSON, verifyRegistrationResponse } from '@simplewebauthn/server';
 import { requestInfo } from 'rwsdk/worker';
 import { UAParser as uap } from 'ua-parser-js';
 import { createCredential, createUser } from '@/repositories';
 import { usersSchemas } from '@/schemas';
-import type { ActionState, Session } from '@/types';
+import type { Session } from '@/types';
 import { getWebAuthnConfig } from './webauthn';
 
 // No serverAction() wrapper — these functions have no meaningful interruptors. See src/actions/readme.md.

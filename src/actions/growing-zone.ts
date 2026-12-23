@@ -1,11 +1,12 @@
 'use server';
 import { env } from 'cloudflare:workers';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createGrowingZone, updateGrowingZone } from '@/repositories';
 import { growingZonesSchemas } from '@/schemas';
-import type { ActionState, GrowingZoneDBRead, GrowingZoneFormInput } from '@/types';
+import type { GrowingZoneDBRead, GrowingZoneFormInput } from '@/types';
 
 export const saveGrowingZone = serverAction([
 	requireAuthentication,

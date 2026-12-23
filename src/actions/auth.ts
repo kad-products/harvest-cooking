@@ -1,6 +1,7 @@
 'use server';
 import { env } from 'cloudflare:workers';
 import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
+import type { ActionState } from '@kad-products/shed/response';
 import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import {
 	type AuthenticationResponseJSON,
@@ -11,7 +12,7 @@ import {
 import { requestInfo } from 'rwsdk/worker';
 import { trackLoginAttempt } from '@/analytics';
 import { getCredentialById, getUserById, updateCredentialCounter } from '@/repositories';
-import type { ActionState, CredentialDBRead, Session } from '@/types';
+import type { CredentialDBRead, Session } from '@/types';
 import { getWebAuthnConfig } from './webauthn';
 
 // No serverAction() wrapper — these functions have no meaningful interruptors. See src/actions/readme.md.

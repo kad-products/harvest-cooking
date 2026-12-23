@@ -1,10 +1,11 @@
 'use client';
+import type { ActionState } from '@kad-products/shed/response';
 import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveIngredient } from '@/actions/ingredients';
 import { ingredientsSchemas } from '@/schemas';
-import type { ActionState, IngredientDBRead, IngredientFormInput } from '@/types';
+import type { IngredientDBRead, IngredientFormInput } from '@/types';
 import { useAppForm } from './setup/context';
 import { FormDevtools } from './setup/FormDevtools';
 
