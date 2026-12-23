@@ -1,9 +1,10 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
 import { requestInfo, serverAction } from 'rwsdk/worker';
-import { sessions } from '@/durable-objects';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { permissionsOverrideSchemas } from '@/schemas';
-import type { ActionState, Permission } from '@/types';
+import type { ActionState, Permission, Session } from '@/types';
 import { errorResponse, successResponse } from './utils';
 
 export const savePermissionsOverride = serverAction([
@@ -22,7 +23,7 @@ export const clearPermissionsOverride = serverAction([
  * @private - exported for testing only, do not use directly
  */
 export async function _savePermissionsOverride(formData: { permissions: Permission[] }): Promise<ActionState<Permission[]>> {
-	const { ctx, response } = requestInfo;
+	const { ctx, response, request } = requestInfo;
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication in serverAction chain
 	const userId = ctx.user!.id;
 
@@ -35,11 +36,11 @@ export async function _savePermissionsOverride(formData: { permissions: Permissi
 	}
 
 	try {
-		const currentSessionData = await sessions.load(requestInfo.request);
+		const currentSessionData = await loadSessionFromRequest<Session>(env, request, response.headers);
 		if (!currentSessionData) {
 			return errorResponse('No active session', 400);
 		}
-		await sessions.save(response.headers, {
+		await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, {
 			...currentSessionData,
 			permissionsOverride: parsed.data.permissions,
 		});
@@ -56,19 +57,19 @@ export async function _savePermissionsOverride(formData: { permissions: Permissi
  * @private - exported for testing only, do not use directly
  */
 export async function _clearPermissionsOverride(): Promise<ActionState<Permission[]>> {
-	const { ctx, response } = requestInfo;
+	const { ctx, response, request } = requestInfo;
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication in serverAction chain
 	const userId = ctx.user!.id;
 
 	try {
-		const currentSessionData = await sessions.load(requestInfo.request);
+		const currentSessionData = await loadSessionFromRequest<Session>(env, request, response.headers);
 		// this really should never be possible since the session middleware will generate a session if one doesn't exist, but we'll check to satisfy TypeScript and just return a 400 if it somehow happens
 		if (!currentSessionData) {
 			return errorResponse('No active session', 400);
 		}
 		const { permissionsOverride, ...restSessionData } = currentSessionData;
 
-		await sessions.save(response.headers, restSessionData);
+		await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, restSessionData);
 		requestInfo.ctx.logger.info('Permissions override cleared', { userId });
 
 		return successResponse<Permission[]>(ctx.permissions, 200);

@@ -12,7 +12,7 @@ vi.mock('@/durable-objects', () => ({
 	},
 }));
 
-import { sessions } from '@/durable-objects';
+import { clearSession } from '@kad-products/shed/browser-sessions';
 import { getUserById } from '@/repositories';
 import userMiddleware from '../user';
 
@@ -87,6 +87,6 @@ describe('userMiddleware', () => {
 
 		await userMiddleware(mockRequestInfo as any);
 
-		expect(sessions.remove).toHaveBeenCalledWith(mockRequestInfo.request, expect.any(Headers));
+		expect(clearSession).toHaveBeenCalledWith(mockRequestInfo.request, expect.any(Headers));
 	});
 });

@@ -1,11 +1,12 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
 import { generateRegistrationOptions, type RegistrationResponseJSON, verifyRegistrationResponse } from '@simplewebauthn/server';
 import { requestInfo } from 'rwsdk/worker';
 import { UAParser as uap } from 'ua-parser-js';
-import { sessions } from '@/durable-objects';
 import { createCredential, createUser } from '@/repositories';
 import { usersSchemas } from '@/schemas';
-import type { ActionState } from '@/types';
+import type { ActionState, Session } from '@/types';
 import { errorResponse, getWebAuthnConfig, successResponse } from './utils';
 
 // No serverAction() wrapper — these functions have no meaningful interruptors. See src/actions/readme.md.
@@ -20,7 +21,7 @@ export async function startPasskeyRegistration(username: string): Promise<Action
 
 	try {
 		const { rpName, rpID } = getWebAuthnConfig(requestInfo.request);
-		const { response } = requestInfo;
+		const { ctx, response, request } = requestInfo;
 
 		const options = await generateRegistrationOptions({
 			rpName,
@@ -34,7 +35,9 @@ export async function startPasskeyRegistration(username: string): Promise<Action
 			},
 		});
 
-		await sessions.save(response.headers, { challenge: options.challenge });
+		await saveSession<Session>(env, request.url, ctx.session?.sessionId ?? null, response.headers, {
+			challenge: options.challenge,
+		});
 
 		return successResponse(options);
 	} catch (err) {
@@ -46,10 +49,10 @@ export async function finishPasskeyRegistration(
 	username: string,
 	registration: RegistrationResponseJSON,
 ): Promise<ActionState<boolean>> {
-	const { request, response } = requestInfo;
+	const { ctx, request, response } = requestInfo;
 	const { origin } = getWebAuthnConfig(requestInfo.request);
 
-	const session = await sessions.load(request);
+	const session = await loadSessionFromRequest<Session>(env, request, response.headers);
 	const challenge = session?.challenge;
 
 	if (!challenge) {
@@ -67,7 +70,7 @@ export async function finishPasskeyRegistration(
 		return errorResponse('Invalid passkey registration', 400);
 	}
 
-	await sessions.save(response.headers, { challenge: null });
+	await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, { challenge: null });
 
 	const userParsed = usersSchemas.form.safeParse({ username });
 	if (!userParsed.success) {

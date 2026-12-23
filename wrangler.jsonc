@@ -16,12 +16,6 @@
 		"LOG_LEVEL": "debug",
 		"LOG_LEVEL_TASK_OVERRIDE": ""
 	},
-	"migrations": [
-		{
-			"tag": "v1",
-			"new_sqlite_classes": ["SessionDurableObject"]
-		}
-	],
 	"analytics_engine_datasets": [
 		{
 			"binding": "AED_LOGIN_ATTEMPTS",
@@ -36,14 +30,16 @@
 			"dataset": "scrape_attempts_local"
 		}
 	],
-	// Top-level bindings used by wrangler dev (local/miniflare)
 	"durable_objects": {
 		"bindings": [
 			{
-				"name": "SESSION_DURABLE_OBJECT",
-				"class_name": "SessionDurableObject"
+				"name": "DO_BROWSER_SESSION",
+				"class_name": "BrowserSessionDurableObject"
 			}
 		]
+	},
+	"exports": {
+		"BrowserSessionDurableObject": { "type": "durable-object", "storage": "sqlite" }
 	},
 	"d1_databases": [
 		{
@@ -90,7 +86,7 @@
 		}
 	],
 	"secrets": {
-		"required": ["SESSION_SECRET_KEY"]
+		"required": ["BROWSER_SESSION_SIGNING_KEY", "SESSION_SECRET_KEY"]
 	},
 	"env": {
 		"integration": {
@@ -161,10 +157,12 @@
 				}
 			],
 			"vars": {
-				"WEBAUTHN_APP_NAME": "harvest-cooking",
 				"KAD_PRODUCTS_ENVIRONMENT": "integration",
 				"LOG_LEVEL": "info",
-				"LOG_LEVEL_TASK_OVERRIDE": ""
+				"LOG_LEVEL_TASK_OVERRIDE": "",
+				"SESSION_ID_COOKIE_KEY": "harvest-cooking-session-id",
+				"SESSION_TIMEOUT_SECONDS": 1209600,
+				"WEBAUTHN_APP_NAME": "harvest-cooking"
 			},
 			"routes": [
 				{
@@ -230,10 +228,12 @@
 				}
 			],
 			"vars": {
-				"WEBAUTHN_APP_NAME": "harvest-cooking",
 				"KAD_PRODUCTS_ENVIRONMENT": "staging",
 				"LOG_LEVEL": "info",
-				"LOG_LEVEL_TASK_OVERRIDE": ""
+				"LOG_LEVEL_TASK_OVERRIDE": "",
+				"SESSION_ID_COOKIE_KEY": "harvest-cooking-session-id",
+				"SESSION_TIMEOUT_SECONDS": 1209600,
+				"WEBAUTHN_APP_NAME": "harvest-cooking"
 			},
 			"routes": [
 				{
@@ -305,10 +305,12 @@
 				}
 			],
 			"vars": {
-				"WEBAUTHN_APP_NAME": "harvest-cooking",
 				"KAD_PRODUCTS_ENVIRONMENT": "production",
 				"LOG_LEVEL": "info",
-				"LOG_LEVEL_TASK_OVERRIDE": ""
+				"LOG_LEVEL_TASK_OVERRIDE": "",
+				"SESSION_ID_COOKIE_KEY": "harvest-cooking-session-id",
+				"SESSION_TIMEOUT_SECONDS": 1209600,
+				"WEBAUTHN_APP_NAME": "harvest-cooking"
 			},
 			"secrets": {
 				"required": ["SESSION_SECRET_KEY"]

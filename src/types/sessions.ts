@@ -1,10 +1,7 @@
+import type { Session as BrowserSession } from '@kad-products/shed/browser-sessions';
 import type { Permission } from './permissions';
 
-export interface Session {
-	userId?: string | null;
+export type Session = BrowserSession<{
 	challenge?: string | null;
-	lastAccessedAt: number;
 	permissionsOverride?: Permission[];
-}
-
-export type SessionError = 'Invalid session' | 'Session expired';
+}>;

@@ -72,8 +72,8 @@ vi.mock('rwsdk/worker', () => ({
 	},
 }));
 
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
 import { generateRegistrationOptions, verifyRegistrationResponse } from '@simplewebauthn/server';
-import { sessions } from '@/durable-objects';
 import { createCredential, createUser } from '@/repositories';
 import { finishPasskeyRegistration, startPasskeyRegistration } from '../registration';
 
@@ -122,7 +122,7 @@ describe('startPasskeyRegistration', () => {
 		vi.clearAllMocks();
 		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
 		vi.mocked(generateRegistrationOptions).mockResolvedValue(mockOptions as any);
-		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+		vi.mocked(saveSession).mockResolvedValue(undefined as any);
 	});
 
 	it('returns registration options on success', async () => {
@@ -141,7 +141,7 @@ describe('startPasskeyRegistration', () => {
 	// came from this server's ceremony and not a replay of a previous one.
 	it('saves the challenge to the session', async () => {
 		await startPasskeyRegistration('testuser');
-		expect(sessions.save).toHaveBeenCalledWith(expect.anything(), { challenge: mockOptions.challenge });
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), { challenge: mockOptions.challenge });
 	});
 
 	it('returns a validation error for an invalid username', async () => {
@@ -181,8 +181,8 @@ describe('finishPasskeyRegistration', () => {
 		mockUAGetDevice.mockReturnValue({ vendor: 'Apple', model: 'MacBook', type: undefined });
 		mockUAGetOS.mockReturnValue({ name: 'macOS', version: '14.0' });
 		mockUAGetBrowser.mockReturnValue({ name: 'Chrome', version: '120.0' });
-		vi.mocked(sessions.load).mockResolvedValue({ challenge: 'stored-challenge' } as any);
-		vi.mocked(sessions.save).mockResolvedValue(undefined as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: 'stored-challenge' } as any);
+		vi.mocked(saveSession).mockResolvedValue(undefined as any);
 		vi.mocked(verifyRegistrationResponse).mockResolvedValue(mockVerification as any);
 		vi.mocked(createUser).mockResolvedValue(mockUser as any);
 		vi.mocked(createCredential).mockResolvedValue({} as any);
@@ -191,14 +191,14 @@ describe('finishPasskeyRegistration', () => {
 	// The challenge links Phase 1 (start) to Phase 2 (finish). If it's missing from the
 	// session the user either skipped Phase 1 or the session expired — the ceremony cannot proceed.
 	it('returns an error when no challenge is in the session', async () => {
-		vi.mocked(sessions.load).mockResolvedValue(null as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue(null as any);
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
 		expect(result.success).toBe(false);
 		expect(result.errors?._form?.[0]).toContain('challenge');
 	});
 
 	it('returns an error when the session challenge has been cleared', async () => {
-		vi.mocked(sessions.load).mockResolvedValue({ challenge: null } as any);
+		vi.mocked(loadSessionFromRequest).mockResolvedValue({ challenge: null } as any);
 		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
 		expect(result.success).toBe(false);
 	});
@@ -223,7 +223,7 @@ describe('finishPasskeyRegistration', () => {
 	// authenticator response can't be replayed to register again.
 	it('clears the challenge from the session after successful verification', async () => {
 		await finishPasskeyRegistration('testuser', mockRegistration as any);
-		expect(sessions.save).toHaveBeenCalledWith(expect.anything(), { challenge: null });
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), { challenge: null });
 	});
 
 	it('creates a new user with the provided username', async () => {

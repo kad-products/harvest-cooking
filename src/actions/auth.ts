@@ -1,4 +1,6 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
 import {
 	type AuthenticationResponseJSON,
 	generateAuthenticationOptions,
@@ -7,9 +9,8 @@ import {
 } from '@simplewebauthn/server';
 import { requestInfo } from 'rwsdk/worker';
 import { trackLoginAttempt } from '@/analytics';
-import { sessions } from '@/durable-objects';
 import { getCredentialById, getUserById, updateCredentialCounter } from '@/repositories';
-import type { ActionState, CredentialDBRead } from '@/types';
+import type { ActionState, CredentialDBRead, Session } from '@/types';
 import { errorResponse, getWebAuthnConfig, successResponse } from './utils';
 
 // No serverAction() wrapper — these functions have no meaningful interruptors. See src/actions/readme.md.
@@ -17,7 +18,7 @@ import { errorResponse, getWebAuthnConfig, successResponse } from './utils';
 export async function startPasskeyLogin(): Promise<ActionState<PublicKeyCredentialRequestOptionsJSON>> {
 	try {
 		const { rpID } = getWebAuthnConfig(requestInfo.request);
-		const { response } = requestInfo;
+		const { ctx, request, response } = requestInfo;
 
 		const options = await generateAuthenticationOptions({
 			rpID,
@@ -25,7 +26,9 @@ export async function startPasskeyLogin(): Promise<ActionState<PublicKeyCredenti
 			allowCredentials: [],
 		});
 
-		await sessions.save(response.headers, { challenge: options.challenge });
+		await saveSession<Session>(env, request.url, ctx.session?.sessionId ?? null, response.headers, {
+			challenge: options.challenge,
+		});
 		trackLoginAttempt({
 			type: 'PASSKEY',
 			stage: 'START',
@@ -45,13 +48,13 @@ export async function startPasskeyLogin(): Promise<ActionState<PublicKeyCredenti
 
 export async function finishPasskeyLogin(login: AuthenticationResponseJSON): Promise<ActionState<boolean>> {
 	try {
-		const { request, response } = requestInfo;
+		const { ctx, request, response } = requestInfo;
 		const { origin } = getWebAuthnConfig(requestInfo.request);
 
 		const taskLogger = requestInfo.ctx.logger.child({ task: 'passkey-login' });
 		taskLogger.debug('Passkey login attempt', { credentialId: login.id });
 
-		const session = await sessions.load(request);
+		const session = await loadSessionFromRequest<Session>(env, request, response.headers);
 		const challenge = session?.challenge;
 
 		if (!challenge) {
@@ -113,7 +116,7 @@ export async function finishPasskeyLogin(login: AuthenticationResponseJSON): Pro
 
 		taskLogger.debug('User resolved', { userId: user.id });
 
-		await sessions.save(response.headers, {
+		await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, {
 			userId: user.id,
 			challenge: null,
 		});
