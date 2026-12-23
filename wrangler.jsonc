@@ -39,7 +39,8 @@
 		]
 	},
 	"exports": {
-		"BrowserSessionDurableObject": { "type": "durable-object", "storage": "sqlite" }
+		"BrowserSessionDurableObject": { "type": "durable-object", "storage": "sqlite" },
+		"SessionDurableObject": { "type": "durable-object", "state": "deleted" }
 	},
 	"d1_databases": [
 		{
