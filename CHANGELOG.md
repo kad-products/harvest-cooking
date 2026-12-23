@@ -1,3 +1,29 @@
+## [1.76.0](https://github.com/kad-products/harvest-cooking/compare/v1.75.6...v1.76.0) (2026-12-23)
+
+### Features
+
+* move to shed repository error class ([af3593c](https://github.com/kad-products/harvest-cooking/commit/af3593c92498f4cc4575767f6c7f71890ae70767))
+* move to shed response pattern ([94ca5a3](https://github.com/kad-products/harvest-cooking/commit/94ca5a316ea265be94db46dea62706f820d0ba2b))
+* move to shed sessions ([09d342e](https://github.com/kad-products/harvest-cooking/commit/09d342ef13460ad4e882e1ab3b4b6b28a3c8d999))
+
+### Bug Fixes
+
+* avoid spreading the key prop in the left nav ([cd07e67](https://github.com/kad-products/harvest-cooking/commit/cd07e67928150e9cba854f02a1e33677b5a9d310))
+* biome and typescript fixes ([55dc8e8](https://github.com/kad-products/harvest-cooking/commit/55dc8e826fbdf7b40abab4ff9f72deb8a074a707))
+* drop old session secret ([e4c3ad4](https://github.com/kad-products/harvest-cooking/commit/e4c3ad4981cd6ca170972e2b01b0768619dd2687))
+* merge from main ([8f7d97a](https://github.com/kad-products/harvest-cooking/commit/8f7d97affb7ab50691756c68450934665190164b))
+* more local linking vite mess ([fa1eb33](https://github.com/kad-products/harvest-cooking/commit/fa1eb33210672b465c586300d1627f6f8282d14c))
+* move to shed logger ([56dd9cd](https://github.com/kad-products/harvest-cooking/commit/56dd9cdc488436a33b54a791c7aa7cfd3864642e))
+* move to shed worker error handler ([85f0d2c](https://github.com/kad-products/harvest-cooking/commit/85f0d2c0ab766e6c1f51f643e798ab85c3145134))
+* move to sofritos link component ([7ae6ac0](https://github.com/kad-products/harvest-cooking/commit/7ae6ac0814c1fc0c479ce91f0d953df79f0147fe))
+* remove old test snapshots ([d0dd19e](https://github.com/kad-products/harvest-cooking/commit/d0dd19ea0bd27c10739ffbdd8c4b7ac26c00c368))
+* remove RootErrorHandler component ([894012e](https://github.com/kad-products/harvest-cooking/commit/894012e0021b50d1fd04ab41ba0940e8036c7176))
+* rz to hvst class prefix ([f037464](https://github.com/kad-products/harvest-cooking/commit/f0374646eceb69ea753f6b169c4e2699188ff689))
+* use latest sofrito to make sure it works ([076ca60](https://github.com/kad-products/harvest-cooking/commit/076ca609bfa944922d7a8551a22ed3788bd8b85f))
+* use shed cors middleware ([85fd32a](https://github.com/kad-products/harvest-cooking/commit/85fd32a5b2f2e6d99cbe27210d8f5076433c7362))
+* use sofrito actionstate type directly ([7fa8c41](https://github.com/kad-products/harvest-cooking/commit/7fa8c41e66d5fa502ae078b164b83e1265b978f8))
+* use sofrito card instead of the local one ([42f5abd](https://github.com/kad-products/harvest-cooking/commit/42f5abd3a940c6e14566491d6eadaf18db794ea4))
+
 ## [1.75.6](https://github.com/kad-products/harvest-cooking/compare/v1.75.5...v1.75.6) (2026-12-23)
 
 ### Bug Fixes
