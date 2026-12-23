@@ -67,7 +67,7 @@ export default function GrowingZoneSeasonsLoadForm({ growingZoneId }: { growingZ
 
 			if (!res.ok) throw new Error('Upload failed');
 
-			const apiResponse: { success: boolean; data: { key: string } } = await res.json();
+			const apiResponse: { data: { key: string } } = await res.json();
 			console.log(apiResponse);
 			if (!apiResponse.data.key) {
 				throw new Error(`No key returned`);

@@ -1,9 +1,10 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requirePermissions } from '@/interrupters';
 import { searchRecipes } from '@/repositories';
 import type { ActionState, InSeasonRecipeSearchFormInput, RecipeDBRead } from '@/types';
-import { errorResponse, successResponse } from './utils';
 
 export const submitRecipeSearch = serverAction([requirePermissions('recipes:read'), _submitRecipeSearch]);
 
@@ -22,8 +23,8 @@ export async function _submitRecipeSearch(formData: InSeasonRecipeSearchFormInpu
 			requestInfo.ctx.logger,
 		);
 
-		return successResponse<RecipeDBRead[]>(matchedRecipes);
+		return actionSuccess<RecipeDBRead[]>(matchedRecipes);
 	} catch (err) {
-		return errorResponse(err, 500, 'Search failed unexpectedly');
+		return actionFailure(err, 'Search failed unexpectedly', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

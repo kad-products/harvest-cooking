@@ -1,10 +1,11 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createIngredientSeason, updateIngredientSeason } from '@/repositories';
 import { ingredientSeasonsSchemas } from '@/schemas';
 import type { ActionState, IngredientSeasonDBRead, IngredientSeasonFormInput } from '@/types';
-import { errorResponse, successResponse } from './utils';
 
 export const saveIngredientSeason = serverAction([
 	requireAuthentication,
@@ -25,16 +26,20 @@ export async function _saveIngredientSeason(formData: IngredientSeasonFormInput)
 	try {
 		const parsed = ingredientSeasonsSchemas.form.safeParse(formData);
 		if (!parsed.success) {
-			return errorResponse<IngredientSeasonDBRead>(parsed.error.flatten().fieldErrors, 400);
+			return actionFailure<IngredientSeasonDBRead>(parsed.error, 'Validation failed', false);
 		}
 		if (parsed.data.id) {
 			const updatedIngredientSeason = await updateIngredientSeason(parsed.data.id, parsed.data, userId, requestInfo.ctx.logger);
-			return successResponse<IngredientSeasonDBRead>(updatedIngredientSeason);
+			return actionSuccess<IngredientSeasonDBRead>(updatedIngredientSeason);
 		}
 		const createdIngredientSeason = await createIngredientSeason(parsed.data, userId, requestInfo.ctx.logger);
-		return successResponse<IngredientSeasonDBRead>(createdIngredientSeason);
+		return actionSuccess<IngredientSeasonDBRead>(createdIngredientSeason);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to save ingredient season', { error });
-		return errorResponse<IngredientSeasonDBRead>(error, 500, 'Failed to save ingredient season');
+		return actionFailure<IngredientSeasonDBRead>(
+			error,
+			'Failed to save ingredient season',
+			env.KAD_PRODUCTS_ENVIRONMENT !== 'production',
+		);
 	}
 }

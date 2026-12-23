@@ -1,6 +1,1 @@
-export type ActionState<T> = {
-	success: boolean;
-	code: number;
-	errors?: Record<string, string[]>;
-	data?: T;
-};
+export type { ActionState, Outcome } from '@kad-products/shed/response';

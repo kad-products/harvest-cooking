@@ -19,11 +19,11 @@ importers:
         specifier: ^1.3.6
         version: 1.3.6
       '@kad-products/shed':
-        specifier: 1.2.0
-        version: 1.2.0(react@19.2.8)
+        specifier: 1.3.0
+        version: 1.3.0(react@19.2.8)
       '@kad-products/sofrito':
-        specifier: 1.12.0
-        version: 1.12.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 1.13.1
+        version: 1.13.1(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@simplewebauthn/browser':
         specifier: ^13.2.2
         version: 13.3.0
@@ -1548,13 +1548,13 @@ packages:
     resolution: {integrity: sha512-hloP58zRVCRSpgDxmqCWJNlizAlUgJFqG2ypq79DCvyv9tHjRYMDOcPFjzfl/A1/YxDvRCZz8wvZvmapQnKwFQ==}
     engines: {node: '>=12'}
 
-  '@kad-products/shed@1.2.0':
-    resolution: {integrity: sha512-bIPMA5sW/TjX5Z284HokEDOEvtcsCkteTueCRR9hZv4hBlUHjPOzcoyf8UuISCnlc1xPu/UKklOSZsdbVpnT9w==, tarball: https://npm.pkg.github.com/download/@kad-products/shed/1.2.0/57285de4422d6897f2b987fbc7ae9a8cc153b8f1}
+  '@kad-products/shed@1.3.0':
+    resolution: {integrity: sha512-L30Uy99CtoDhzJMlFhDH5yTw37RzvqR2fCwWbfJTQhU8Mgy3p+8hjldI5/jkmiL7Dx1sRhCRYFGNuIS7jJ3imw==, tarball: https://npm.pkg.github.com/download/@kad-products/shed/1.3.0/d748a592864c27d068a311cb2a6e23ad34086471}
     peerDependencies:
       react: '>=18'
 
-  '@kad-products/sofrito@1.12.0':
-    resolution: {integrity: sha512-J5xRYFTPRiaSX7PAtQ9Xxi8ZqBNBq19Gp8jvE9/Kl/RjoeSYtGoRSd17ydCvHjHlES6weEzI0C7+5IyI8HFu0A==, tarball: https://npm.pkg.github.com/download/@kad-products/sofrito/1.12.0/2f38e02fb910ce3e55ce15927c782b4db9cc6dee}
+  '@kad-products/sofrito@1.13.1':
+    resolution: {integrity: sha512-b2qRl48yPglRj/DxOd8hLCf/K3dM3bBSpi7H+7dE87S/mqVsg4mQE7u1ZxFPQGJdxi5NV17XZPTF9Ze7uMlrrQ==, tarball: https://npm.pkg.github.com/download/@kad-products/sofrito/1.13.1/7748bf756f050753d667e539c1ff92432f0c6b12}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -7359,14 +7359,14 @@ snapshots:
     dependencies:
       jsbi: 4.3.2
 
-  '@kad-products/shed@1.2.0(react@19.2.8)':
+  '@kad-products/shed@1.3.0(react@19.2.8)':
     dependencies:
       chalk: 6.0.1
       chalk-template: 1.1.3
       cookie: 2.0.2
       react: 19.2.8
 
-  '@kad-products/sofrito@1.12.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@kad-products/sofrito@1.13.1(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)

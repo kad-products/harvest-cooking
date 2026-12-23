@@ -1,5 +1,6 @@
 'use server';
-import { StepError } from '@kad-products/shed/errors';
+import { env } from 'cloudflare:workers';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { recipesSchemas } from '@/schemas';
@@ -12,7 +13,6 @@ import type {
 	RecipeInstructionWriteInput,
 	RecipeSectionWriteInput,
 } from '@/types';
-import { errorResponse, successResponse } from './utils';
 
 export const saveRecipe = serverAction([
 	requireAuthentication,
@@ -31,7 +31,7 @@ export async function _saveRecipe(formData: RecipeFormInput): Promise<ActionStat
 
 	const parsed = recipesSchemas.form.safeParse(formData);
 	if (parsed.error) {
-		return errorResponse<RecipeFormInput>(parsed.error.flatten().fieldErrors, 400);
+		return actionFailure<RecipeFormInput>(parsed.error, 'Validation failed', false);
 	}
 
 	try {
@@ -58,21 +58,15 @@ export async function _saveRecipe(formData: RecipeFormInput): Promise<ActionStat
 		}));
 		const savedIngredients = await saveRecipeIngredients(recipe.id, ingredientsData, userId, logger);
 
-		return successResponse<RecipeFormInput>(
-			{
-				...recipe,
-				sections: savedSections.map((s, index) => ({
-					...s,
-					cookingMethods: parsed.data.sections?.[index]?.cookingMethods ?? [],
-					ingredients: savedIngredients[s.id],
-				})),
-			} as unknown as RecipeFormInput,
-			200,
-		);
+		return actionSuccess<RecipeFormInput>({
+			...recipe,
+			sections: savedSections.map((s, index) => ({
+				...s,
+				cookingMethods: parsed.data.sections?.[index]?.cookingMethods ?? [],
+				ingredients: savedIngredients[s.id],
+			})),
+		} as unknown as RecipeFormInput);
 	} catch (error) {
-		if (error instanceof StepError) {
-			return errorResponse<RecipeFormInput>(error, error.code, error.publicMessage);
-		}
-		return errorResponse<RecipeFormInput>(error, 500, 'Failed to save recipe');
+		return actionFailure<RecipeFormInput>(error, 'Failed to save recipe', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

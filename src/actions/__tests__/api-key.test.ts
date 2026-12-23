@@ -1,4 +1,5 @@
 import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
@@ -83,7 +84,7 @@ describe('_saveApiKey', () => {
 		it('creates api key with valid data', async () => {
 			const result = await _saveApiKey(baseApiKeyData);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createApiKey).toHaveBeenCalledTimes(1);
 			expect(createApiKey).toHaveBeenCalledWith(
 				expect.objectContaining({
@@ -98,8 +99,9 @@ describe('_saveApiKey', () => {
 		it('validates required fields', async () => {
 			const result = await _saveApiKey({} as any);
 
-			expect(result.success).toBe(false);
-			expect(result.errors).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)).toBeDefined();
 			expect(createApiKey).not.toHaveBeenCalled();
 		});
 
@@ -109,7 +111,7 @@ describe('_saveApiKey', () => {
 				permissions: ['recipes:upload', 'recipes:read'],
 			});
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createApiKey).toHaveBeenCalledWith(
 				expect.objectContaining({ permissions: ['recipes:upload', 'recipes:read'] }),
 				'test-user-id',
@@ -122,8 +124,9 @@ describe('_saveApiKey', () => {
 
 			const result = await _saveApiKey(baseApiKeyData);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('hides error details in non-development environments', async () => {
@@ -131,15 +134,17 @@ describe('_saveApiKey', () => {
 			mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'production';
 			const result = await _saveApiKey(baseApiKeyData);
 
-			expect(result.errors?._form?.[0]).toBe('Failed to save item');
-			expect(result.errors?._form?.[0]).not.toContain('postgres://');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save item');
+			expect(toFormErrors(result)?.form).not.toContain('postgres://');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 
 		it('returns created api key on success', async () => {
 			const result = await _saveApiKey(baseApiKeyData);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toMatchObject({ id: 'mock-api-key-id' });
 		});
 	});
@@ -151,7 +156,7 @@ describe('_saveApiKey', () => {
 
 			const result = await _saveApiKey(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(updateApiKey).toHaveBeenCalledTimes(1);
 			expect(updateApiKey).toHaveBeenCalledWith(
 				apiKeyId,
@@ -181,7 +186,7 @@ describe('_saveApiKey', () => {
 
 			const result = await _saveApiKey(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(updateApiKey).toHaveBeenCalledWith(
 				data.id,
 				expect.objectContaining({ permissions: ['recipes:upload', 'recipes:read'] }),
@@ -195,14 +200,16 @@ describe('_saveApiKey', () => {
 
 			const result = await _saveApiKey({ ...baseApiKeyData, id: randomUUID() });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('returns updated api key on success', async () => {
 			const result = await _saveApiKey({ ...baseApiKeyData, id: randomUUID() });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toMatchObject({ id: 'mock-api-key-id' });
 		});
 	});

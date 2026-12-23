@@ -1,4 +1,5 @@
 import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RecipeDBRead } from '@/types';
 
@@ -69,7 +70,8 @@ describe('_submitRecipeSearch', () => {
 		it('returns success with matched recipes', async () => {
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toEqual(mockRecipes);
 		});
 
@@ -90,7 +92,8 @@ describe('_submitRecipeSearch', () => {
 
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toEqual([]);
 		});
 	});
@@ -101,16 +104,18 @@ describe('_submitRecipeSearch', () => {
 
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
-		it('surfaces the error message in development', async () => {
+		it('returns the fallback message in development', async () => {
 			vi.mocked(searchRecipes).mockRejectedValueOnce(new Error('DB error'));
 
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 
-			expect(result.errors?._form?.[0]).toBe('DB error');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Search failed unexpectedly');
 		});
 
 		it('hides error details in production', async () => {
@@ -119,8 +124,9 @@ describe('_submitRecipeSearch', () => {
 
 			const result = await _submitRecipeSearch({ growingZoneId, searchMonth });
 
-			expect(result.errors?._form?.[0]).toBe('Search failed unexpectedly');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Search failed unexpectedly');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 	});
 });

@@ -1,10 +1,11 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createIngredient, updateIngredient } from '@/repositories';
 import { ingredientsSchemas } from '@/schemas';
 import type { ActionState, IngredientDBRead, IngredientFormInput } from '@/types';
-import { errorResponse, successResponse } from './utils';
 
 export const saveIngredient = serverAction([
 	requireAuthentication,
@@ -23,16 +24,16 @@ export async function _saveIngredient(formData: IngredientFormInput): Promise<Ac
 	try {
 		const parsed = ingredientsSchemas.form.safeParse(formData);
 		if (!parsed.success) {
-			return errorResponse<IngredientDBRead>(parsed.error.flatten().fieldErrors, 400);
+			return actionFailure<IngredientDBRead>(parsed.error, 'Validation failed', false);
 		}
 		if (parsed.data.id) {
 			const updatedIngredient = await updateIngredient(parsed.data.id, parsed.data, userId, requestInfo.ctx.logger);
-			return successResponse<IngredientDBRead>(updatedIngredient);
+			return actionSuccess<IngredientDBRead>(updatedIngredient);
 		}
 		const createdIngredient = await createIngredient({ name: parsed.data.name }, userId, requestInfo.ctx.logger);
-		return successResponse<IngredientDBRead>(createdIngredient, 201);
+		return actionSuccess<IngredientDBRead>(createdIngredient);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to add ingredient', { error });
-		return errorResponse<IngredientDBRead>(error, 500, 'Failed to add ingredient');
+		return actionFailure<IngredientDBRead>(error, 'Failed to add ingredient', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

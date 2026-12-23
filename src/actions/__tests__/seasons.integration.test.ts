@@ -48,11 +48,12 @@ describe('_saveSeason integration', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBeDefined();
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBeDefined();
 
 			// Verify it's actually in the database
-			if (result.data?.id) {
+			if (result.data.id) {
 				const season = await getSeasonById(result.data.id, mockRequestInfo.ctx.logger);
 				expect(season).toBeDefined();
 				expect(season?.name).toBe('Spring Season');
@@ -73,8 +74,7 @@ describe('_saveSeason integration', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.data).toBeUndefined();
+			expect(result).not.toHaveProperty('data');
 
 			// Verify nothing was saved to database
 			const seasonData = await getSeasons(mockRequestInfo.ctx.logger);
@@ -94,10 +94,11 @@ describe('_saveSeason integration', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBeDefined();
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBeDefined();
 
-			if (result.data?.id) {
+			if (result.data.id) {
 				const season = await getSeasonById(result.data.id, mockRequestInfo.ctx.logger);
 				expect(season?.region).toBe('Provence');
 				expect(season?.description).toBe('Spring season');
@@ -115,10 +116,11 @@ describe('_saveSeason integration', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBeDefined();
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBeDefined();
 
-			if (result.data?.id) {
+			if (result.data.id) {
 				const season = await getSeasonById(result.data.id, mockRequestInfo.ctx.logger);
 				expect(season?.createdBy).toBe(testUserId);
 				expect(season?.createdAt).toBeDefined();
@@ -159,10 +161,11 @@ describe('_saveSeason integration', () => {
 
 			const createResult = await _saveSeason(createData);
 
-			expect(createResult.success).toBe(true);
-			expect(createResult.data?.id).toBeDefined();
+			expect('data' in createResult).toBe(true);
+			if (!('data' in createResult)) return;
+			expect(createResult.data.id).toBeDefined();
 
-			if (createResult.data?.id) {
+			if (createResult.data.id) {
 				const seasonId = createResult.data.id;
 
 				// Now update it
@@ -176,8 +179,9 @@ describe('_saveSeason integration', () => {
 
 				const updateResult = await _saveSeason(updateData);
 
-				expect(updateResult.success).toBe(true);
-				expect(updateResult.data?.id).toBe(seasonId);
+				expect('data' in updateResult).toBe(true);
+				if (!('data' in updateResult)) return;
+				expect(updateResult.data.id).toBe(seasonId);
 
 				// Verify the update persisted
 				const season = await getSeasonById(seasonId, mockRequestInfo.ctx.logger);
@@ -199,10 +203,11 @@ describe('_saveSeason integration', () => {
 
 			const createResult = await _saveSeason(createData);
 
-			expect(createResult.success).toBe(true);
-			expect(createResult.data?.id).toBeDefined();
+			expect('data' in createResult).toBe(true);
+			if (!('data' in createResult)) return;
+			expect(createResult.data.id).toBeDefined();
 
-			if (createResult.data?.id) {
+			if (createResult.data.id) {
 				const seasonId = createResult.data.id;
 
 				// Wait to ensure different timestamp
@@ -239,10 +244,11 @@ describe('_saveSeason integration', () => {
 
 			const createResult = await _saveSeason(createData);
 
-			expect(createResult.success).toBe(true);
-			expect(createResult.data?.id).toBeDefined();
+			expect('data' in createResult).toBe(true);
+			if (!('data' in createResult)) return;
+			expect(createResult.data.id).toBeDefined();
 
-			if (createResult.data?.id) {
+			if (createResult.data.id) {
 				const seasonId = createResult.data.id;
 
 				// Update only name, omit description
@@ -280,10 +286,10 @@ describe('_saveSeason integration', () => {
 			const results = await Promise.all(promises);
 
 			// All should succeed
-			expect(results.every(r => r.success)).toBe(true);
+			expect(results.every(r => 'data' in r)).toBe(true);
 
 			// All should have unique IDs
-			const ids = results.map(r => r.data?.id).filter(Boolean);
+			const ids = results.map(r => ('data' in r ? r.data.id : undefined)).filter(Boolean);
 			const uniqueIds = new Set(ids);
 			expect(uniqueIds.size).toBe(5);
 		});

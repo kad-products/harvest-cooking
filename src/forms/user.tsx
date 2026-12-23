@@ -1,4 +1,5 @@
 'use client';
+import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveUser } from '@/actions/users';
@@ -23,6 +24,8 @@ export default function UserForm({ user }: { user: UserAdminEditInput }): React.
 		},
 	});
 
+	const formErrors = formState ? toFormErrors(formState) : undefined;
+
 	return (
 		<Form.Root
 			className="hvst-form"
@@ -38,8 +41,8 @@ export default function UserForm({ user }: { user: UserAdminEditInput }): React.
 				{(field): React.ReactNode => <field.SelectInput label="Role" options={roleOptions} required />}
 			</form.AppField>
 			{/* biome-ignore-end lint/nursery/useExplicitType: TanStack Form field render prop — parameter type is a deep internal generic impractical to annotate */}
-			{formState?.errors?._form && <p className="error">{formState.errors._form[0]}</p>}
-			{formState?.success && <p className="success">User saved.</p>}
+			{formErrors?.form && <p className="error">{formErrors.form}</p>}
+			{formState && 'data' in formState && <p className="success">User saved.</p>}
 			<form.AppForm>
 				<form.SubmitButton label="Save User" />
 			</form.AppForm>

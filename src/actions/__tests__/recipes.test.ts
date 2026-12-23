@@ -1,5 +1,6 @@
 import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
@@ -101,8 +102,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
-			expect(result.data?.id).toBe('mock-recipe-id');
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.id).toBe('mock-recipe-id');
 			expect(saveRecipe).toHaveBeenCalledTimes(1);
 			expect(saveRecipe).toHaveBeenCalledWith(
 				expect.objectContaining({ title: 'Simple Recipe' }),
@@ -125,7 +127,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(saveRecipe).toHaveBeenCalledWith(
 				expect.objectContaining({
 					title: 'Complete Recipe',
@@ -145,8 +147,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)).toBeDefined();
 			expect(saveRecipe).not.toHaveBeenCalled();
 		});
 
@@ -159,8 +162,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.title).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.title).toBeDefined();
 		});
 
 		it('rejects title longer than 200 characters', async () => {
@@ -172,8 +176,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.title).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.title).toBeDefined();
 		});
 
 		it('rejects negative prep or cook time', async () => {
@@ -187,7 +192,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 		});
 
 		it('handles save errors gracefully', async () => {
@@ -201,8 +206,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('returns saved recipe data with generated ID', async () => {
@@ -214,10 +220,11 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(result.data).toBeDefined();
-			expect(result.data?.id).toBe('mock-recipe-id');
-			expect(result.data?.sections).toEqual([]);
+			expect(result.data.id).toBe('mock-recipe-id');
+			expect(result.data.sections).toEqual([]);
 		});
 	});
 
@@ -234,7 +241,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(saveRecipe).toHaveBeenCalledTimes(1);
 			expect(saveRecipeSections).toHaveBeenCalledTimes(1);
 			expect(saveRecipeSections).toHaveBeenCalledWith(
@@ -257,10 +264,11 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
-			expect(result.data?.sections).toHaveLength(1);
-			expect(result.data?.sections?.[0].id).toBe('mock-section-0');
-			expect(result.data?.sections?.[0].title).toBe('Main');
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
+			expect(result.data.sections).toHaveLength(1);
+			expect(result.data.sections?.[0].id).toBe('mock-section-0');
+			expect(result.data.sections?.[0].title).toBe('Main');
 		});
 
 		it('creates recipe with sections, ingredients, and instructions', async () => {
@@ -280,13 +288,14 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
+			if (!('data' in result)) return;
 			expect(saveRecipe).toHaveBeenCalledTimes(1);
 			expect(saveRecipeSections).toHaveBeenCalledTimes(1);
 			expect(saveRecipeCookingMethods).toHaveBeenCalledTimes(1);
 			expect(saveRecipeIngredients).toHaveBeenCalledTimes(1);
-			expect(result.data?.sections?.[0].ingredients).toHaveLength(1);
-			expect(result.data?.sections?.[0].cookingMethods?.[0]?.instructions).toHaveLength(1);
+			expect(result.data.sections?.[0].ingredients).toHaveLength(1);
+			expect(result.data.sections?.[0].cookingMethods?.[0]?.instructions).toHaveLength(1);
 		});
 
 		it('validates section order', async () => {
@@ -298,7 +307,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 		});
 
 		it('validates ingredient quantity', async () => {
@@ -317,7 +326,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 		});
 
 		it('validates instruction step number', async () => {
@@ -335,7 +344,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 		});
 
 		it('rejects empty instruction text', async () => {
@@ -353,7 +362,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
+			expect(result).not.toHaveProperty('data');
 		});
 	});
 
@@ -369,7 +378,7 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(saveRecipe).toHaveBeenCalledTimes(1);
 			expect(saveRecipe).toHaveBeenCalledWith(
 				expect.objectContaining({ id: recipeId, title: 'Updated Recipe' }),
@@ -390,8 +399,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 	});
 
@@ -410,9 +420,10 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.errors?._form?.[0]).toBe('Failed to save recipe');
-			expect(result.errors?._form?.[0]).not.toContain('postgres://');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save recipe');
+			expect(toFormErrors(result)?.form).not.toContain('postgres://');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 
 		it('handles section save errors', async () => {
@@ -428,8 +439,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
 		it('handles ingredient save errors', async () => {
@@ -451,16 +463,17 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 
-		it('returns 500 for non-step errors', async () => {
+		it('returns fallback message for non-step errors', async () => {
 			vi.mocked(saveRecipe).mockRejectedValueOnce(new Error('Unexpected failure'));
 			const result = await _saveRecipe({ authorId: randomUUID(), title: 'Test', sections: [] });
-			expect(result.success).toBe(false);
-			expect(result.code).toBe(500);
-			expect(result.errors?._form?.[0]).toContain('Unexpected failure');
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save recipe');
 		});
 
 		it('handles cooking method save errors', async () => {
@@ -482,8 +495,9 @@ describe('_saveRecipe', () => {
 
 			const result = await _saveRecipe(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 	});
 });

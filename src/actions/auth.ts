@@ -1,6 +1,7 @@
 'use server';
 import { env } from 'cloudflare:workers';
 import { loadSessionFromRequest, saveSession } from '@kad-products/shed/browser-sessions';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import {
 	type AuthenticationResponseJSON,
 	generateAuthenticationOptions,
@@ -11,7 +12,7 @@ import { requestInfo } from 'rwsdk/worker';
 import { trackLoginAttempt } from '@/analytics';
 import { getCredentialById, getUserById, updateCredentialCounter } from '@/repositories';
 import type { ActionState, CredentialDBRead, Session } from '@/types';
-import { errorResponse, getWebAuthnConfig, successResponse } from './utils';
+import { getWebAuthnConfig } from './webauthn';
 
 // No serverAction() wrapper — these functions have no meaningful interruptors. See src/actions/readme.md.
 
@@ -34,7 +35,7 @@ export async function startPasskeyLogin(): Promise<ActionState<PublicKeyCredenti
 			stage: 'START',
 			success: true,
 		});
-		return successResponse(options);
+		return actionSuccess(options);
 	} catch (err) {
 		trackLoginAttempt({
 			type: 'PASSKEY',
@@ -42,7 +43,7 @@ export async function startPasskeyLogin(): Promise<ActionState<PublicKeyCredenti
 			success: false,
 		});
 
-		return errorResponse(err, 500, 'Failed to start passkey login');
+		return actionFailure(err, 'Failed to start passkey login', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }
 
@@ -64,7 +65,7 @@ export async function finishPasskeyLogin(login: AuthenticationResponseJSON): Pro
 				success: false,
 			});
 
-			return errorResponse('No challenge found in session', 400);
+			return actionFailure([{ severity: 'error', message: 'No challenge found in session' }]);
 		}
 
 		let credential: CredentialDBRead;
@@ -78,7 +79,7 @@ export async function finishPasskeyLogin(login: AuthenticationResponseJSON): Pro
 				stage: 'FINISH',
 				success: false,
 			});
-			return errorResponse(err, 400, 'Credential not found');
+			return actionFailure(err, 'Credential not found', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 		}
 
 		let verification: VerifiedAuthenticationResponse;
@@ -102,7 +103,7 @@ export async function finishPasskeyLogin(login: AuthenticationResponseJSON): Pro
 				stage: 'FINISH',
 				success: false,
 			});
-			return errorResponse(err, 400, 'Failed to verify authentication response');
+			return actionFailure(err, 'Failed to verify authentication response', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 		}
 
 		await updateCredentialCounter(
@@ -128,13 +129,13 @@ export async function finishPasskeyLogin(login: AuthenticationResponseJSON): Pro
 			userId: user.id,
 		});
 
-		return successResponse(true);
+		return actionSuccess(true);
 	} catch (err) {
 		trackLoginAttempt({
 			type: 'PASSKEY',
 			stage: 'FINISH',
 			success: false,
 		});
-		return errorResponse(err, 500, 'Failed to finish passkey login');
+		return actionFailure(err, 'Failed to finish passkey login', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

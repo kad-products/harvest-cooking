@@ -1,4 +1,5 @@
 'use client';
+import { toFormErrors } from '@kad-products/shed/response';
 import { Form } from '@kad-products/sofrito';
 import { useState } from 'react';
 import { saveVerification } from '@/actions/verifications';
@@ -21,6 +22,8 @@ export default function VerificationForm({ verification }: { verification: Verif
 		},
 	});
 
+	const formErrors = formState ? toFormErrors(formState) : undefined;
+
 	return (
 		<>
 			<Form.Root
@@ -31,8 +34,8 @@ export default function VerificationForm({ verification }: { verification: Verif
 					form.handleSubmit();
 				}}
 			>
-				{formState?.errors?._form && <p className="error">{formState.errors._form[0]}</p>}
-				{formState?.success && <p className="success">Verification saved.</p>}
+				{formErrors?.form && <p className="error">{formErrors.form}</p>}
+				{formState && 'data' in formState && <p className="success">Verification saved.</p>}
 				<form.AppForm>
 					<form.SubmitButton label="Save Verification" />
 				</form.AppForm>

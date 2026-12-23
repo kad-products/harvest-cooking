@@ -1,4 +1,5 @@
 import { createNoopLogger, type Logger } from '@kad-products/shed/logger';
+import { toFormErrors } from '@kad-products/shed/response';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as string }));
@@ -76,7 +77,7 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createSeason).toHaveBeenCalledTimes(1);
 			expect(createSeason).toHaveBeenCalledWith(
 				expect.objectContaining({
@@ -95,8 +96,9 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)).toBeDefined();
 			expect(createSeason).not.toHaveBeenCalled();
 		});
 
@@ -110,8 +112,9 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.country).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.country).toBeDefined();
 		});
 
 		it('validates invalid country code', async () => {
@@ -124,8 +127,9 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.country).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.country).toBeDefined();
 		});
 
 		it('validates month range minimum', async () => {
@@ -138,8 +142,9 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.startMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.startMonth).toBeDefined();
 		});
 
 		it('validates month range maximum', async () => {
@@ -152,8 +157,9 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?.endMonth).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.fields.endMonth).toBeDefined();
 		});
 
 		it('handles repository errors gracefully', async () => {
@@ -168,9 +174,10 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
-			expect(result.errors?._form?.[0]).toContain('Failed to save season');
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
+			expect(toFormErrors(result)?.form).toContain('Failed to save season');
 		});
 
 		it('accepts optional fields', async () => {
@@ -183,7 +190,7 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 		});
 
 		it('accepts season with all optional fields', async () => {
@@ -199,7 +206,7 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(createSeason).toHaveBeenCalledWith(
 				expect.objectContaining({
 					description: 'Spring in Provence',
@@ -223,9 +230,10 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.errors?._form?.[0]).toBe('Failed to save season');
-			expect(result.errors?._form?.[0]).not.toContain('postgres://');
-			expect(result.errors?._form?.[0]).not.toContain('password');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBe('Failed to save season');
+			expect(toFormErrors(result)?.form).not.toContain('postgres://');
+			expect(toFormErrors(result)?.form).not.toContain('password');
 		});
 	});
 
@@ -242,7 +250,7 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(true);
+			expect(result).toHaveProperty('data');
 			expect(updateSeason).toHaveBeenCalledTimes(1);
 			expect(updateSeason).toHaveBeenCalledWith(
 				seasonId,
@@ -270,8 +278,9 @@ describe('saveSeason', () => {
 
 			const result = await _saveSeason(data);
 
-			expect(result.success).toBe(false);
-			expect(result.errors?._form).toBeDefined();
+			expect(result).not.toHaveProperty('data');
+			if ('data' in result) return;
+			expect(toFormErrors(result)?.form).toBeDefined();
 		});
 	});
 });

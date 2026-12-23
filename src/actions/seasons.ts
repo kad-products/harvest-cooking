@@ -1,10 +1,11 @@
 'use server';
+import { env } from 'cloudflare:workers';
+import { actionFailure, actionSuccess } from '@kad-products/shed/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { createSeason, updateSeason } from '@/repositories';
 import { seasonsSchemas } from '@/schemas';
 import type { ActionState, SeasonDBRead, SeasonFormInput } from '@/types';
-import { errorResponse, successResponse } from './utils';
 
 export const saveSeason = serverAction([
 	requireAuthentication,
@@ -25,16 +26,16 @@ export async function _saveSeason(formData: SeasonFormInput): Promise<ActionStat
 	try {
 		const parsed = seasonsSchemas.form.safeParse(formData);
 		if (!parsed.success) {
-			return errorResponse<SeasonDBRead>(parsed.error.flatten().fieldErrors, 400);
+			return actionFailure<SeasonDBRead>(parsed.error, 'Validation failed', false);
 		}
 		if (parsed.data.id) {
 			const updatedSeason = await updateSeason(parsed.data.id, parsed.data, userId, requestInfo.ctx.logger);
-			return successResponse<SeasonDBRead>(updatedSeason);
+			return actionSuccess<SeasonDBRead>(updatedSeason);
 		}
 		const createdSeason = await createSeason(parsed.data, userId, requestInfo.ctx.logger);
-		return successResponse<SeasonDBRead>(createdSeason);
+		return actionSuccess<SeasonDBRead>(createdSeason);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to save season', { error });
-		return errorResponse<SeasonDBRead>(error, 500, 'Failed to save season');
+		return actionFailure<SeasonDBRead>(error, 'Failed to save season', env.KAD_PRODUCTS_ENVIRONMENT !== 'production');
 	}
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { toFormErrors } from '@kad-products/shed/response';
 import { type PublicKeyCredentialCreationOptionsJSON, startRegistration } from '@simplewebauthn/browser';
 import { useState, useTransition } from 'react';
 import { finishPasskeyRegistration, startPasskeyRegistration } from '@/actions/registration';
@@ -18,8 +19,8 @@ export default function PasskeyRegistration(): React.ReactNode {
 		try {
 			// 1. Get a challenge from the worker
 			const startResult = await startPasskeyRegistration(username);
-			if (!startResult.success || !startResult.data) {
-				setResult(startResult.errors?._form?.[0] ?? 'Failed to start registration');
+			if (!('data' in startResult)) {
+				setResult(toFormErrors(startResult)?.form ?? 'Failed to start registration');
 				return;
 			}
 			// 2. Ask the browser to sign the challenge
@@ -30,8 +31,8 @@ export default function PasskeyRegistration(): React.ReactNode {
 			// 3. Give the signed challenge to the worker to finish the registration process
 			const finishResult = await finishPasskeyRegistration(username, registration);
 
-			if (!finishResult.success) {
-				setResult(finishResult.errors?._form?.[0] ?? 'Registration failed');
+			if (!('data' in finishResult)) {
+				setResult(toFormErrors(finishResult)?.form ?? 'Registration failed');
 			} else {
 				setResult('Registration successful!');
 			}

@@ -2,14 +2,16 @@ import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { UserDBRead } from '@/types';
 
+const mockEnv = vi.hoisted(() => ({}));
+
+vi.mock('cloudflare:workers', () => ({ env: mockEnv, DurableObject: class {} }));
+
 vi.mock('@/repositories', () => ({
 	getUserById: vi.fn(),
 }));
 
-vi.mock('@/durable-objects', () => ({
-	sessions: {
-		remove: vi.fn(),
-	},
+vi.mock('@kad-products/shed/browser-sessions', () => ({
+	clearSession: vi.fn(),
 }));
 
 import { clearSession } from '@kad-products/shed/browser-sessions';
@@ -87,6 +89,6 @@ describe('userMiddleware', () => {
 
 		await userMiddleware(mockRequestInfo as any);
 
-		expect(clearSession).toHaveBeenCalledWith(mockRequestInfo.request, expect.any(Headers));
+		expect(clearSession).toHaveBeenCalledWith(expect.anything(), mockRequestInfo.request, expect.any(Headers));
 	});
 });
