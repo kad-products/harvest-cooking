@@ -13,9 +13,10 @@ export default function RzLeftNav({
 		<nav className={styleClasses.hvstLeftNav}>
 			<ul>
 				{navItems.map(item => {
+					const { key, ...other } = item;
 					return (
 						<li key={item.href}>
-							<Link userPermissions={userPermissions} key={item.href} {...item} />
+							<Link userPermissions={userPermissions} {...other} />
 						</li>
 					);
 				})}
