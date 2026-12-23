@@ -1,3 +1,9 @@
+## [1.76.2](https://github.com/kad-products/harvest-cooking/compare/v1.76.1...v1.76.2) (2026-12-23)
+
+### Bug Fixes
+
+* try removing the do class again ([04b1885](https://github.com/kad-products/harvest-cooking/commit/04b18851b56e12e13a73788a41776072766f59ab))
+
 ## [1.76.1](https://github.com/kad-products/harvest-cooking/compare/v1.76.0...v1.76.1) (2026-12-23)
 
 ### Bug Fixes
