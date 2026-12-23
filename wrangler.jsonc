@@ -86,7 +86,7 @@
 		}
 	],
 	"secrets": {
-		"required": ["BROWSER_SESSION_SIGNING_KEY", "SESSION_SECRET_KEY"]
+		"required": ["BROWSER_SESSION_SIGNING_KEY"]
 	},
 	"env": {
 		"integration": {
