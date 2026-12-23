@@ -57,6 +57,13 @@ export default defineConfig({
 			'rwsdk/auth': path.resolve(import.meta.dirname, 'tests/mocks/rwsdk-auth.ts'),
 			'@': path.resolve(import.meta.dirname, './src'),
 		},
+		server: {
+			deps: {
+				// Inline Shed so Vitest's module resolver (and aliases) apply to its imports,
+				// otherwise cloudflare:workers inside shed/middleware bypasses the mock alias.
+				inline: ['@kad-products/shed'],
+			},
+		},
 	},
 	resolve: {
 		alias: {
