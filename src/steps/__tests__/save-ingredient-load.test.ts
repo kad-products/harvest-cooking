@@ -177,6 +177,16 @@ describe('saveIngredientLoad', () => {
 			await expect(saveIngredientLoad([{ name: 'tomato' }], userId, logger)).rejects.toBeInstanceOf(StepError);
 		});
 
+		it('re-throws StepError from inner operations without wrapping', async () => {
+			const inner = new StepError(422, 'Ingredient name too long', 'name exceeds limit', false);
+			vi.mocked(getIngredientsByNames).mockResolvedValue([]);
+			vi.mocked(createIngredient).mockRejectedValue(inner);
+
+			const err = await saveIngredientLoad([{ name: 'tomato' }], userId, logger).catch(e => e);
+			expect(err).toBe(inner);
+			expect(err.code).toBe(422);
+		});
+
 		it('returns results for all records when no errors occur', async () => {
 			const ing1 = makeIngredient({ id: newId, name: 'tomato' });
 			const ing2 = makeIngredient({ name: 'bacon' });

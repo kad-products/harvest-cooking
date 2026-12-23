@@ -1,5 +1,6 @@
 import { StepError } from '@kad-products/shed/errors';
 import { createNoopLogger } from '@kad-products/shed/logger';
+import Papa from 'papaparse';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { readCsvFromR2Object } from '@/steps';
@@ -100,6 +101,17 @@ describe('readCsvFromR2Object', () => {
 			expect(err.devMessage).toMatch('Row 2');
 		});
 
+		it('reports "(root)" when the validation error has an empty path', async () => {
+			// z.number() applied to a parsed row object produces a root-level error (path: [])
+			// Two columns so PapaParse detects comma delimiter without ambiguity
+			const rootSchema = z.number();
+			const bucket = makeBucket(makeR2Object('name,value\nbacon,false'));
+
+			const err = await readCsvFromR2Object(bucket, 'test-key', logger, rootSchema).catch(e => e);
+			expect(err).toBeInstanceOf(StepError);
+			expect(err.devMessage).toContain('(root)');
+		});
+
 		it('validates without schema when schema is omitted', async () => {
 			const bucket = makeBucket(makeR2Object('name,has_seasons\n,false'));
 
@@ -133,6 +145,19 @@ describe('readCsvFromR2Object', () => {
 			await expect(readCsvFromR2Object(bucket, 'test-key', logger)).rejects.toMatchObject({
 				code: 500,
 			});
+		});
+
+		it('throws StepError(500) when Papa.parse returns errors', async () => {
+			const spy = vi.spyOn(Papa, 'parse').mockReturnValueOnce({
+				data: [],
+				errors: [{ type: 'Quotes', code: 'MissingQuotes', message: 'Closing quote is missing', row: 0 }],
+				meta: {} as any,
+			});
+			const bucket = makeBucket(makeR2Object('name,value'));
+
+			await expect(readCsvFromR2Object(bucket, 'test-key', logger)).rejects.toMatchObject({ code: 500 });
+			expect(spy.mock.calls.length).toBe(1);
+			spy.mockRestore();
 		});
 	});
 });

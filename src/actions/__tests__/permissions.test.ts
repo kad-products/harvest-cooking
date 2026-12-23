@@ -181,6 +181,16 @@ describe('_savePermissionsOverride', () => {
 		expect(result).not.toHaveProperty('data');
 		expect(saveSession).not.toHaveBeenCalled();
 	});
+
+	it('passes null as sessionId to saveSession when ctx.session is undefined', async () => {
+		mockRequestInfo.ctx.session = undefined;
+
+		await _savePermissionsOverride({ permissions: ['recipes:read'] });
+
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), expect.anything(), null, expect.anything(), expect.anything());
+
+		mockRequestInfo.ctx.session = { sessionId: 'test-session-id' };
+	});
 });
 
 describe('_clearPermissionsOverride', () => {
@@ -251,5 +261,15 @@ describe('_clearPermissionsOverride', () => {
 			expect.anything(),
 			expect.not.objectContaining({ permissionsOverride: expect.anything() }),
 		);
+	});
+
+	it('passes null as sessionId to saveSession when ctx.session is undefined', async () => {
+		mockRequestInfo.ctx.session = undefined;
+
+		await _clearPermissionsOverride();
+
+		expect(saveSession).toHaveBeenCalledWith(expect.anything(), expect.anything(), null, expect.anything(), expect.anything());
+
+		mockRequestInfo.ctx.session = { sessionId: 'test-session-id' };
 	});
 });

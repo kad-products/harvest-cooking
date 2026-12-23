@@ -226,10 +226,67 @@ describe('transformScrapeToRecipe', () => {
 		expect(result.prepTime).toBe(expected);
 	});
 
+	it('returns undefined prepTime when duration string is empty', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, prepTime: '' }), logger);
+		expect(result.prepTime).toBeUndefined();
+	});
+
+	it('returns undefined prepTime when duration string does not match ISO 8601 pattern', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, prepTime: 'P1D' }), logger);
+		expect(result.prepTime).toBeUndefined();
+	});
+
+	it('returns undefined prepTime when duration resolves to zero minutes', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, prepTime: 'PT0M' }), logger);
+		expect(result.prepTime).toBeUndefined();
+	});
+
 	it('parses servings from a string with trailing text', async () => {
 		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, recipeYield: '6 servings' }), logger);
 
 		expect(result.servings).toBe(6);
+	});
+
+	it('returns undefined servings when recipeYield is non-numeric text', async () => {
+		const result = await transformScrapeToRecipe(payload({ ...baseRecipe, recipeYield: 'serves about six' }), logger);
+
+		expect(result.servings).toBeUndefined();
+	});
+
+	it('throws StepError 400 when an instruction array item is neither a string nor an object', async () => {
+		await expect(transformScrapeToRecipe(payload({ ...baseRecipe, recipeInstructions: [42] }), logger)).rejects.toMatchObject({
+			code: 400,
+		});
+	});
+
+	it('uses Method N fallback when a HowToSection has no string name', async () => {
+		const result = await transformScrapeToRecipe(
+			payload({
+				...baseRecipe,
+				recipeInstructions: [
+					{
+						'@type': 'HowToSection',
+						name: 42,
+						itemListElement: [{ '@type': 'HowToStep', text: 'Do the thing.' }],
+					},
+				],
+			}),
+			logger,
+		);
+
+		expect(result.sections[0].cookingMethods[0].name).toBe('Method 1');
+	});
+
+	it('uses empty instructions when a HowToSection has no itemListElement', async () => {
+		const result = await transformScrapeToRecipe(
+			payload({
+				...baseRecipe,
+				recipeInstructions: [{ '@type': 'HowToSection', name: 'Prep' }],
+			}),
+			logger,
+		);
+
+		expect(result.sections[0].cookingMethods[0].instructions).toEqual([]);
 	});
 
 	it('throws StepError 400 when no Recipe node is found in the payload', async () => {

@@ -257,5 +257,43 @@ describe('fetchAndStoreCoverImage', () => {
 			);
 			vi.unstubAllGlobals();
 		});
+
+		it('falls back to "image" name and originalFilename when the URL has no path segments', async () => {
+			const buffer = new ArrayBuffer(512);
+			vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeOkResponse(buffer)));
+
+			await fetchAndStoreCoverImage({ url: 'https://example.com' }, userId, logger);
+
+			expect(createImage).toHaveBeenCalledWith(
+				expect.objectContaining({ name: 'image', originalFilename: 'image' }),
+				userId,
+				logger,
+			);
+			vi.unstubAllGlobals();
+		});
+
+		it('falls back to "image" for name when slug normalizes to empty string', async () => {
+			const buffer = new ArrayBuffer(512);
+			vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeOkResponse(buffer)));
+
+			// A filename that is only non-alphanumeric chars strips to '' after slug normalization
+			await fetchAndStoreCoverImage({ url: 'https://example.com/-.jpg' }, userId, logger);
+
+			expect(createImage).toHaveBeenCalledWith(expect.objectContaining({ name: 'image' }), userId, logger);
+			vi.unstubAllGlobals();
+		});
+	});
+
+	describe('content-type fallback', () => {
+		it('uses "application/octet-stream" when the response has no content-type header', async () => {
+			const buffer = new ArrayBuffer(512);
+			const responseWithoutContentType = new Response(buffer, { status: 200 });
+			vi.stubGlobal('fetch', vi.fn().mockResolvedValue(responseWithoutContentType));
+
+			await fetchAndStoreCoverImage(baseCoverImage, userId, logger);
+
+			expect(createImage).toHaveBeenCalledWith(expect.objectContaining({ mimeType: 'application/octet-stream' }), userId, logger);
+			vi.unstubAllGlobals();
+		});
 	});
 });

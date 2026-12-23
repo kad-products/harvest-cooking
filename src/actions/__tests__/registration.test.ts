@@ -297,6 +297,22 @@ describe('finishPasskeyRegistration', () => {
 		expect(credentialData.name).toContain('HeadlessChrome');
 	});
 
+	it('uses empty string for device name when no User-Agent header is present', async () => {
+		mockRequestInfo.request = new Request('https://example.com/');
+		mockUAGetDevice.mockReturnValueOnce({});
+		mockUAGetOS.mockReturnValueOnce({});
+		mockUAGetBrowser.mockReturnValueOnce({});
+
+		const result = await finishPasskeyRegistration('testuser', mockRegistration as any);
+
+		expect(result).toHaveProperty('data');
+		expect(createCredential).toHaveBeenCalledWith(
+			expect.objectContaining({ name: 'Unknown Device' }),
+			'user-id',
+			expect.anything(),
+		);
+	});
+
 	it('returns a validation error for an invalid username', async () => {
 		const result = await finishPasskeyRegistration('', mockRegistration as any);
 		expect(result).not.toHaveProperty('data');

@@ -93,6 +93,18 @@ describe('_saveRecipe', () => {
 	});
 
 	describe('create recipe', () => {
+		it('creates recipe with no sections field (sections is undefined)', async () => {
+			const data = {
+				authorId: randomUUID(),
+				title: 'Simple Recipe',
+			};
+
+			const result = await _saveRecipe(data);
+
+			expect(result).toHaveProperty('data');
+			expect(saveRecipeSections).toHaveBeenCalledWith('mock-recipe-id', [], 'test-user-id', expect.anything());
+		});
+
 		it('creates recipe with valid minimal data', async () => {
 			const data = {
 				authorId: randomUUID(),
@@ -296,6 +308,30 @@ describe('_saveRecipe', () => {
 			expect(saveRecipeIngredients).toHaveBeenCalledTimes(1);
 			expect(result.data.sections?.[0].ingredients).toHaveLength(1);
 			expect(result.data.sections?.[0].cookingMethods?.[0]?.instructions).toHaveLength(1);
+		});
+
+		it('falls back to empty arrays when section has no cookingMethods or ingredients', async () => {
+			const data = {
+				authorId: randomUUID(),
+				title: 'Test',
+				sections: [{ title: 'Main', order: 0 }],
+			};
+
+			const result = await _saveRecipe(data);
+
+			expect(result).toHaveProperty('data');
+			expect(saveRecipeCookingMethods).toHaveBeenCalledWith(
+				'mock-recipe-id',
+				[expect.objectContaining({ cookingMethods: [] })],
+				'test-user-id',
+				expect.anything(),
+			);
+			expect(saveRecipeIngredients).toHaveBeenCalledWith(
+				'mock-recipe-id',
+				[expect.objectContaining({ ingredients: [] })],
+				'test-user-id',
+				expect.anything(),
+			);
 		});
 
 		it('validates section order', async () => {

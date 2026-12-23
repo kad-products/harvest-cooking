@@ -193,6 +193,12 @@ describe('saveGrowingZonesSeasonsLoad', () => {
 			const [payload] = vi.mocked(createIngredientSeason).mock.calls[0];
 			expect(payload).not.toHaveProperty('notes');
 		});
+
+		it('converts empty string notes to null', async () => {
+			await saveGrowingZonesSeasonsLoad([{ ingredientId, startMonth: 6, endMonth: 9, notes: '' }], growingZoneId, userId, logger);
+
+			expect(createIngredientSeason).toHaveBeenCalledWith(expect.objectContaining({ notes: null }), userId, logger);
+		});
 	});
 
 	describe('records with a season ID (direct upsert by ID)', () => {
