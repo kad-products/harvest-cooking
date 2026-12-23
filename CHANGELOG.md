@@ -1,3 +1,10 @@
+## [1.75.6](https://github.com/kad-products/harvest-cooking/compare/v1.75.5...v1.75.6) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependency (non-major) ([0864ab0](https://github.com/kad-products/harvest-cooking/commit/0864ab0a963e2a450b89d1961cec8fae579b2a29))
+* **deps:** update dependency (non-major) ([#631](https://github.com/kad-products/harvest-cooking/issues/631)) ([d30fd16](https://github.com/kad-products/harvest-cooking/commit/d30fd1685be2bbc5e184e9d69bbcb972c8be0f41))
+
 ## [1.75.5](https://github.com/kad-products/harvest-cooking/compare/v1.75.4...v1.75.5) (2026-12-22)
 
 ### Bug Fixes
