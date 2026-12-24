@@ -1,4 +1,4 @@
-import { ArchiveIcon, ColorWheelIcon, CookieIcon, EnterIcon, ExitIcon, HomeIcon, PersonIcon } from '@kad-products/sofrito';
+import { ActivityLogIcon, ArchiveIcon, CookieIcon, ExitIcon, HomeIcon, PersonIcon, RssIcon } from '@kad-products/sofrito';
 import type { NavItem, Permission } from '@/types';
 
 export const navItems: Record<string, NavItem[]> = {
@@ -22,12 +22,19 @@ export const navItems: Record<string, NavItem[]> = {
 			requiredPermission: 'recipes:scrape',
 		},
 	],
-	profile: [
+	user: [
 		{
 			key: 'profile',
-			href: '/profile',
 			label: 'Profile',
+			href: '/profile',
 			requiredPermission: 'profile:read',
+		},
+		{
+			key: 'login',
+			label: 'Login',
+			href: '/auth/login',
+			requiredPermission: 'auth:login',
+			basePage: 'auth',
 		},
 		{
 			key: 'scrape-bookmarklet',
@@ -57,13 +64,6 @@ export const navItems: Record<string, NavItem[]> = {
 	main: [
 		{ key: 'home', label: 'Home', href: '/', icon: HomeIcon, requiredPermission: '__controls:read' },
 		{
-			key: 'seasons',
-			label: 'Seasons',
-			href: '/seasons',
-			icon: ColorWheelIcon,
-			requiredPermission: 'seasons:read',
-		},
-		{
 			key: 'recipes',
 			label: 'Recipes',
 			href: '/recipes',
@@ -71,35 +71,18 @@ export const navItems: Record<string, NavItem[]> = {
 			requiredPermission: 'recipes:read',
 		},
 		{
-			key: 'profile',
-			label: 'Profile',
-			href: '/profile',
-			icon: PersonIcon,
-			requiredPermission: 'profile:read',
+			key: 'feeds',
+			label: 'Feeds',
+			href: '/feeds',
+			icon: RssIcon,
+			requiredPermission: 'feeds:read',
 		},
 		{
-			key: 'login',
-			label: 'Login',
-			href: '/auth/login',
-			icon: EnterIcon,
-			requiredPermission: 'auth:login',
-			basePage: 'auth',
-		},
-		{
-			key: 'admin',
-			label: 'Admin',
-			href: '/admin',
-			icon: EnterIcon,
-			requiredPermission: 'admin:read',
-			basePage: 'admin',
-		},
-		{
-			key: 'logout',
-			label: 'Logout',
-			href: '/auth/logout',
-			icon: ExitIcon,
-			requiredPermission: 'auth:logout',
-			basePage: 'auth',
+			key: 'lists',
+			label: 'Lists',
+			href: '/lists',
+			icon: ActivityLogIcon,
+			requiredPermission: 'lists:read',
 		},
 	],
 	admin: [

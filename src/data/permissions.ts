@@ -27,6 +27,9 @@ const permissions = {
 	credentials: {
 		read: ['BASIC', 'ADMIN'],
 	},
+	feeds: {
+		read: ['*'],
+	},
 	'growing-zones': {
 		read: ['BASIC', 'ADMIN'],
 		create: ['ADMIN'],
@@ -42,6 +45,9 @@ const permissions = {
 	},
 	'ingredient-seasons': {
 		load: ['ADMIN'],
+	},
+	lists: {
+		read: ['*'],
 	},
 	permissions: {
 		override: ['ADMIN'],

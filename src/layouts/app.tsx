@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import { StrictMode } from 'react';
 import type { DefaultAppContext } from 'rwsdk/worker';
 import { RzLeftNav } from '@/components/design-system';
+import FloatingNav from '@/components/floating-nav';
 import { getNavItems } from '@/data/navigation';
 import type { NavItem } from '@/types';
 
@@ -30,7 +31,7 @@ export default function AppLayout({
 	return (
 		<StrictMode>
 			<ThemeProvider>
-				<header>
+				<header className="global-header">
 					<nav className="main-nav">
 						{mainNavItems.map(item => {
 							const Icon = item.icon || QuestionMarkCircledIcon;
@@ -51,6 +52,7 @@ export default function AppLayout({
 							);
 						})}
 					</nav>
+					<FloatingNav userPerms={userPerms} user={ctx.user} />
 				</header>
 				<main>
 					<h2 className="page-title">{pageTitle}</h2>

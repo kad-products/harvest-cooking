@@ -1,12 +1,26 @@
+.global-header {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 3;
+	background: rgba(196, 196, 196, 0.5);
+	@media (min-width: 900px) {
+		position: initial;
+		background: none;
+	}
+}
+
 main {
 	display: flex;
 	flex-direction: column;
 	position: relative;
 	max-width: 1200px;
+	min-height: 100vh;
 	margin: 0 auto;
+	padding-bottom: 10rem;
 	background: var(--gray-3);
 	color: var(--accent-11);
-	min-height: 80vh;
 	.app-layout-inner {
 		display: flex;
 		flex: 1;
