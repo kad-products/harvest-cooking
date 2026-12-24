@@ -1,6 +1,7 @@
 'use client';
 import { IconButton, PlusCircledIcon } from '@kad-products/sofrito';
 import { useState } from 'react';
+import Camera from '../camera';
 
 export default function AddMenu(): React.ReactNode {
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -17,6 +18,7 @@ export default function AddMenu(): React.ReactNode {
 							<a href="foo">Foo</a>
 						</li>
 					</ul>
+					<Camera />
 				</div>
 			)}
 		</>
