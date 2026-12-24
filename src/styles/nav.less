@@ -1,18 +1,35 @@
 .main-nav {
-	flex: 1 0 100px;
 	display: flex;
-	width: 100%;
+	justify-content: space-between;
+	margin: 1rem;
 	background: var(--accent-4);
+	border-radius: 3rem;
+	@media (min-width: 900px) {
+		margin: 0;
+		border-radius: 0;
+		justify-content: space-around;
+	}
 	.nav-item {
-		width: 25%;
+		width: 6rem;
+		height: 6rem;
+		border-radius: 50%;
 		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		background-color: var(--accent-3);
 		padding: 1rem 0;
 		overflow: hidden;
 		color: var(--accent-11);
-		justify-content: center;
-		flex-direction: column;
 		text-align: center;
 		font-size: 1rem;
+		transition: 0.3s linear all;
+		@media (min-width: 900px) {
+			border-radius: 0;
+			background: none;
+		}
+		&:hover {
+			background-color: var(--accent-6);
+		}
 		&.nav-item-active {
 			.nav-item-icon {
 				color: var(--accent-11);
