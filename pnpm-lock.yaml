@@ -22,8 +22,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0(react@19.3.1)
       '@kad-products/sofrito':
-        specifier: 1.15.0
-        version: 1.15.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.15.1
+        version: 1.15.1(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@simplewebauthn/browser':
         specifier: ^13.2.2
         version: 13.3.0
@@ -1554,8 +1554,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@kad-products/sofrito@1.15.0':
-    resolution: {integrity: sha512-W3Pl+f807EKr0zDCCKTKU38j5eMoj9Vd+rB9Dtfsf52SH4fEb9ufxScmEcx45dMs3LPPgWWuHgEdhBIf/BBuZg==, tarball: https://npm.pkg.github.com/download/@kad-products/sofrito/1.15.0/2ffb934ee4afc8a74c6269031006d08a4ed16230}
+  '@kad-products/sofrito@1.15.1':
+    resolution: {integrity: sha512-/GCrRnBisKyh1pdCs9GnZUE9lr6iH7vyyqFpu8OhHq7b3pX5otgQYaUh4S8wK9SykSlY9t41TY1e4e7dBn+GkA==, tarball: https://npm.pkg.github.com/download/@kad-products/sofrito/1.15.1/69ed6493c42339376dcab08d812b58817242e0d7}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -7332,7 +7332,7 @@ snapshots:
       cookie: 2.0.2
       react: 19.3.1
 
-  '@kad-products/sofrito@1.15.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@kad-products/sofrito@1.15.1(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
