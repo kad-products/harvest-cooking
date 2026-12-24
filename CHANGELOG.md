@@ -1,3 +1,13 @@
+## [1.77.0](https://github.com/kad-products/harvest-cooking/compare/v1.76.2...v1.77.0) (2026-12-24)
+
+### Features
+
+* hacky nav that is closer to the real thing ([1390a97](https://github.com/kad-products/harvest-cooking/commit/1390a970e34eba1d2d57eb42c955e81862b85070))
+
+### Bug Fixes
+
+* use sofrito that doesn't require avatar root class name ([bcf2443](https://github.com/kad-products/harvest-cooking/commit/bcf2443f7cfee671fd6c85ee827caf842e1e58b2))
+
 ## [1.76.2](https://github.com/kad-products/harvest-cooking/compare/v1.76.1...v1.76.2) (2026-12-23)
 
 ### Bug Fixes
