@@ -1,3 +1,13 @@
+## [1.78.0](https://github.com/kad-products/harvest-cooking/compare/v1.77.0...v1.78.0) (2026-12-24)
+
+### Features
+
+* try super basic camera integration ([71be37d](https://github.com/kad-products/harvest-cooking/commit/71be37d879cce1d1720a39116c6178fb8f8c00de))
+
+### Bug Fixes
+
+* camera allow retake and have proper typing ([35057c3](https://github.com/kad-products/harvest-cooking/commit/35057c3a93fd263c7da4af13e42db369c38246aa))
+
 ## [1.77.0](https://github.com/kad-products/harvest-cooking/compare/v1.76.2...v1.77.0) (2026-12-24)
 
 ### Features
