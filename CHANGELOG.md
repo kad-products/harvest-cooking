@@ -1,3 +1,9 @@
+## [1.79.0](https://github.com/kad-products/harvest-cooking/compare/v1.78.0...v1.79.0) (2026-12-25)
+
+### Features
+
+* cleaner registration and login flows ([3a70bdf](https://github.com/kad-products/harvest-cooking/commit/3a70bdf21b0f01d6e56a8bdffed3003664bbbf95))
+
 ## [1.78.0](https://github.com/kad-products/harvest-cooking/compare/v1.77.0...v1.78.0) (2026-12-24)
 
 ### Features
