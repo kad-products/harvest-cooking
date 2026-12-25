@@ -71,6 +71,7 @@ const permissions = {
 		delete: ['ADMIN'],
 	},
 	users: {
+		register: ['PUBLIC'],
 		read: ['ADMIN'],
 		update: ['ADMIN'],
 	},

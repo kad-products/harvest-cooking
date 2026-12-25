@@ -13,7 +13,7 @@ export default async function Pages__recipes__listing({ ctx, request }: RequestI
 		await countRecipes({}, ctx.logger),
 	]);
 	return (
-		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx} leftNav="recipes">
+		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx}>
 			<Link userPermissions={ctx.permissions} requiredPermission="recipes:create" label="New Recipe" href="/recipes/new" />
 
 			<div className="recipes-listing">

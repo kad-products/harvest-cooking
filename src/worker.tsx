@@ -17,6 +17,7 @@ import profileRoutes from '@/pages/profile/routes';
 import recipeRoutes from '@/pages/recipes/routes';
 import Pages__root from '@/pages/root';
 import seasonRoutes from '@/pages/seasons/routes';
+import usersRoutes from '@/pages/users/routes';
 import testBridgeRoutes from '@/test-bridge';
 
 export { BrowserSessionDurableObject } from '@kad-products/shed/browser-sessions';
@@ -43,6 +44,7 @@ export default defineApp(
 			prefix('/profile', profileRoutes.app),
 			prefix('/recipes', recipeRoutes.app),
 			prefix('/seasons', seasonRoutes.app),
+			prefix('/users', usersRoutes.app),
 			route('*', NotFound),
 		]),
 	],

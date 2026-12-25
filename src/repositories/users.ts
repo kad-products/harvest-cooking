@@ -89,3 +89,17 @@ export async function getUserById(id: string, logger: Logger): Promise<UserDBRea
 
 	return matchedUsers[0];
 }
+
+export async function getUserByUsername(username: string, logger: Logger): Promise<UserDBRead> {
+	logger.debug(`Fetching username ${username}`);
+	const matchedUsers = await db
+		.select()
+		.from(users)
+		.where(and(eq(users.username, username), isNull(users.deletedAt)));
+
+	if (matchedUsers.length !== 1) {
+		throw new NoRecordFoundError('User');
+	}
+
+	return matchedUsers[0];
+}

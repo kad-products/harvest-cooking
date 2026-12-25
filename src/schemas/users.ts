@@ -11,6 +11,10 @@ const formSchema = z.object({
 	username: usernameField,
 });
 
+const userIdentificationFormSchema = z.object({
+	username: usernameField,
+});
+
 const adminEditSchema = z.object({
 	id: z.string().uuid('Must be a valid UUID'),
 	username: usernameField,
@@ -19,5 +23,6 @@ const adminEditSchema = z.object({
 
 export const usersSchemas = {
 	form: formSchema,
+	userIdentification: userIdentificationFormSchema,
 	adminEdit: adminEditSchema,
 };

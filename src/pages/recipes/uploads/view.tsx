@@ -8,7 +8,7 @@ export default async function Pages__recipes__uploads__view({ ctx, params }: Req
 	const recipeUpload = await getRecipeUploadById(recipeUploadId, ctx.logger);
 
 	return (
-		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx} leftNav="recipes">
+		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx}>
 			<Suspense fallback={<div>Loading recipe upload...</div>}>
 				<h3>{recipeUpload.originalFilename}</h3>
 				<div>

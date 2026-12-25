@@ -8,7 +8,7 @@ export default async function Pages__recipes__scrapes__listing({ ctx }: RequestI
 	const userId = ctx.user?.id;
 	const recipeScrapes = userId ? await getRecipeScrapesByUserId(userId, ctx.logger) : [];
 	return (
-		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx} leftNav="recipes">
+		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx}>
 			<Link
 				userPermissions={ctx.permissions}
 				requiredPermission="profile:read"

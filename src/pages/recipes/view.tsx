@@ -8,7 +8,7 @@ export default async function Pages__recipes__view({ ctx, params }: RequestInfo)
 	const recipe = await getRecipeById(params.recipeId, ctx.logger);
 
 	return (
-		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx} leftNav="recipes">
+		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx}>
 			<Suspense fallback={<div>Loading recipe...</div>}>
 				<h3>{recipe.title}</h3>
 				<RzPopMenu

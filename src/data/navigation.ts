@@ -1,4 +1,4 @@
-import { ActivityLogIcon, ArchiveIcon, CookieIcon, ExitIcon, HomeIcon, PersonIcon, RssIcon } from '@kad-products/sofrito';
+import { ActivityLogIcon, ArchiveIcon, CookieIcon, HomeIcon, PersonIcon, RssIcon } from '@kad-products/sofrito';
 import type { NavItem, Permission } from '@/types';
 
 export const navItems: Record<string, NavItem[]> = {
@@ -32,7 +32,7 @@ export const navItems: Record<string, NavItem[]> = {
 		{
 			key: 'login',
 			label: 'Login',
-			href: '/auth/login',
+			href: '/auth/identify',
 			requiredPermission: 'auth:login',
 			basePage: 'auth',
 		},
@@ -59,6 +59,13 @@ export const navItems: Record<string, NavItem[]> = {
 			href: '/profile/passkeys',
 			label: 'Passkeys / WebAuthn Credentials',
 			requiredPermission: 'credentials:read',
+		},
+		{
+			key: 'logout',
+			label: 'Logout',
+			href: '/auth/logout',
+			requiredPermission: 'auth:logout',
+			basePage: 'auth',
 		},
 	],
 	main: [
@@ -118,14 +125,6 @@ export const navItems: Record<string, NavItem[]> = {
 			icon: ArchiveIcon,
 			requiredPermission: 'recipes:read',
 			basePage: 'recipes',
-		},
-		{
-			key: 'logout',
-			label: 'Logout',
-			href: '/auth/logout',
-			icon: ExitIcon,
-			requiredPermission: 'auth:logout',
-			basePage: 'auth',
 		},
 	],
 };
