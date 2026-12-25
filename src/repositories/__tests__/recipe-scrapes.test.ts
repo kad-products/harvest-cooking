@@ -7,7 +7,9 @@ import {
 	createRecipeScrapeAttempt,
 	getRecipeScrapeAttempts,
 	getRecipeScrapeById,
+	getRecipeScrapes,
 	getRecipeScrapesByStatus,
+	getRecipeScrapesByUserId,
 	linkRecipeScrapeToRecipe,
 	updateRecipeScrapeStatus,
 } from '../recipe-scrapes';
@@ -387,5 +389,67 @@ describe('getRecipeScrapeAttempts', () => {
 		await expect(getRecipeScrapeAttempts('not-a-uuid', logger)).rejects.toThrow(
 			'The value "not-a-uuid" is not a valid ID for a RecipeScrape',
 		);
+	});
+});
+
+describe('getRecipeScrapes', () => {
+	let userId: string;
+
+	beforeEach(async () => {
+		await resetDb();
+		const user = await createUser('testuser', null, logger);
+		userId = user.id;
+	});
+
+	it('returns empty array when no scrapes exist', async () => {
+		const result = await getRecipeScrapes(logger);
+
+		expect(result).toEqual([]);
+	});
+
+	it('returns all existing scrapes', async () => {
+		const first = await createRecipeScrape(crypto.randomUUID(), bodySize, userId, logger);
+		const second = await createRecipeScrape(crypto.randomUUID(), bodySize, userId, logger);
+
+		const result = await getRecipeScrapes(logger);
+
+		expect(result.map(s => s.id)).toContain(first.id);
+		expect(result.map(s => s.id)).toContain(second.id);
+	});
+});
+
+describe('getRecipeScrapesByUserId', () => {
+	let userId: string;
+	let otherUserId: string;
+
+	beforeEach(async () => {
+		await resetDb();
+		const user = await createUser('testuser', null, logger);
+		userId = user.id;
+		const otherUser = await createUser('otheruser', null, logger);
+		otherUserId = otherUser.id;
+	});
+
+	it('returns empty array when user has no scrapes', async () => {
+		const result = await getRecipeScrapesByUserId(userId, logger);
+
+		expect(result).toEqual([]);
+	});
+
+	it('returns scrapes belonging to the given user', async () => {
+		const scrape = await createRecipeScrape(crypto.randomUUID(), bodySize, userId, logger);
+
+		const result = await getRecipeScrapesByUserId(userId, logger);
+
+		expect(result).toHaveLength(1);
+		expect(result[0].id).toBe(scrape.id);
+	});
+
+	it('does not return scrapes belonging to other users', async () => {
+		await createRecipeScrape(crypto.randomUUID(), bodySize, otherUserId, logger);
+
+		const result = await getRecipeScrapesByUserId(userId, logger);
+
+		expect(result).toHaveLength(0);
 	});
 });

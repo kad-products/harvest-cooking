@@ -20,7 +20,7 @@ export default async function Pages__profile__edit_api_key({ ctx, params }: Requ
 	}
 
 	return (
-		<AppLayout currentBasePage="profile" pageTitle="API Key" ctx={ctx} leftNav="profile">
+		<AppLayout currentBasePage="profile" pageTitle="API Key" ctx={ctx}>
 			<Suspense fallback={<div>Loading API Key...</div>}>
 				<h3>{apiKey?.id ? `Edit ${apiKey.name}` : 'New API Key'}</h3>
 				{apiKey?.id && (

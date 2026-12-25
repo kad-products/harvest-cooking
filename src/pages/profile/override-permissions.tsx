@@ -9,7 +9,7 @@ export default async function Pages__profile__override_permissions({ ctx }: Requ
 	}
 
 	return (
-		<AppLayout currentBasePage="profile" pageTitle="Override Permissions" ctx={ctx} leftNav="profile">
+		<AppLayout currentBasePage="profile" pageTitle="Override Permissions" ctx={ctx}>
 			<h2>Current Permissions</h2>
 			{permissionOverrideEnabled ? <p>Permissions override enabled</p> : <p>No permissions override</p>}
 			<PermissionsOverrideForm currentPermissions={ctx.permissions} />

@@ -9,3 +9,7 @@ export type UserWriteInput = Omit<
 >;
 
 export type UserAdminEditInput = z.input<typeof usersSchemas.adminEdit>;
+
+export type UserIdentificationFormInput = {
+	username: string;
+};

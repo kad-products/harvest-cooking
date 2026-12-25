@@ -11,7 +11,7 @@ export default async function Pages__profile__scrape_bookmarklet({ ctx, request 
 	const baseUrl = new URL(request.url).origin;
 
 	return (
-		<AppLayout currentBasePage="profile" pageTitle="Profile" ctx={ctx} leftNav="profile">
+		<AppLayout currentBasePage="profile" pageTitle="Profile" ctx={ctx}>
 			<h2>Bookmarklet Install</h2>
 			<BookmarkletInstall apiKeys={apiKeys} userId={userId} baseUrl={baseUrl} />
 		</AppLayout>

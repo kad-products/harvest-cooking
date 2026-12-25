@@ -5,8 +5,7 @@ import { type PublicKeyCredentialCreationOptionsJSON, startRegistration } from '
 import { useState, useTransition } from 'react';
 import { finishPasskeyRegistration, startPasskeyRegistration } from '@/actions/registration';
 
-export default function PasskeyRegistration(): React.ReactNode {
-	const [username, setUsername] = useState('');
+export default function PasskeyRegistration({ username }: { username: string }): React.ReactNode {
 	const [result, setResult] = useState('');
 	const [isPending, startTransition] = useTransition();
 
@@ -45,16 +44,10 @@ export default function PasskeyRegistration(): React.ReactNode {
 		startTransition(() => void passkeyRegister());
 	};
 
-	const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-		const newUsername = e.currentTarget.value;
-		setUsername(newUsername);
-	};
-
 	return (
 		<div className="login-option">
 			<h3>Passkey Registration</h3>
-			<p>Enter a username and click the register button to start the passkey registration process.</p>
-			<input type="text" value={username} onChange={handleUsernameChange} placeholder="Username" />
+			<p>Click the register button to start the passkey registration process.</p>
 			<button type="button" onClick={handlePerformPasskeyRegister} disabled={isPending}>
 				{isPending ? <>...</> : 'Register with passkey'}
 			</button>

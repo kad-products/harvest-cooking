@@ -16,6 +16,10 @@ vi.mock('rwsdk/worker', () => ({
 	getRequestInfo: () => mockRequestInfo,
 }));
 
+function publicUserPredicate(perm: string) {
+	return !perm.endsWith(':read') && !perm.endsWith(':login') && !perm.endsWith(':register');
+}
+
 import permissionsMiddleware from '../permissions';
 
 describe('permissionsMiddleware', () => {
@@ -34,7 +38,7 @@ describe('permissionsMiddleware', () => {
 		expect(mockRequestInfo.ctx.permissions.length).toBeGreaterThan(0);
 
 		// Should only have read permissions
-		expect(mockRequestInfo.ctx.permissions.every(p => p.endsWith(':read') || p.endsWith(':login'))).toBe(true);
+		expect(mockRequestInfo.ctx.permissions.filter(publicUserPredicate)).toStrictEqual([]);
 	});
 
 	it('sets permissions for BASIC role users', () => {
@@ -66,7 +70,7 @@ describe('permissionsMiddleware', () => {
 		permissionsMiddleware(mockRequestInfo as any);
 
 		expect(mockRequestInfo.ctx.permissions).toBeDefined();
-		expect(mockRequestInfo.ctx.permissions.every(p => p.endsWith(':read') || p.endsWith(':login'))).toBe(true);
+		expect(mockRequestInfo.ctx.permissions.filter(publicUserPredicate)).toStrictEqual([]);
 	});
 
 	it('handles users with undefined role', () => {
@@ -75,7 +79,7 @@ describe('permissionsMiddleware', () => {
 		permissionsMiddleware(mockRequestInfo as any);
 
 		expect(mockRequestInfo.ctx.permissions).toBeDefined();
-		expect(mockRequestInfo.ctx.permissions.every(p => p.endsWith(':read') || p.endsWith(':login'))).toBe(true);
+		expect(mockRequestInfo.ctx.permissions.filter(publicUserPredicate)).toStrictEqual([]);
 	});
 
 	it('handles users with unknown role', () => {

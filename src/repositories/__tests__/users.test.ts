@@ -1,7 +1,7 @@
 import { createNoopLogger } from '@kad-products/shed/logger';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDb } from '../../../tests/mocks/db';
-import { createUser, deleteUser, getUserById, getUsers, updateUser } from '../users';
+import { createUser, deleteUser, getUserById, getUserByUsername, getUsers, updateUser } from '../users';
 
 const logger = createNoopLogger();
 
@@ -292,5 +292,20 @@ describe('integration: createUser and getUserById', () => {
 		// Ensure IDs haven't changed
 		expect(found1?.id).toBe(user1.id);
 		expect(found2?.id).toBe(user2.id);
+	});
+});
+
+describe('getUserByUsername', () => {
+	it('returns the user when found', async () => {
+		const created = await createUser('lookupme', null, logger);
+
+		const found = await getUserByUsername('lookupme', logger);
+
+		expect(found.id).toBe(created.id);
+		expect(found.username).toBe('lookupme');
+	});
+
+	it('throws when no user matches the username', async () => {
+		await expect(getUserByUsername('doesnotexist', logger)).rejects.toThrow('User not found');
 	});
 });

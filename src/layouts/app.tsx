@@ -2,31 +2,23 @@ import { QuestionMarkCircledIcon, ThemeProvider } from '@kad-products/sofrito';
 import classNames from 'classnames';
 import { StrictMode } from 'react';
 import type { DefaultAppContext } from 'rwsdk/worker';
-import { RzLeftNav } from '@/components/design-system';
 import FloatingNav from '@/components/floating-nav';
 import { getNavItems } from '@/data/navigation';
-import type { NavItem } from '@/types';
 
 export default function AppLayout({
 	children,
 	currentBasePage,
 	pageTitle,
 	ctx,
-	leftNav,
 }: {
 	children: React.ReactNode;
 	currentBasePage: string | undefined;
 	pageTitle: string;
 	ctx: DefaultAppContext;
-	leftNav?: 'recipes' | 'profile';
 }): React.ReactNode {
 	const userPerms = ctx.permissions;
 
 	const mainNavItems = getNavItems('main', userPerms);
-	let leftNavItems: NavItem[] = [];
-	if (leftNav) {
-		leftNavItems = getNavItems(leftNav, userPerms);
-	}
 
 	return (
 		<StrictMode>
@@ -56,14 +48,7 @@ export default function AppLayout({
 				</header>
 				<main>
 					<h2 className="page-title">{pageTitle}</h2>
-					<div className="app-layout-inner">
-						{leftNav && (
-							<div className="app-layout-left-nav">
-								<RzLeftNav navItems={leftNavItems} userPermissions={userPerms} />
-							</div>
-						)}
-						<div className="app-layout-content">{children}</div>
-					</div>
+					<div className="app-layout-content">{children}</div>
 				</main>
 			</ThemeProvider>
 		</StrictMode>

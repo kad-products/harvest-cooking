@@ -8,7 +8,7 @@ export default async function Pages__recipes__uploads__listing({ ctx }: RequestI
 	const userId = ctx.user?.id;
 	const recipeUploads = userId ? await getRecipeUploads(userId, ctx.logger) : [];
 	return (
-		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx} leftNav="recipes">
+		<AppLayout currentBasePage="recipes" pageTitle="Recipes" ctx={ctx}>
 			<Link
 				userPermissions={ctx.permissions}
 				requiredPermission="recipes:upload"
