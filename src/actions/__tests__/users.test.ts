@@ -6,6 +6,7 @@ const mockEnv = vi.hoisted(() => ({ KAD_PRODUCTS_ENVIRONMENT: 'development' as s
 
 vi.mock('@/repositories', () => ({
 	updateUser: vi.fn(),
+	getUserByUsername: vi.fn(),
 }));
 
 vi.mock('cloudflare:workers', () => ({
@@ -34,9 +35,9 @@ vi.mock('rwsdk/worker', () => ({
 }));
 
 import { randomUUID } from 'node:crypto';
-import { updateUser } from '@/repositories';
-import type { UserAdminEditInput, UserDBRead } from '@/types';
-import { _saveUser } from '../users';
+import { getUserByUsername, updateUser } from '@/repositories';
+import type { UserAdminEditInput, UserDBRead, UserIdentificationFormInput } from '@/types';
+import { _saveUser, _userIdentification } from '../users';
 
 const mockUser = { id: randomUUID(), username: 'testuser', role: 'BASIC' as const } as unknown as UserDBRead;
 const validInput: UserAdminEditInput = { id: mockUser.id, username: 'testuser', role: 'ADMIN' };
@@ -117,5 +118,54 @@ describe('_saveUser', () => {
 		expect(result).not.toHaveProperty('data');
 		if ('data' in result) return;
 		expect(toFormErrors(result)?.form).toBe('Failed to save user');
+	});
+});
+
+const validIdentificationInput: UserIdentificationFormInput = { username: 'testuser' };
+
+describe('_userIdentification', () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mockEnv.KAD_PRODUCTS_ENVIRONMENT = 'development';
+		vi.mocked(getUserByUsername).mockResolvedValue(mockUser);
+	});
+
+	it('returns validation failure when username is empty', async () => {
+		const result = await _userIdentification({ username: '' }, undefined);
+
+		expect(result).not.toHaveProperty('data');
+		expect(toFormErrors(result)?.fields.username).toBeDefined();
+		expect(getUserByUsername).not.toHaveBeenCalled();
+	});
+
+	it('returns success when user is found and submitAction is not register', async () => {
+		const result = await _userIdentification(validIdentificationInput, undefined);
+
+		expect(result).toHaveProperty('data');
+	});
+
+	it('returns failure when user is not found and submitAction is not register', async () => {
+		vi.mocked(getUserByUsername).mockRejectedValue(new Error('User not found'));
+
+		const result = await _userIdentification(validIdentificationInput, undefined);
+
+		expect(result).not.toHaveProperty('data');
+		expect(toFormErrors(result)?.form).toBe('Username not found');
+	});
+
+	it('returns failure when submitAction is register and user already exists', async () => {
+		const result = await _userIdentification(validIdentificationInput, 'register');
+
+		expect(result).not.toHaveProperty('data');
+		expect(toFormErrors(result)?.form).toBe('Username already in use');
+	});
+
+	it('returns failure when submitAction is register and user is not found', async () => {
+		vi.mocked(getUserByUsername).mockRejectedValue(new Error('User not found'));
+
+		const result = await _userIdentification(validIdentificationInput, 'register');
+
+		expect(result).not.toHaveProperty('data');
+		expect(toFormErrors(result)?.form).toBe('Username not found');
 	});
 });
