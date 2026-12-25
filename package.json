@@ -74,7 +74,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
-		"@cloudflare/vite-plugin": "1.45.0",
+		"@cloudflare/vite-plugin": "1.72.3",
 		"@cloudflare/vitest-pool-workers": "^0.23.0",
 		"@cloudflare/workers-types": "5.20261217.1",
 		"@commitlint/cli": "^21.0.0",
@@ -114,7 +114,7 @@
 		"typescript": "7.1.2",
 		"vite": "8.4.4",
 		"vitest": "^4.1.5",
-		"wrangler": "4.111.0"
+		"wrangler": "4.177.0"
 	},
 	"packageManager": "pnpm@11.13.1"
 }
