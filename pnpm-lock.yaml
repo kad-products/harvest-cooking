@@ -38,7 +38,7 @@ importers:
         version: 2.5.1
       drizzle-orm:
         specifier: ^1.0.0-rc.5
-        version: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7)
+        version: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7)
       js-yaml:
         specifier: ^5.2.1
         version: 5.6.1
@@ -104,8 +104,8 @@ importers:
         specifier: ^0.2.35
         version: 0.2.35(@types/react@19.2.17)(csstype@3.2.3)(react@19.3.1)(solid-js@1.9.11(patch_hash=bee5d4639c6aae21ac6b25f5650393444e95351e81b145888caec22a0654ca39))
       '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
+        specifier: ^9.0.0
+        version: 9.6.0
       '@types/jsdom':
         specifier: ^28.0.3
         version: 28.0.3
@@ -141,10 +141,10 @@ importers:
         version: 1.0.0-rc.5-ab785fc
       drizzle-mermaid-generator:
         specifier: ^0.0.5
-        version: 0.0.5(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7))
+        version: 0.0.5(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7))
       drizzle-seed:
         specifier: ^0.3.1
-        version: 0.3.1(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7))
+        version: 0.3.1(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7))
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -3396,8 +3396,8 @@ packages:
   '@types/babel__traverse@7.28.0':
     resolution: {integrity: sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q==}
 
-  '@types/better-sqlite3@7.6.13':
-    resolution: {integrity: sha512-NMv9ASNARoKksWtsq/SHakpYAYnhBrQgGD8zkLYk/jaK8jUGn08CfEdTRgYhMypUQAfzSP8W6gNLe0q19/t4VA==}
+  '@types/better-sqlite3@9.6.0':
+    resolution: {integrity: sha512-ZEEwBSgMu7GYJOynoagg5X9JbxfL6dTJDsgViJIqh67jV44kyOr9RXfmFjLK5rzC4MWssP06t9hu/JwGDnUbCg==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -3452,9 +3452,6 @@ packages:
 
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
-
-  '@types/node@26.4.1':
-    resolution: {integrity: sha512-k97ENvZWtvA6yqz5/FS6a7duDgOPEeOQOc2iKS/nY6mX6qJUKtLnWzQS+Xj6tXweyj6ZcTAK2Qecetnvi9nCLA==}
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
@@ -5948,9 +5945,6 @@ packages:
 
   undici-types@7.28.0:
     resolution: {integrity: sha512-LJAfY+2w6HGeT8d8J1wNQsUGUEGio6NWWpwdwurQe4f6oojzCFuGLizl1KSve4irsTxyLly1QhEeE6iapdaIvQ==}
-
-  undici-types@8.3.0:
-    resolution: {integrity: sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ==}
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
@@ -9026,7 +9020,7 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.20
 
-  '@types/better-sqlite3@7.6.13':
+  '@types/better-sqlite3@9.6.0':
     dependencies:
       '@types/node': 26.6.12
 
@@ -9094,10 +9088,6 @@ snapshots:
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@26.4.1':
-    dependencies:
-      undici-types: 8.3.0
-
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
@@ -9130,7 +9120,7 @@ snapshots:
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 26.4.1
+      '@types/node': 26.6.12
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
@@ -9721,23 +9711,23 @@ snapshots:
       get-tsconfig: 4.14.0
       jiti: 2.6.1
 
-  drizzle-mermaid-generator@0.0.5(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7)):
+  drizzle-mermaid-generator@0.0.5(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7)):
     dependencies:
-      drizzle-orm: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7)
+      drizzle-orm: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7)
       jiti: 2.6.1
 
-  drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7):
     optionalDependencies:
       '@cloudflare/workers-types': 5.20261217.1
       '@libsql/client': 0.18.0
-      '@types/better-sqlite3': 7.6.13
+      '@types/better-sqlite3': 9.6.0
       zod: 4.6.7
 
-  drizzle-seed@0.3.1(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7)):
+  drizzle-seed@0.3.1(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7)):
     dependencies:
       pure-rand: 6.1.0
     optionalDependencies:
-      drizzle-orm: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@7.6.13)(zod@4.6.7)
+      drizzle-orm: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261217.1)(@libsql/client@0.18.0)(@types/better-sqlite3@9.6.0)(zod@4.6.7)
 
   electron-to-chromium@1.5.514: {}
 
@@ -11901,8 +11891,6 @@ snapshots:
       through: 2.3.8
 
   undici-types@7.28.0: {}
-
-  undici-types@8.3.0: {}
 
   undici-types@8.9.0: {}
 
